@@ -7,6 +7,9 @@ Questo repository contiene il sito del "Manuale completo di Claude" di Manuel De
 - `contenuti/*.md`: il testo del manuale (fonte unica). I file si leggono in ordine alfabetico.
   `# Parte …` apre una parte, `## N. Titolo` un capitolo, `## A. Titolo` un'appendice.
   Le immagini sono in `contenuti/img/` e si citano come `img/nome.png`.
+- `contenuti-en/*.md`: la versione inglese, con la stessa struttura (`# Part …`, `## N. Title`,
+  `# Appendices`, `**Level:**`, `**In short:**`, `#### Chapter review`). Esce in `_site/en/`.
+- `quiz/it.json` e `quiz/en.json`: 3 domande per capitolo ({q, o[3], c = indice della risposta giusta, e}).
 - `strumenti/build.py`: trasforma i Markdown in sito (`python3 strumenti/build.py`; esce in `_site/`).
   Servono pandoc 3.x e beautifulsoup4.
 - `strumenti/static/`: stile, script e `config.js` (chiavi pubbliche di Supabase per le recensioni).
@@ -15,6 +18,7 @@ Questo repository contiene il sito del "Manuale completo di Claude" di Manuel De
 - Ogni push su `main` ripubblica il sito con GitHub Actions (`.github/workflows/pubblica.yml`).
 
 ## Regole fisse
+- Ogni modifica al testo va fatta in italiano E in inglese, così le due versioni restano allineate.
 - Italiano, tono semplice ma tecnico; ogni capitolo mantiene lo schema: Livello, In breve,
   spiegazione, come si fa, esempi, prompt pronti (blocchi ``` senza linguaggio), Per esperti, Ripasso.
 - Niente logo ufficiale di Claude o Anthropic. Mantieni sempre "Guida non ufficiale, non affiliata ad Anthropic".

@@ -1,0 +1,16 @@
+{
+  "name": "Manuale completo di Claude",
+  "short_name": "Manuale Claude",
+  "description": "Guida gratuita e non ufficiale a Claude, in italiano e inglese.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EF",
+  "theme_color": "#C15F3C",
+  "icons": [
+    {"src": "icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icona-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

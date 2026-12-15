@@ -1,0 +1,1250 @@
+{
+ "1": [
+  {
+   "q": "Che cos'è un'«allucinazione» di Claude?",
+   "o": [
+    "Un errore di connessione",
+    "Un'informazione falsa scritta in modo convincente",
+    "Una risposta troppo lunga"
+   ],
+   "c": 1,
+   "e": "Le allucinazioni sono informazioni false ma plausibili: verifica sempre date, numeri e citazioni."
+  },
+  {
+   "q": "Fino a quando arrivano le conoscenze dei modelli attuali?",
+   "o": [
+    "Giugno 2026",
+    "Dicembre 2024",
+    "Si aggiornano ogni giorno"
+   ],
+   "c": 0,
+   "e": "Per i fatti successivi a giugno 2026 Claude deve usare la ricerca web."
+  },
+  {
+   "q": "Che cosa sono i token?",
+   "o": [
+    "I crediti per usare l'app",
+    "Piccoli pezzi di testo con cui il modello misura ciò che legge e scrive",
+    "Le password delle API"
+   ],
+   "c": 1,
+   "e": "Un token è circa tre quarti di una parola breve: misura quanto testo Claude legge e quanto costa l'uso via API."
+  }
+ ],
+ "2": [
+  {
+   "q": "Quale modello è il più veloce ed economico?",
+   "o": [
+    "Fable",
+    "Opus",
+    "Haiku"
+   ],
+   "c": 2,
+   "e": "Haiku è il più rapido; Fable il più potente, Opus il riferimento per i lavori impegnativi, Sonnet l'equilibrio."
+  },
+  {
+   "q": "Cosa regola il livello di impegno (effort)?",
+   "o": [
+    "Quanto Claude ragiona prima di rispondere",
+    "La lingua della risposta",
+    "La dimensione dei file caricabili"
+   ],
+   "c": 0,
+   "e": "Un impegno più alto dà più ragionamento, utile sui compiti difficili."
+  },
+  {
+   "q": "Quanto è grande la finestra di contesto dei modelli attuali?",
+   "o": [
+    "Circa 8.000 parole",
+    "1 milione di token",
+    "Illimitata"
+   ],
+   "c": 1,
+   "e": "La finestra di contesto è di 1 milione di token; per argomenti nuovi conviene comunque aprire una nuova chat."
+  }
+ ],
+ "3": [
+  {
+   "q": "Ogni quanto si azzerano i limiti di utilizzo?",
+   "o": [
+    "Ogni 5 ore e ogni settimana",
+    "Ogni mese",
+    "Mai"
+   ],
+   "c": 0,
+   "e": "Ogni piano ha un tetto ogni 5 ore e un tetto settimanale."
+  },
+  {
+   "q": "Quale piano serve almeno per usare Claude Code?",
+   "o": [
+    "Free",
+    "Pro",
+    "Solo Enterprise"
+   ],
+   "c": 1,
+   "e": "Claude Code è incluso da Pro in su."
+  },
+  {
+   "q": "Da cosa dipende la disponibilità di Claude Duet?",
+   "o": [
+    "Dal paese di fatturazione",
+    "Dal browser usato",
+    "Dal modello scelto"
+   ],
+   "c": 0,
+   "e": "Conta il paese di fatturazione: a dicembre 2026 Duet non è attivo nello Spazio economico europeo, Regno Unito e Svizzera."
+  }
+ ],
+ "4": [
+  {
+   "q": "Come conviene scrivere a Claude?",
+   "o": [
+    "Con parole chiave come in un motore di ricerca",
+    "Come a una persona, in italiano normale",
+    "Solo in inglese"
+   ],
+   "c": 1,
+   "e": "Claude capisce il linguaggio naturale: spiega cosa ti serve come a un collega."
+  },
+  {
+   "q": "Che cosa puoi allegare a un messaggio?",
+   "o": [
+    "Solo testo",
+    "Documenti, immagini e fogli di calcolo",
+    "Solo immagini"
+   ],
+   "c": 1,
+   "e": "Puoi caricare PDF, Word, immagini, Excel e altri file."
+  },
+  {
+   "q": "Quale modello non è disponibile in modalità voce?",
+   "o": [
+    "Haiku",
+    "Sonnet",
+    "Fable"
+   ],
+   "c": 2,
+   "e": "La voce usa gli stessi modelli della chat tranne Claude Fable."
+  }
+ ],
+ "5": [
+  {
+   "q": "Quali sono i quattro pilastri di un buon prompt?",
+   "o": [
+    "Obiettivo, contesto, istruzioni, formato",
+    "Saluto, domanda, grazie, firma",
+    "Lunghezza, lingua, tono, emoji"
+   ],
+   "c": 0,
+   "e": "Dire cosa vuoi, perché, come e in che forma rende la risposta molto più precisa."
+  },
+  {
+   "q": "La prima risposta non ti convince. Cosa fai?",
+   "o": [
+    "Ricominci da zero in un'altra app",
+    "Chiedi modifiche precise su cosa cambiare",
+    "Ripeti la stessa domanda"
+   ],
+   "c": 1,
+   "e": "La prima risposta è una bozza: indica cosa cambiare e come."
+  },
+  {
+   "q": "Se non sai da dove partire, qual è il trucco più semplice?",
+   "o": [
+    "Scrivere un prompt lunghissimo",
+    "Chiedere a Claude di farti tutte le domande che gli servono",
+    "Usare solo parole chiave"
+   ],
+   "c": 1,
+   "e": "«Fammi tutte le domande che ti servono» porta Claude a raccogliere il contesto mancante."
+  }
+ ],
+ "6": [
+  {
+   "q": "A cosa servono i tag XML come <contesto>?",
+   "o": [
+    "A separare con chiarezza le parti del prompt",
+    "A formattare la risposta in HTML",
+    "A nascondere informazioni a Claude"
+   ],
+   "c": 0,
+   "e": "I tag delimitano contesto, documenti e vincoli, riducendo gli equivoci."
+  },
+  {
+   "q": "Che cosa significa «concatenare i prompt»?",
+   "o": [
+    "Scrivere tutto in un unico messaggio enorme",
+    "Dividere un lavoro complesso in passi successivi",
+    "Copiare prompt da altri siti"
+   ],
+   "c": 1,
+   "e": "Per i lavori complessi si procede a passi: ogni risultato alimenta il passo successivo."
+  },
+  {
+   "q": "Perché dare a Claude degli esempi?",
+   "o": [
+    "Per mostrargli lo stile e il formato che desideri",
+    "Perché è obbligatorio",
+    "Per ridurre i token usati"
+   ],
+   "c": 0,
+   "e": "Esempi concreti valgono più di lunghe descrizioni dello stile voluto."
+  }
+ ],
+ "7": [
+  {
+   "q": "Cosa vanno sostituite nei prompt della libreria?",
+   "o": [
+    "Le parti tra parentesi quadre",
+    "Le parole in grassetto",
+    "Le prime righe"
+   ],
+   "c": 0,
+   "e": "Le parti tra [parentesi quadre] vanno sostituite con i tuoi dati: sul sito puoi farlo con il tasto Compila."
+  },
+  {
+   "q": "Quali elementi compongono il modello universale di prompt?",
+   "o": [
+    "Ruolo, contesto, obiettivo, compito, vincoli, formato",
+    "Titolo, testo, firma",
+    "Solo compito e formato"
+   ],
+   "c": 0,
+   "e": "Il modello universale del capitolo 7.6 si adatta a quasi ogni richiesta."
+  },
+  {
+   "q": "Dove conviene conservare i prompt che usi spesso?",
+   "o": [
+    "In un Progetto o in una raccolta personale",
+    "Non conviene conservarli",
+    "Solo nella memoria di Claude"
+   ],
+   "c": 0,
+   "e": "Una raccolta dei tuoi prompt migliori, magari in un Progetto, fa risparmiare molto tempo."
+  }
+ ],
+ "8": [
+  {
+   "q": "Che cosa riunisce un Progetto?",
+   "o": [
+    "Conversazioni, conoscenza, istruzioni e memoria su un tema",
+    "Solo i file caricati",
+    "Le impostazioni dell'account"
+   ],
+   "c": 0,
+   "e": "Un Progetto è un'area di lavoro dedicata a un tema."
+  },
+  {
+   "q": "Dove valgono le istruzioni del progetto?",
+   "o": [
+    "Solo nella prima chat",
+    "In tutte le chat del progetto",
+    "In tutte le chat dell'account"
+   ],
+   "c": 1,
+   "e": "Le istruzioni del progetto si applicano a ogni conversazione al suo interno."
+  },
+  {
+   "q": "Qual è un buon primo passo per creare un progetto utile?",
+   "o": [
+    "Caricare i documenti di riferimento e scrivere le istruzioni",
+    "Lasciarlo vuoto",
+    "Copiare le chat a mano"
+   ],
+   "c": 0,
+   "e": "Documenti e istruzioni chiare rendono ogni conversazione del progetto più precisa."
+  }
+ ],
+ "9": [
+  {
+   "q": "Che cosa sono gli Artifacts?",
+   "o": [
+    "Contenuti autonomi come pagine, app, grafici e documenti",
+    "Errori del modello",
+    "File di sistema"
+   ],
+   "c": 0,
+   "e": "Gli Artifacts sono creazioni che puoi usare, modificare e condividere."
+  },
+  {
+   "q": "Cosa possono fare gli Artifacts più evoluti?",
+   "o": [
+    "Usare l'intelligenza artificiale, salvare dati e usare i connettori",
+    "Solo mostrare testo",
+    "Installare programmi sul computer"
+   ],
+   "c": 0,
+   "e": "Possono chiamare Claude, conservare dati e usare i connettori di chi li apre."
+  },
+  {
+   "q": "Come si condivide un Artifact?",
+   "o": [
+    "Con un link",
+    "Solo stampandolo",
+    "Non si può condividere"
+   ],
+   "c": 0,
+   "e": "Si condivide con un link e conserva la cronologia delle versioni."
+  }
+ ],
+ "10": [
+  {
+   "q": "Le chat in incognito usano la memoria?",
+   "o": [
+    "Sì, sempre",
+    "No, non la usano né la aggiornano",
+    "Solo nei piani Team"
+   ],
+   "c": 1,
+   "e": "In incognito Claude non legge né aggiorna la memoria."
+  },
+  {
+   "q": "Puoi vedere e modificare ciò che Claude ricorda?",
+   "o": [
+    "No, è nascosto",
+    "Sì, puoi vederlo, modificarlo e cancellarlo",
+    "Solo l'amministratore"
+   ],
+   "c": 1,
+   "e": "Puoi chiedere «Cosa ricordi di me?» e correggere o cancellare le informazioni."
+  },
+  {
+   "q": "La memoria dei progetti è...",
+   "o": [
+    "Condivisa con tutte le chat",
+    "Separata per ogni progetto",
+    "Pubblica"
+   ],
+   "c": 1,
+   "e": "Ogni progetto ha la sua memoria, separata dalle altre."
+  }
+ ],
+ "11": [
+  {
+   "q": "Cosa produce la Ricerca approfondita?",
+   "o": [
+    "Un report completo con citazioni",
+    "Una sola frase",
+    "Un'immagine"
+   ],
+   "c": 0,
+   "e": "La Ricerca approfondita consulta molte fonti e restituisce un report con i riferimenti."
+  },
+  {
+   "q": "Perché serve la ricerca web?",
+   "o": [
+    "Per avere informazioni aggiornate oltre la data di conoscenza del modello",
+    "Per velocizzare le risposte",
+    "Per scrivere codice"
+   ],
+   "c": 0,
+   "e": "La ricerca porta informazioni recenti con le fonti."
+  },
+  {
+   "q": "Cosa devi fare con le fonti citate?",
+   "o": [
+    "Fidarti senza controllare",
+    "Aprire e verificare le principali",
+    "Ignorarle"
+   ],
+   "c": 1,
+   "e": "Anche con le fonti, verifica sempre quelle più importanti."
+  }
+ ],
+ "12": [
+  {
+   "q": "Che tipo di file può creare Claude?",
+   "o": [
+    "Solo testo semplice",
+    "File veri come Word, Excel, PowerPoint e PDF",
+    "Solo immagini"
+   ],
+   "c": 1,
+   "e": "Claude crea e modifica file reali pronti da scaricare."
+  },
+  {
+   "q": "Quando conviene un file invece di un prodotto della suite di Claude?",
+   "o": [
+    "Quando devi consegnarlo a qualcuno",
+    "Sempre",
+    "Mai"
+   ],
+   "c": 0,
+   "e": "Usa i file quando devi consegnarli; i prodotti di Claude quando continuerai a lavorarci con lui."
+  },
+  {
+   "q": "Claude può inserire formule in un foglio Excel?",
+   "o": [
+    "No",
+    "Sì",
+    "Solo nei piani Enterprise"
+   ],
+   "c": 1,
+   "e": "Può creare fogli con formule funzionanti, per esempio per un budget."
+  }
+ ],
+ "13": [
+  {
+   "q": "Cosa sono i Claude Docs?",
+   "o": [
+    "Documenti modificabili con Claude, commentabili ed esportabili",
+    "La documentazione tecnica dell'API",
+    "File PDF non modificabili"
+   ],
+   "c": 0,
+   "e": "Si scrivono insieme a Claude, si commentano e si esportano."
+  },
+  {
+   "q": "In quali piani è disponibile Claude Docs (dicembre 2026)?",
+   "o": [
+    "Solo Enterprise",
+    "Tutti i piani, compreso Free (beta)",
+    "Solo Max"
+   ],
+   "c": 1,
+   "e": "Docs è disponibile in tutti i piani, in beta."
+  },
+  {
+   "q": "Un buon uso di Claude Docs è...",
+   "o": [
+    "Scrivere una procedura da condividere con i colleghi",
+    "Montare un video",
+    "Programmare un'app mobile"
+   ],
+   "c": 0,
+   "e": "Procedure, report e piani sono il terreno ideale di Docs."
+  }
+ ],
+ "14": [
+  {
+   "q": "Da cosa nasce una buona presentazione?",
+   "o": [
+    "Da un brief con pubblico, obiettivo, durata e stile",
+    "Da un titolo e basta",
+    "Da molte immagini casuali"
+   ],
+   "c": 0,
+   "e": "Più il brief è preciso, migliori sono le slide."
+  },
+  {
+   "q": "In quali formati puoi scaricare le slide?",
+   "o": [
+    "PowerPoint e PDF",
+    "Solo immagini",
+    "Non si possono scaricare"
+   ],
+   "c": 0,
+   "e": "Le presentazioni si presentano da Claude o si scaricano in PowerPoint e PDF."
+  },
+  {
+   "q": "Cosa puoi chiedere oltre alle slide?",
+   "o": [
+    "Le note del relatore",
+    "Un video realistico",
+    "Una stampa 3D"
+   ],
+   "c": 0,
+   "e": "Puoi farti preparare anche le note per chi presenta."
+  }
+ ],
+ "15": [
+  {
+   "q": "Cosa crea Claude Design?",
+   "o": [
+    "Interfacce, prototipi e grafiche",
+    "Fogli di calcolo",
+    "Contratti"
+   ],
+   "c": 0,
+   "e": "Design serve per progetti visivi, rispettando il sistema di design del marchio."
+  },
+  {
+   "q": "Dove si possono esportare i progetti di Design?",
+   "o": [
+    "Canva, PDF, PowerPoint, HTML o Claude Code",
+    "Solo stampa",
+    "Da nessuna parte"
+   ],
+   "c": 0,
+   "e": "Le esportazioni coprono gli strumenti più comuni."
+  },
+  {
+   "q": "Un buon metodo per una grafica è...",
+   "o": [
+    "Chiedere più varianti e scegliere la migliore",
+    "Accettare sempre la prima",
+    "Descrivere solo i colori"
+   ],
+   "c": 0,
+   "e": "Confrontare 2–3 varianti aiuta a decidere."
+  }
+ ],
+ "16": [
+  {
+   "q": "A cosa serve Claude Data?",
+   "o": [
+    "Dashboard e storie dei dati",
+    "Scrivere email",
+    "Montare video"
+   ],
+   "c": 0,
+   "e": "Data trasforma i dati in dashboard e racconti visivi."
+  },
+  {
+   "q": "Cosa sono le Whiteboards?",
+   "o": [
+    "Lavagne per il brainstorming di gruppo",
+    "Fogli di calcolo",
+    "Un tipo di modello"
+   ],
+   "c": 0,
+   "e": "Le Whiteboards servono per idee e mappe di gruppo."
+  },
+  {
+   "q": "Da quale piano sono disponibili Data e Sheets?",
+   "o": [
+    "Free",
+    "Pro",
+    "Solo Enterprise"
+   ],
+   "c": 1,
+   "e": "Data, Sheets e Whiteboards sono disponibili da Pro in su."
+  }
+ ],
+ "17": [
+  {
+   "q": "Cosa fa Claude Motion?",
+   "o": [
+    "Anima testi, grafici e immagini ed esporta in MP4",
+    "Genera filmati realistici con attori",
+    "Modifica foto"
+   ],
+   "c": 0,
+   "e": "Motion crea animazioni e video esplicativi, non filmati realistici."
+  },
+  {
+   "q": "Per quali piani è disponibile Motion?",
+   "o": [
+    "Tutti",
+    "Solo Team ed Enterprise",
+    "Solo Free"
+   ],
+   "c": 1,
+   "e": "A dicembre 2026 Motion è in beta per Team ed Enterprise."
+  },
+  {
+   "q": "Da cosa conviene partire con Motion?",
+   "o": [
+    "Da un brief con durata, messaggio e stile",
+    "Da un file audio",
+    "Da un modello 3D"
+   ],
+   "c": 0,
+   "e": "Un brief chiaro (es. 30 secondi, messaggio, stile) guida l'animazione."
+  }
+ ],
+ "18": [
+  {
+   "q": "Cosa fanno i connettori?",
+   "o": [
+    "Collegano Claude a email, calendario, documenti e app di lavoro",
+    "Velocizzano internet",
+    "Traducono i testi"
+   ],
+   "c": 0,
+   "e": "I connettori danno a Claude accesso alle tue app, con i tuoi permessi."
+  },
+  {
+   "q": "Claude può fare azioni importanti senza chiedere?",
+   "o": [
+    "Sì, sempre",
+    "No, chiede conferma per le azioni importanti",
+    "Solo di notte"
+   ],
+   "c": 1,
+   "e": "Per invii, modifiche e azioni rilevanti Claude chiede conferma."
+  },
+  {
+   "q": "Puoi scollegare un servizio?",
+   "o": [
+    "No, è permanente",
+    "Sì, quando vuoi",
+    "Solo contattando l'assistenza"
+   ],
+   "c": 1,
+   "e": "Puoi revocare l'accesso in qualsiasi momento."
+  }
+ ],
+ "19": [
+  {
+   "q": "Che cos'è MCP?",
+   "o": [
+    "Uno standard aperto per collegare l'IA a strumenti e dati",
+    "Un modello di Claude",
+    "Un piano a pagamento"
+   ],
+   "c": 0,
+   "e": "Il Model Context Protocol è lo standard su cui si basano i connettori."
+  },
+  {
+   "q": "Che differenza c'è tra server MCP remoti e locali?",
+   "o": [
+    "I remoti girano online, i locali sul tuo computer",
+    "Nessuna",
+    "I locali sono a pagamento"
+   ],
+   "c": 0,
+   "e": "I server remoti sono servizi online; quelli locali girano sulla tua macchina."
+  },
+  {
+   "q": "Qual è la regola di sicurezza principale?",
+   "o": [
+    "Installare tutti i server disponibili",
+    "Installare solo server affidabili",
+    "Disattivare i permessi"
+   ],
+   "c": 1,
+   "e": "Un server MCP può accedere ai tuoi dati: usa solo quelli di cui ti fidi."
+  }
+ ],
+ "20": [
+  {
+   "q": "Che cos'è una Skill?",
+   "o": [
+    "Una cartella con un file SKILL.md che insegna a Claude un compito",
+    "Un tipo di abbonamento",
+    "Un'app per telefono"
+   ],
+   "c": 0,
+   "e": "Una Skill contiene istruzioni ed eventualmente script e modelli."
+  },
+  {
+   "q": "Quando si attiva una Skill?",
+   "o": [
+    "Da sola, quando serve",
+    "Solo il lunedì",
+    "Mai automaticamente"
+   ],
+   "c": 0,
+   "e": "Claude la usa quando la descrizione corrisponde alla richiesta."
+  },
+  {
+   "q": "Qual è la parte più importante di una Skill?",
+   "o": [
+    "La description, che dice cosa fa e quando usarla",
+    "Il colore dell'icona",
+    "Il nome dell'autore"
+   ],
+   "c": 0,
+   "e": "La description decide quando la Skill viene usata."
+  }
+ ],
+ "21": [
+  {
+   "q": "Cosa fa un agente?",
+   "o": [
+    "Pianifica, agisce, verifica e corregge fino a completare il compito",
+    "Risponde solo a una domanda",
+    "Mostra pubblicità"
+   ],
+   "c": 0,
+   "e": "Un agente lavora in più passaggi in autonomia."
+  },
+  {
+   "q": "Quanti permessi dare a un agente?",
+   "o": [
+    "Tutti quelli possibili",
+    "Solo quelli necessari",
+    "Nessuno, mai"
+   ],
+   "c": 1,
+   "e": "Il principio è il minimo privilegio: solo ciò che serve al compito."
+  },
+  {
+   "q": "Quale di questi è una forma di lavoro autonomo?",
+   "o": [
+    "Le attività programmate",
+    "Il tema scuro",
+    "La cronologia delle chat"
+   ],
+   "c": 0,
+   "e": "Attività programmate, Claude in Chrome e uso del computer sono forme di lavoro autonomo."
+  }
+ ],
+ "22": [
+  {
+   "q": "In quali app d'ufficio lavora Claude?",
+   "o": [
+    "Excel, PowerPoint, Word, Outlook e Google Workspace",
+    "Solo nel browser",
+    "Solo su telefono"
+   ],
+   "c": 0,
+   "e": "Claude si integra nelle principali suite d'ufficio."
+  },
+  {
+   "q": "Cosa porta Claude Tag?",
+   "o": [
+    "Claude nei canali Slack del team",
+    "Etichette alle foto",
+    "Nuovi modelli"
+   ],
+   "c": 0,
+   "e": "Claude Tag permette di chiamare Claude nei canali Slack."
+  },
+  {
+   "q": "Un buon primo esercizio in Excel è...",
+   "o": [
+    "Farsi spiegare una formula complessa",
+    "Cancellare il foglio",
+    "Cambiare il carattere"
+   ],
+   "c": 0,
+   "e": "Claude spiega e corregge formule direttamente nel foglio."
+  }
+ ],
+ "23": [
+  {
+   "q": "Su cosa lavora Claude Code?",
+   "o": [
+    "Direttamente sui file del tuo progetto",
+    "Solo su testi in chat",
+    "Sulle foto"
+   ],
+   "c": 0,
+   "e": "Claude Code legge, modifica ed esegue codice nel progetto."
+  },
+  {
+   "q": "Da dove puoi usare Claude Code?",
+   "o": [
+    "Terminale, editor, app desktop, web e telefono",
+    "Solo terminale",
+    "Solo web"
+   ],
+   "c": 0,
+   "e": "È disponibile in molte interfacce."
+  },
+  {
+   "q": "Quale piano serve?",
+   "o": [
+    "Pro o superiore",
+    "Free",
+    "Nessuno"
+   ],
+   "c": 0,
+   "e": "Claude Code richiede almeno il piano Pro."
+  }
+ ],
+ "24": [
+  {
+   "q": "Cosa contiene il file CLAUDE.md?",
+   "o": [
+    "Le istruzioni permanenti del progetto",
+    "Le password",
+    "Il registro degli errori"
+   ],
+   "c": 0,
+   "e": "CLAUDE.md spiega a Claude regole, comandi e architettura del progetto."
+  },
+  {
+   "q": "A cosa serve la plan mode?",
+   "o": [
+    "A pianificare prima di modificare i file",
+    "A cambiare piano di abbonamento",
+    "A stampare il codice"
+   ],
+   "c": 0,
+   "e": "In plan mode Claude propone un piano senza toccare i file."
+  },
+  {
+   "q": "Dove si configurano permessi, hook e subagent?",
+   "o": [
+    "In file dentro la cartella .claude/",
+    "Nel BIOS",
+    "Su un foglio Excel"
+   ],
+   "c": 0,
+   "e": "Le impostazioni stanno in file JSON e Markdown in .claude/."
+  }
+ ],
+ "25": [
+  {
+   "q": "Cosa permette di ridurre molto i costi dell'API?",
+   "o": [
+    "La cache dei prompt e l'API Batch",
+    "Usare sempre Fable",
+    "Scrivere in maiuscolo"
+   ],
+   "c": 0,
+   "e": "Cache e Batch abbattono i costi per richieste ripetute o non urgenti."
+  },
+  {
+   "q": "Cos'è l'Agent SDK?",
+   "o": [
+    "Una libreria che porta nei tuoi programmi il motore di Claude Code",
+    "Un'app per telefono",
+    "Un piano Enterprise"
+   ],
+   "c": 0,
+   "e": "L'Agent SDK serve a costruire agenti personalizzati."
+  },
+  {
+   "q": "Cosa controlli con l'API?",
+   "o": [
+    "Modello, prompt di sistema, strumenti, impegno e costi",
+    "Solo il colore dell'interfaccia",
+    "Nulla"
+   ],
+   "c": 0,
+   "e": "Con l'API hai il controllo completo delle chiamate."
+  }
+ ],
+ "26": [
+  {
+   "q": "Qual è il primo passo del metodo per gestire un progetto?",
+   "o": [
+    "Definire l'obiettivo",
+    "Scegliere i colori",
+    "Scrivere il codice"
+   ],
+   "c": 0,
+   "e": "Il metodo in 6 passi parte dall'obiettivo."
+  },
+  {
+   "q": "Qual è il contenitore ideale per un progetto reale?",
+   "o": [
+    "Un Progetto di Claude",
+    "Una singola chat",
+    "Un'email"
+   ],
+   "c": 0,
+   "e": "Nel Progetto restano documenti, istruzioni e conversazioni."
+  },
+  {
+   "q": "Quale passo comprende rischi e costi?",
+   "o": [
+    "Il quarto: rischi e costi",
+    "Nessuno",
+    "Il primo"
+   ],
+   "c": 0,
+   "e": "Il metodo: obiettivo, requisiti, piano, rischi e costi, documenti, avanzamento."
+  }
+ ],
+ "27": [
+  {
+   "q": "Cosa dare sempre a Claude nel debug?",
+   "o": [
+    "Il messaggio di errore completo",
+    "Solo «non funziona»",
+    "Il nome del computer"
+   ],
+   "c": 0,
+   "e": "L'errore completo permette di trovare la causa."
+  },
+  {
+   "q": "Cosa indicare quando chiedi del codice?",
+   "o": [
+    "Linguaggio, versione, input, output e vincoli",
+    "Solo il linguaggio",
+    "Nulla"
+   ],
+   "c": 0,
+   "e": "Più dettagli tecnici dai, più il codice sarà adatto."
+  },
+  {
+   "q": "Oltre al codice, cosa conviene chiedere?",
+   "o": [
+    "Test, revisione e controlli di sicurezza",
+    "Solo commenti",
+    "Nulla"
+   ],
+   "c": 0,
+   "e": "Test e revisione riducono bug e rischi."
+  }
+ ],
+ "28": [
+  {
+   "q": "Qual è il modo senza codice per creare un'app?",
+   "o": [
+    "Gli Artifacts",
+    "Claude Code",
+    "L'API Batch"
+   ],
+   "c": 0,
+   "e": "Artifacts per le app semplici, Design per i prototipi, Claude Code per le app complete."
+  },
+  {
+   "q": "Come si sviluppa un'app vera?",
+   "o": [
+    "A fasi, con test, partendo da requisiti e piano",
+    "Tutto in un unico messaggio",
+    "Senza pianificare"
+   ],
+   "c": 0,
+   "e": "Requisiti, piano, sviluppo a fasi con test, pubblicazione."
+  },
+  {
+   "q": "Con cosa si fanno i prototipi visivi?",
+   "o": [
+    "Claude Design",
+    "Claude Motion",
+    "La memoria"
+   ],
+   "c": 0,
+   "e": "Claude Design è adatto ai prototipi di interfaccia."
+  }
+ ],
+ "29": [
+  {
+   "q": "Da quali fasi nasce un sito?",
+   "o": [
+    "Contenuti, design, costruzione, controllo e pubblicazione",
+    "Solo pubblicazione",
+    "Logo e dominio"
+   ],
+   "c": 0,
+   "e": "Ogni fase ha i suoi prompt e controlli."
+  },
+  {
+   "q": "Cosa verificare prima di pubblicare?",
+   "o": [
+    "Velocità, SEO, accessibilità e privacy",
+    "Solo i colori",
+    "Niente"
+   ],
+   "c": 0,
+   "e": "Un controllo completo evita problemi dopo la pubblicazione."
+  },
+  {
+   "q": "Un buon esercizio è chiedere a Claude...",
+   "o": [
+    "Una landing page e un controllo SEO",
+    "Di comprare un dominio",
+    "Di inviare email ai clienti"
+   ],
+   "c": 0,
+   "e": "Claude crea la pagina e la controlla."
+  }
+ ],
+ "30": [
+  {
+   "q": "Come calcola Claude in modo affidabile?",
+   "o": [
+    "Con il codice: chiedi di vedere i passaggi",
+    "A memoria",
+    "Indovinando"
+   ],
+   "c": 0,
+   "e": "L'analisi con codice è verificabile."
+  },
+  {
+   "q": "Qual è il metodo in 4 passi per i dati?",
+   "o": [
+    "Esplora, pulisci, analizza, comunica",
+    "Scarica, stampa, firma, archivia",
+    "Leggi, copia, incolla, invia"
+   ],
+   "c": 0,
+   "e": "Il metodo porta dai dati grezzi alle conclusioni."
+  },
+  {
+   "q": "Con documenti legali e finanziari cosa chiedi sempre?",
+   "o": [
+    "I riferimenti precisi alle pagine e alle clausole",
+    "Un riassunto di una riga",
+    "Nulla"
+   ],
+   "c": 0,
+   "e": "I riferimenti permettono di controllare ogni affermazione."
+  }
+ ],
+ "31": [
+  {
+   "q": "Claude genera filmati realistici?",
+   "o": [
+    "Sì",
+    "No: aiuta prima, durante e dopo le riprese",
+    "Solo per Enterprise"
+   ],
+   "c": 1,
+   "e": "Claude non genera video realistici, ma scrive sceneggiature, storyboard e automatizza il montaggio."
+  },
+  {
+   "q": "Quali strumenti permettono di automatizzare montaggio e animazioni?",
+   "o": [
+    "FFmpeg e Remotion",
+    "Word e Excel",
+    "Gmail e Calendar"
+   ],
+   "c": 0,
+   "e": "Claude scrive i comandi FFmpeg e il codice Remotion."
+  },
+  {
+   "q": "Per convertire un video in verticale cosa usi?",
+   "o": [
+    "Un comando FFmpeg del ricettario",
+    "Claude Docs",
+    "La memoria"
+   ],
+   "c": 0,
+   "e": "Il ricettario del capitolo 31 contiene i comandi pronti."
+  }
+ ],
+ "32": [
+  {
+   "q": "Come fai scrivere a Claude con la tua voce?",
+   "o": [
+    "Dando esempi, fatti veri e opinioni tue",
+    "Chiedendo «scrivi bene»",
+    "Non si può"
+   ],
+   "c": 0,
+   "e": "Esempi e contenuti tuoi rendono il testo autentico."
+  },
+  {
+   "q": "Come usare i testi di Claude?",
+   "o": [
+    "Come bozze da rivedere",
+    "Pubblicarli senza leggerli",
+    "Mai"
+   ],
+   "c": 0,
+   "e": "Rivedi sempre prima di pubblicare."
+  },
+  {
+   "q": "Un buon esercizio è...",
+   "o": [
+    "Riscrivere un testo per tre canali diversi",
+    "Tradurre in latino",
+    "Contare le parole"
+   ],
+   "c": 0,
+   "e": "Lo stesso contenuto si adatta a email, social e sito."
+  }
+ ],
+ "33": [
+  {
+   "q": "Come usare Claude nello studio?",
+   "o": [
+    "Per capire, non per farsi fare i compiti",
+    "Per copiare le risposte",
+    "Solo per le traduzioni"
+   ],
+   "c": 0,
+   "e": "Fatti spiegare e interrogare: impari di più."
+  },
+  {
+   "q": "Cosa verificare sempre?",
+   "o": [
+    "Fonti e citazioni",
+    "Il colore del testo",
+    "Niente"
+   ],
+   "c": 0,
+   "e": "Le citazioni vanno controllate sulle fonti originali."
+  },
+  {
+   "q": "Che cos'è Claude Science?",
+   "o": [
+    "L'ambiente dedicato alla ricerca scientifica",
+    "Un libro di testo",
+    "Un piano gratuito"
+   ],
+   "c": 0,
+   "e": "Claude Science supporta il lavoro di ricerca."
+  }
+ ],
+ "34": [
+  {
+   "q": "Cosa rende più leggere email, riunioni e agenda?",
+   "o": [
+    "I connettori",
+    "Il tema scuro",
+    "La stampa"
+   ],
+   "c": 0,
+   "e": "Con i connettori Claude legge e organizza le tue app."
+  },
+  {
+   "q": "Cosa automatizza i lavori ricorrenti?",
+   "o": [
+    "Le attività programmate",
+    "Le note personali",
+    "I token"
+   ],
+   "c": 0,
+   "e": "Un'attività programmata può preparare ogni mattina un riepilogo."
+  },
+  {
+   "q": "Un esempio di automazione utile è...",
+   "o": [
+    "Un riepilogo mattutino di email e appuntamenti",
+    "Cancellare tutte le email",
+    "Cambiare password ogni ora"
+   ],
+   "c": 0,
+   "e": "Il riepilogo mattutino fa risparmiare tempo ogni giorno."
+  }
+ ],
+ "35": [
+  {
+   "q": "Claude può leggere foto e scansioni?",
+   "o": [
+    "Sì, anche grafici e appunti a mano",
+    "No",
+    "Solo PDF"
+   ],
+   "c": 0,
+   "e": "Claude interpreta immagini, scontrini, grafici e scrittura a mano."
+  },
+  {
+   "q": "Claude genera fotografie realistiche?",
+   "o": [
+    "Sì",
+    "No: per la grafica usa Design, SVG o Artifacts",
+    "Solo in bianco e nero"
+   ],
+   "c": 1,
+   "e": "Per le foto serve un generatore dedicato."
+  },
+  {
+   "q": "Un uso pratico è...",
+   "o": [
+    "Fotografare scontrini e ottenere una tabella delle spese",
+    "Stampare foto",
+    "Ritoccare volti"
+   ],
+   "c": 0,
+   "e": "Claude estrae i dati dalle immagini."
+  }
+ ],
+ "36": [
+  {
+   "q": "Di chi è la responsabilità finale nel lavoro professionale?",
+   "o": [
+    "Di Claude",
+    "Del professionista",
+    "Di Anthropic"
+   ],
+   "c": 1,
+   "e": "Claude prepara e propone; decide e risponde il professionista."
+  },
+  {
+   "q": "Cosa fare con i dati di clienti e pazienti?",
+   "o": [
+    "Renderli anonimi prima di usarli",
+    "Caricarli così come sono",
+    "Pubblicarli"
+   ],
+   "c": 0,
+   "e": "L'anonimizzazione protegge le persone e rispetta il GDPR."
+  },
+  {
+   "q": "Cosa verificare sempre?",
+   "o": [
+    "Norme e numeri",
+    "Il font",
+    "Il nome del file"
+   ],
+   "c": 0,
+   "e": "Riferimenti normativi e calcoli vanno controllati."
+  }
+ ],
+ "37": [
+  {
+   "q": "Cosa non condividere mai con Claude?",
+   "o": [
+    "Password e dati di pagamento",
+    "Domande di cultura generale",
+    "Testi da correggere"
+   ],
+   "c": 0,
+   "e": "Condividi solo i dati necessari al compito."
+  },
+  {
+   "q": "Quali norme valgono anche per chi usa Claude?",
+   "o": [
+    "GDPR e AI Act",
+    "Nessuna",
+    "Solo norme statunitensi"
+   ],
+   "c": 0,
+   "e": "Le regole europee si applicano all'uso dell'IA."
+  },
+  {
+   "q": "Cosa verificare nelle risposte?",
+   "o": [
+    "Numeri, citazioni e consigli specialistici",
+    "Solo la grammatica",
+    "Nulla"
+   ],
+   "c": 0,
+   "e": "Verifica sempre ciò che ha conseguenze importanti."
+  }
+ ],
+ "38": [
+  {
+   "q": "Per quanti utenti è pensato il piano Team?",
+   "o": [
+    "Gruppi fino a 150 persone",
+    "Solo 1 persona",
+    "Oltre 10.000"
+   ],
+   "c": 0,
+   "e": "Team è per gruppi fino a 150 persone; Enterprise per esigenze avanzate."
+  },
+  {
+   "q": "Cosa controlla l'amministratore?",
+   "o": [
+    "Funzioni, connettori, Skills, costi e impostazioni di Claude Code",
+    "Solo il logo",
+    "Nulla"
+   ],
+   "c": 0,
+   "e": "L'amministratore governa l'uso in azienda."
+  },
+  {
+   "q": "Cosa serve oltre agli strumenti?",
+   "o": [
+    "Una policy interna con formazione",
+    "Niente",
+    "Un nuovo computer"
+   ],
+   "c": 0,
+   "e": "Regole chiare e formazione rendono l'adozione sicura."
+  }
+ ],
+ "39": [
+  {
+   "q": "Claude rifiuta una richiesta legittima. Cosa fai?",
+   "o": [
+    "Spieghi contesto e scopo",
+    "Insulti il modello",
+    "Chiudi l'account"
+   ],
+   "c": 0,
+   "e": "Spiegare il perché spesso risolve."
+  },
+  {
+   "q": "Cosa controllare per i problemi più comuni?",
+   "o": [
+    "Limiti, contesto, file e connettori",
+    "Il mouse",
+    "La stampante"
+   ],
+   "c": 0,
+   "e": "La maggior parte dei problemi nasce da uno di questi punti."
+  },
+  {
+   "q": "La conversazione è diventata lunghissima e Claude perde il filo. Cosa fai?",
+   "o": [
+    "Apri una nuova chat con un riassunto",
+    "Continui all'infinito",
+    "Cambi browser"
+   ],
+   "c": 0,
+   "e": "Una nuova chat con un riassunto riporta ordine."
+  }
+ ]
+}

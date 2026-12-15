@@ -24,14 +24,19 @@ Classifica le novità rimaste:
 
 ## 3. Modifica i file
 - Correggi e aggiungi testo in `contenuti/*.md`, nello stesso stile e con lo stesso schema dei capitoli.
+- Fai **la stessa modifica in inglese** nel file corrispondente di `contenuti-en/` (stessi titoli numerati,
+  schema inglese: `**Level:**`, `**In short:**`, `> **For experts.**`, `#### Chapter review`...).
+  Le due versioni devono restare allineate: stesso numero di capitoli, sezioni e prompt.
+- Se una domanda dei quiz (`quiz/it.json` e `quiz/en.json`) non è più corretta, aggiornala in entrambe le lingue.
 - Aggiungi una riga alla tabella dell'**Appendice E** (cronologia) per le novità importanti.
 - Aggiungi una riga all'**Appendice G** (registro delle versioni) con versione minore successiva
   (es. 1.0 → 1.1), data e riassunto.
 - In `sito.json` aggiorna `versione`, `verificato_al`, `ultimo_controllo` (formato "22 dicembre 2026")
   e aumenta `build` di 1.
 - In `aggiornamenti.json` aggiungi **in cima** un elemento:
-  `{"data": "22 dicembre 2026", "titolo": "…", "testo": "…", "pagine": [{"pagina": "<slug>", "nome": "Capitolo N"}]}`
-  (lo slug è il nome del file HTML senza `.html`, per esempio `09-artifacts`).
+  `{"data": "22 dicembre 2026", "titolo": "…", "testo": "…", "titolo_en": "…", "testo_en": "…",
+  "pagine": [{"id": "cap-09", "nome": "Capitolo 9", "nome_en": "Chapter 9"}]}`
+  (l'`id` è `cap-NN` per i capitoli, `app-x` per le appendici, per esempio `app-e`).
 - Controlla che `python3 strumenti/build.py` finisca senza errori.
 
 Se non c'è nessuna novità rilevante, aggiorna solo `ultimo_controllo` in `sito.json`

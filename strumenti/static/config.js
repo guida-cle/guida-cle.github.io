@@ -1,9 +1,15 @@
-/* Impostazioni del sito.
-   Per attivare le recensioni incolla qui l'indirizzo del progetto Supabase e la chiave "anon public"
-   (Supabase → Project Settings → API Keys: la "publishable key" che inizia con sb_publishable_,
-   oppure la vecchia "anon public"). La chiave anon è pubblica per natura: è protetta dalle regole
-   scritte in supabase/schema.sql. Non incollare MAI qui la chiave "secret" o "service_role". */
+/* Impostazioni del sito: le modifica Manuel direttamente su GitHub (matita → Commit changes).
+
+   RECENSIONI (Supabase)
+   supabaseUrl: il "Project URL" (Project Settings → Data API), tipo https://abcd1234.supabase.co
+   supabaseAnonKey: la "publishable key" (Project Settings → API Keys), inizia con sb_publishable_
+   (va bene anche la vecchia chiave "anon public"). Sono dati pubblici per natura, protetti dalle
+   regole di supabase/schema.sql. Non incollare MAI qui la "secret key" o la "service_role".
+
+   STATISTICHE (GoatCounter, facoltative, senza cookie)
+   goatcounter: solo il nome scelto su goatcounter.com, per esempio "manualeclaude". Vuoto = spente. */
 window.MANUALE_CONFIG = {
   supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseAnonKey: "",
+  goatcounter: ""
 };

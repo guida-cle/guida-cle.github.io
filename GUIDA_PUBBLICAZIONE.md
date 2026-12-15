@@ -76,6 +76,45 @@ Cosa decidi tu: ogni modifica pubblicata, e le proposte più grandi (nuovi capit
 Non è una sincronizzazione in tempo reale: tra un annuncio di Anthropic e il manuale passano al massimo
 circa 7 giorni, più il tempo della tua approvazione.
 
+## Parte 5 — Statistiche delle visite (facoltativo)
+
+Il sito non usa cookie. Se vuoi sapere quante persone lo visitano, puoi usare **GoatCounter**, un servizio
+gratuito per siti non commerciali che non usa cookie e non raccoglie dati personali (quindi niente banner).
+
+1. Vai su goatcounter.com e crea un account; scegli un codice, per esempio `manuale-claude`.
+2. Su GitHub apri `strumenti/static/config.js`, premi la matita e scrivi il codice tra le virgolette di
+   `goatcounter: ""` (per esempio `goatcounter: "manuale-claude"`). Premi **Commit changes**.
+3. Dopo 1–2 minuti le visite compaiono nella dashboard di GoatCounter. La pagina Privacy del sito
+   le menziona già.
+
+## Parte 6 — Un indirizzo tutto tuo (facoltativo, circa 10–15 € l'anno)
+
+All'inizio il sito ha un indirizzo come `tuonome.github.io/manuale-claude`. Se vuoi un indirizzo come
+`manualeclaude.it`, devi comprare il dominio presso un registrar (per esempio Aruba, Register.it, Namecheap,
+Cloudflare): costa circa 10–15 € l'anno. Il dominio lo compri tu: io non posso fare acquisti.
+
+1. **Verifica il dominio su GitHub** (consigliato, evita che altri lo usino): in alto a destra, foto
+   profilo → **Settings** → **Pages** → **Add a domain**, e segui le istruzioni (un record TXT nel DNS).
+2. Nel repository: **Settings** → **Pages** → **Custom domain**: scrivi il dominio e premi **Save**.
+3. Nel pannello DNS del registrar, cancella i record predefiniti del dominio principale e aggiungi
+   quattro record **A** che puntano a:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+4. Per la versione con `www`, aggiungi un record **CNAME** `www` che punta a `tuonome.github.io`
+   (senza il nome del repository). GitHub reindirizza da solo tra le due versioni.
+5. Quando il DNS è attivo (da pochi minuti fino a 24 ore), torna in **Settings** → **Pages** e spunta
+   **Enforce HTTPS**.
+6. Scrivimi il nuovo indirizzo: aggiorno `indirizzo` in `sito.json` (serve per la sitemap, l'anteprima
+   sui social e il feed RSS) con una pull request.
+
+Con la pubblicazione tramite GitHub Actions, come in questo sito, non serve nessun file `CNAME` nel repository.
+Non usare record "jolly" come `*.manualeclaude.it`.
+
+## Parte 7 — La versione inglese
+
+Il sito ha anche la versione inglese completa all'indirizzo `/en/` (pulsante **EN** / **IT** in alto).
+Si genera da sola dalla cartella `contenuti-en/`. Gli aggiornamenti settimanali la tengono allineata
+all'italiano. Gli schemi (le figure) restano in italiano.
+
 ## Costi
 
 Zero. GitHub Pages è gratuito per i repository pubblici. Il piano Free di Supabase basta ampiamente per

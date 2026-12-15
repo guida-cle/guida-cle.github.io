@@ -9,5 +9,38 @@
   "verificato_al": "15 dicembre 2026",
   "ultimo_controllo": "15 dicembre 2026",
   "indirizzo": "",
-  "build": "1"
+  "build": "1",
+  "contatto_email": "",
+  "goatcounter": "",
+  "en": {
+    "titolo": "The Complete Claude Manual",
+    "titolo_breve": "Claude Manual",
+    "sottotitolo": "From first use to professional use",
+    "descrizione": "A free, unofficial guide to Claude: prompting, Projects, Artifacts, the suite, connectors, agents, Claude Code and the API, with ready-to-copy prompts.",
+    "verificato_al": "15 December 2026",
+    "ultimo_controllo": "15 December 2026"
+  },
+  "download": [
+    {
+      "file": "Manuale_Claude.pdf",
+      "nome": "Manuale completo (PDF)",
+      "nome_en": "Complete manual (PDF, Italian)",
+      "desc": "121 pagine, edizione 1.0",
+      "desc_en": "121 pages, edition 1.0"
+    },
+    {
+      "file": "Manuale_Claude_Presentazione.pdf",
+      "nome": "Presentazione (PDF)",
+      "nome_en": "Slide deck (PDF, Italian)",
+      "desc": "59 slide da proiettare o stampare",
+      "desc_en": "59 slides to present or print"
+    },
+    {
+      "file": "Manuale_Claude_Presentazione.pptx",
+      "nome": "Presentazione (PowerPoint)",
+      "nome_en": "Slide deck (PowerPoint, Italian)",
+      "desc": "59 slide modificabili con note del relatore",
+      "desc_en": "59 editable slides with speaker notes"
+    }
+  ]
 }
