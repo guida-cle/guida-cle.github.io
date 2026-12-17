@@ -12,6 +12,8 @@ Questo repository contiene il sito del "Manuale completo di Claude" di Manuel De
 - `quiz/it.json` e `quiz/en.json`: 3 domande per capitolo ({q, o[3], c = indice della risposta giusta, e}).
 - `strumenti/build.py`: trasforma i Markdown in sito (`python3 strumenti/build.py`; esce in `_site/`).
   Servono pandoc 3.x e beautifulsoup4.
+- `strumenti/documenti/`: genera i file scaricabili in `download/` (manuale Word e PDF dagli stessi Markdown,
+  presentazione PowerPoint e PDF da `presentazione/build.js` e `notes.js`): `bash strumenti/documenti/build.sh`.
 - `strumenti/static/`: stile, script e `config.js` (chiavi pubbliche di Supabase per le recensioni).
 - `sito.json`: titolo, versione, date "verificato al" e "ultimo controllo".
 - `aggiornamenti.json`: elenco delle modifiche mostrate nella pagina Novità (la più recente per prima).

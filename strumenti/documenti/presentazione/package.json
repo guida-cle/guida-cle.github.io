@@ -1,0 +1,9 @@
+{
+  "name": "manuale-claude-presentazione",
+  "private": true,
+  "description": "Genera la presentazione PowerPoint del Manuale completo di Claude",
+  "license": "CC-BY-NC-SA-4.0",
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

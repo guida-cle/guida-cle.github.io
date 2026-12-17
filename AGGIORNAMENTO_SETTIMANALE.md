@@ -37,9 +37,30 @@ Classifica le novità rimaste:
   `{"data": "22 dicembre 2026", "titolo": "…", "testo": "…", "titolo_en": "…", "testo_en": "…",
   "pagine": [{"id": "cap-09", "nome": "Capitolo 9", "nome_en": "Chapter 9"}]}`
   (l'`id` è `cap-NN` per i capitoli, `app-x` per le appendici, per esempio `app-e`).
+- **Presentazione**: se la modifica cambia qualcosa che compare nelle slide (testo in
+  `strumenti/documenti/presentazione/build.js`) o nelle note del relatore (`strumenti/documenti/presentazione/notes.js`),
+  correggi anche lì, in italiano, con lo stesso stile. Non aggiungere né togliere slide: le note sono una per slide,
+  nello stesso ordine, e il build si ferma se il numero non torna. Versione, data, pagine e capitoli
+  si aggiornano da soli (segnaposto come `{{VERSIONE}}` e `{{PAGINE}}`).
 - Controlla che `python3 strumenti/build.py` finisca senza errori.
 
-Se non c'è nessuna novità rilevante, aggiorna solo `ultimo_controllo` in `sito.json`
+## 3b. Rigenera manuale Word/PDF e presentazione
+Dopo aver aggiornato testi e `sito.json`, dalla radice del repository esegui:
+
+```
+bash strumenti/documenti/build.sh
+```
+
+Lo script rifà, dagli stessi Markdown di `contenuti/`, i file scaricabili del sito in `download/`
+(`Manuale_Claude.docx`, `Manuale_Claude.pdf`, `Manuale_Claude_Presentazione.pptx`, `Manuale_Claude_Presentazione.pdf`)
+e aggiorna in `sito.json` le descrizioni dei download (pagine, slide, edizione).
+Servono pandoc 3.x, LibreOffice (`soffice`), poppler-utils, python3 con python-docx, Pillow e numpy, Node.js con npm:
+se manca qualcosa installalo (per esempio `apt-get install -y libreoffice-writer libreoffice-impress poppler-utils`,
+`pip install python-docx pillow numpy`). Se il build non riesce, apri comunque la PR e spiegalo in cima alla descrizione.
+Poi controlla a campione il PDF (copertina, indice con i numeri di pagina, una pagina modificata) e rilancia
+`python3 strumenti/build.py`. Includi nella PR tutti i file di `download/` cambiati.
+
+Se non c'è nessuna novità rilevante, aggiorna solo `ultimo_controllo` in `sito.json`, **non** rigenerare i documenti
 e apri comunque la PR con titolo "Controllo settimanale: nessuna modifica".
 
 ## 4. Apri la pull request
@@ -47,5 +68,6 @@ e apri comunque la PR con titolo "Controllo settimanale: nessuna modifica".
 - Nella descrizione, in italiano semplice:
   1. elenco delle modifiche, ognuna con il capitolo e il link alla fonte ufficiale;
   2. novità scartate e perché (una riga ciascuna);
-  3. proposte più grandi che richiedono una decisione di Manuel.
+  3. proposte più grandi che richiedono una decisione di Manuel;
+  4. file scaricabili rigenerati: pagine del manuale, numero di slide e slide o note della presentazione cambiate.
 - Non fare merge: lo fa Manuel.

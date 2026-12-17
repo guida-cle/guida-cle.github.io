@@ -29,6 +29,13 @@
       "desc_en": "121 pages, edition 1.0"
     },
     {
+      "file": "Manuale_Claude.docx",
+      "nome": "Manuale completo (Word)",
+      "nome_en": "Complete manual (Word, Italian)",
+      "desc": "121 pagine, edizione 1.0, modificabile",
+      "desc_en": "121 pages, edition 1.0, editable"
+    },
+    {
       "file": "Manuale_Claude_Presentazione.pdf",
       "nome": "Presentazione (PDF)",
       "nome_en": "Slide deck (PDF, Italian)",
