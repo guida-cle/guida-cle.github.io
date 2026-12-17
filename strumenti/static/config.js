@@ -9,7 +9,7 @@
    STATISTICHE (GoatCounter, facoltative, senza cookie)
    goatcounter: solo il nome scelto su goatcounter.com, per esempio "manualeclaude". Vuoto = spente. */
 window.MANUALE_CONFIG = {
-  supabaseUrl: "https://tdjtfyoyextswmdeltol.supabase.co/rest/v1/",
+  supabaseUrl: "https://tdjtfyoyextswmdeltol.supabase.co",
   supabaseAnonKey: "sb_publishable_IR6mCqzdzgvXme22qS13pA_i8D-lblb",
   goatcounter: ""
 };
