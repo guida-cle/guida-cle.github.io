@@ -4,7 +4,7 @@
 
 **Livello:** Intermedio (accessibile anche a chi non programma)
 
-**In breve:** scoprirai Claude Code, l'agente di programmazione di Anthropic, e farai il tuo primo progetto.
+**In breve:** scoprirai Claude Code, l'agente di programmazione di Anthropic, farai il tuo primo progetto e imparerai comandi e scorciatoie essenziali.
 
 ### 23.1 Cos'è e a chi serve
 
@@ -87,8 +87,63 @@ Quando hai finito, dimmi come vederlo nel browser.
 | `/effort` | Regola il livello di impegno |
 | `/usage` | Mostra cosa consuma i tuoi limiti |
 | `/doctor` | Controlla e ripara la configurazione |
+| `/context` | Mostra quanto è pieno il contesto e cosa lo occupa |
+| `/compact` | Riassume la conversazione per liberare spazio |
+| `/rewind` | Torna a un punto precedente (codice, conversazione o entrambi) |
+| `/btw` | Domanda veloce che non entra nella conversazione |
+| `/plan` | Fa scrivere a Claude un piano prima di lavorare |
+| `/diff` | Mostra le modifiche fatte ai file |
+| `/permissions` | Regole di permesso e divieto |
+| `/init` | Crea il file CLAUDE.md del progetto |
 | `Maiusc+Tab` | Cambia modalità dei permessi |
 | `/` | Mostra comandi e Skills disponibili |
+
+### 23.6 Scorciatoie da tastiera e prefissi
+
+Nella sessione interattiva bastano pochi tasti per controllare il lavoro. Questi sono i più utili:
+
+| Tasto | Cosa fa |
+|---|---|
+| `Esc` | Ferma Claude a metà di un'azione e conserva il lavoro fatto fin lì: puoi correggere la direzione |
+| `Esc` `Esc` (con la casella vuota) | Apre il menu per tornare indietro (lo stesso di `/rewind`) |
+| `Maiusc+Tab` | Cambia modalità dei permessi |
+| `Ctrl+C` | Interrompe; con la casella vuota, premuto due volte, chiude Claude Code |
+| `Ctrl+R` | Cerca tra i messaggi scritti in precedenza |
+| `Ctrl+O` | Mostra il dettaglio di ciò che Claude sta facendo (file letti, comandi) |
+| `Ctrl+B` | Manda in background un comando o un agente in esecuzione |
+| `Ctrl+T` | Mostra o nasconde la lista delle attività di Claude |
+| `Ctrl+G` | Apre il messaggio nel tuo editor di testo, comodo per i prompt lunghi |
+| `Ctrl+V` (`Alt+V` su Windows) | Incolla un'immagine, per esempio lo screenshot di un errore |
+| `Alt+P` (`Option+P` su Mac) | Cambia modello senza perdere il testo che stai scrivendo |
+| `?` (con la casella vuota) | Mostra l'elenco delle scorciatoie |
+
+Tre caratteri all'inizio del messaggio cambiano il suo significato:
+
+- **`/`** apre il menu di comandi e Skills;
+- **`!`** esegue direttamente un comando della shell (per esempio `!git status`) e ne passa il risultato a Claude;
+- **`@`** inserisce un file o una cartella nel messaggio (per esempio `@src/login.js`), con il completamento automatico del percorso.
+
+> **Su Mac.** Le scorciatoie con `Alt` richiedono di impostare il tasto Option come "Meta" nelle preferenze del terminale; la documentazione ufficiale spiega come fare per ogni terminale.
+
+### 23.7 Claude Code e gli altri strumenti di programmazione con l'IA
+
+Gli strumenti che "scrivono codice con l'IA" non sono tutti uguali. Per capire quando scegliere Claude Code conviene distinguere tre famiglie:
+
+| Famiglia | Come lavora | Adatta a |
+|---|---|---|
+| **Generatori di app nel browser** | Descrivi un'app e la piattaforma la crea e la pubblica sulla propria infrastruttura, con tecnologie scelte da lei | Prototipi rapidi e app semplici, senza installare nulla |
+| **Assistenti nell'editor** | Suggeriscono righe e blocchi di codice mentre scrivi nel file aperto | Chi programma e vuole scrivere più velocemente |
+| **Agenti come Claude Code** | Lavorano sull'intero progetto: leggono i file, eseguono comandi e test, usano Git, seguono le regole del CLAUDE.md | Progetti veri, codice esistente, lavori in più passi, automazioni |
+
+Claude Code non sostituisce il tuo editor né decide la tecnologia al posto tuo: lavora **dentro** il tuo progetto e con i tuoi strumenti. Per restare dentro Claude: un Artifact basta per una pagina o un piccolo strumento in chat (capitolo 9), Claude Design per prototipi e grafica (capitolo 15), Claude Code quando serve un progetto completo da mantenere nel tempo (capitolo 28).
+
+```
+Sto valutando come costruire [descrivi il progetto]. Ho queste
+competenze: [nessuna / so usare il terminale / programmo in ...].
+Confronta per il mio caso un Artifact, Claude Design e Claude Code:
+cosa ottengo, cosa devo saper fare, come si pubblica e come si
+mantiene nel tempo. Alla fine consigliami da dove partire.
+```
 
 #### Ripasso del capitolo
 
@@ -96,16 +151,19 @@ Quando hai finito, dimmi come vederlo nel browser.
 
 - Claude Code lavora direttamente sui file del progetto e richiede un piano Pro o superiore.
 - Si usa da terminale, editor, app desktop, web e telefono.
+- `Esc` ferma Claude, `Esc Esc` apre il menu per tornare indietro; `!` esegue un comando della shell, `@` include un file.
+- Rispetto ai generatori di app nel browser e agli assistenti nell'editor, Claude Code lavora sull'intero progetto con i tuoi strumenti.
 
 **Mettiti alla prova**
 
 1. Installa Claude Code e crea un sito di una pagina seguendo il paragrafo 23.4.
+2. Durante una sessione premi `?` per vedere le scorciatoie, poi prova `!git status` e un messaggio con `@` seguito dal nome di un file.
 
 ## 24. Usare Claude Code come un professionista
 
 **Livello:** Avanzato
 
-**In breve:** imparerai le funzioni avanzate di Claude Code: configurazione, permessi, automazioni, agenti multipli, revisione del codice e integrazioni.
+**In breve:** imparerai le funzioni avanzate di Claude Code: configurazione, permessi, automazioni, agenti multipli, revisione del codice e integrazioni; poi come gestire il contesto, tornare indietro, scrivere prompt efficaci, lavorare in sicurezza e scegliere lo strumento giusto, con flussi di lavoro pronti.
 
 ### 24.1 Il file CLAUDE.md
 
@@ -348,7 +406,250 @@ claude -p "Elenca i file TODO del progetto" --output-format json
 
 Con le **GitHub Actions** (e con GitLab CI/CD) Claude Code può rispondere quando qualcuno lo menziona in una issue o in una pull request, fare revisioni automatiche e correggere i test che falliscono. La configurazione guidata parte dal comando `/install-github-app` dentro Claude Code.
 
-> **Per esperti.** Per i lavori lunghi in autonomia combina: plan mode per il piano, auto mode per l'esecuzione, un subagent revisore, hook che eseguono test e lint, e `/goal` con una condizione verificabile (per esempio "tutti i test passano"). Per vedere cosa consuma i limiti usa `/usage`.
+
+### 24.10 Gestire il contesto: /context, /compact e /clear
+
+Il **contesto** è tutto ciò che Claude ha davanti in un certo momento della sessione: le istruzioni di sistema, i file CLAUDE.md, la memoria automatica, i nomi degli strumenti MCP, le descrizioni delle Skills, la conversazione, i file letti e il risultato dei comandi eseguiti. Si misura in token.
+
+**Cosa si carica prima ancora che tu scriva:** CLAUDE.md (per intero, a ogni sessione), la memoria automatica, i nomi degli strumenti dei server MCP (i dettagli arrivano solo quando servono) e le descrizioni delle Skills (il contenuto completo arriva solo quando una Skill viene usata). **Cosa cresce mentre Claude lavora:** ogni file letto, ogni ricerca, l'output dei test e dei comandi, le risposte.
+
+I comandi per tenerlo sotto controllo:
+
+| Comando | Quando usarlo |
+|---|---|
+| `/context` | Per vedere quanto è pieno il contesto, diviso per categoria, con suggerimenti per alleggerirlo |
+| `/compact` | Per riassumere la conversazione e liberare spazio restando nella stessa sessione. Puoi indicare cosa conservare: `/compact tieni le modifiche all'API e i comandi dei test` |
+| `/clear` | Per iniziare da zero quando passi a un lavoro diverso. `/clear nome` dà un nome alla conversazione che lasci, così la ritrovi con `/resume` |
+| `/memory` | Per vedere e modificare i file CLAUDE.md caricati e la memoria automatica |
+
+Claude Code **compatta da solo** la conversazione quando il contesto si avvicina al limite, quindi una sessione lunga non si interrompe. Dopo la compattazione CLAUDE.md, la memoria automatica e il piano scritto in plan mode vengono ricaricati dal disco; il resto della conversazione diventa un riassunto. Le istruzioni che devono valere sempre vanno quindi nel CLAUDE.md, non solo nella chat.
+
+La maggior parte dei modelli attuali ha una finestra di **1 milione di token**, quindi restare senza spazio è raro. Il contesto conta comunque per due motivi:
+
+- **costo:** a ogni richiesta Claude rilegge l'intera conversazione. Una sessione che ha accumulato tre lavori diversi li "ripaga" a ogni messaggio del quarto (con lo sconto della cache finché è attiva: circa un'ora con un abbonamento, cinque minuti con una chiave API);
+- **qualità:** un contesto pulito e concentrato sul compito dà risposte migliori.
+
+**Le regole pratiche:**
+
+1. `/clear` tra un lavoro e l'altro: non costa nulla.
+2. Se hai corretto Claude due volte sulla stessa cosa e sbaglia ancora, non aggiungere una terza correzione: fai `/clear` e scrivi un prompt migliore che includa ciò che hai imparato.
+3. Prima di un lavoro lungo, `/compact` con l'indicazione di cosa conservare.
+4. Fai leggere a un subagent le ricerche lunghe: i file restano nel suo contesto e a te torna solo il riassunto.
+5. Tieni il CLAUDE.md sotto le 200 righe; sposta il materiale di consultazione in Skills o in file dentro `.claude/rules/`.
+6. Con `/usage` vedi cosa consuma i limiti (anche per Skill, subagent, plugin e server MCP).
+
+### 24.11 Tornare indietro: checkpoint, /rewind, /branch e /btw
+
+Claude Code salva automaticamente un **checkpoint** (un punto di ripristino) a ogni messaggio che invii: registra le modifiche ai file fatte con i suoi strumenti di modifica. I checkpoint restano anche se chiudi e riprendi la sessione.
+
+Con **`/rewind`** (alias `/undo` e `/checkpoint`), oppure premendo **`Esc` due volte** con la casella vuota, si apre l'elenco dei tuoi messaggi. Scegli il punto e poi l'azione:
+
+- **Ripristina codice e conversazione:** torna esattamente a quel momento;
+- **Ripristina la conversazione:** torna a quel messaggio ma tiene il codice attuale;
+- **Ripristina il codice:** annulla le modifiche ai file ma tiene la conversazione;
+- **Riassumi da qui / Riassumi fino a qui:** comprime una parte della conversazione per liberare spazio, come un `/compact` mirato.
+
+Questo rende sicuro provare prima la strada più ambiziosa: se non funziona, torni indietro.
+
+> **Attenzione ai limiti.** I checkpoint non registrano i file modificati **solo** da comandi della shell (per esempio uno script o `rm`), né di solito le modifiche fatte dai subagent, e se ripristini il codice puoi perdere le modifiche che tu o un'altra sessione avete fatto dopo quel punto. I checkpoint servono per correggere in fretta dentro una sessione: **non sostituiscono Git**. Continua a fare commit.
+
+Altri comandi per gestire le sessioni:
+
+| Comando | Cosa fa |
+|---|---|
+| `/branch [nome]` | Crea un ramo della conversazione: provi un'altra direzione e l'originale resta intatto (ci torni con `/resume`) |
+| `/fork [compito]` | Copia la conversazione in una sessione in background e tu continui a lavorare qui |
+| `/btw domanda` | Fa una domanda veloce su ciò che c'è nella sessione senza aggiungerla alla conversazione; funziona anche mentre Claude lavora |
+| `/rename nome` | Dà un nome alla sessione; da terminale la riprendi con `claude --resume nome` |
+| `claude --continue` | Riprende l'ultima sessione nella cartella |
+
+```
+/btw come si chiamava il file di configurazione di cui parlavamo prima?
+```
+
+### 24.12 Scrivere prompt efficaci per Claude Code
+
+Le regole del capitolo 5 valgono anche qui, ma in Claude Code c'è una differenza: Claude **legge il progetto da solo** e trova struttura, convenzioni e test più in fretta di quanto potresti spiegarli. Il prompt deve quindi dare ciò che **non si trova nel codice**: il sintomo, il file da cui partire, cosa significa "finito", le tue preferenze tra due soluzioni valide.
+
+| Invece di | Scrivi |
+|---|---|
+| "sistema il bug del login" | "gli utenti dicono che il login fallisce dopo la scadenza della sessione. Guarda il rinnovo del token in src/auth/, scrivi un test che riproduce il problema e poi correggilo" |
+| "aggiungi un calendario" | "segui lo schema di WidgetMeteo.php e crea un widget calendario che permetta di scegliere il mese e di scorrere gli anni. Nessuna libreria nuova" |
+
+**Dai a Claude il materiale invece di descriverlo:** `@percorso/file` per includere un file, uno screenshot incollato con `Ctrl+V` per un errore o un modello grafico, l'output di un comando passato con una pipe:
+
+```
+cat errore.log | claude -p "cosa sta succedendo qui?"
+```
+
+**Quando non hai le idee chiare, fatti intervistare.** Claude ti fa domande a scelta multipla finché può scrivere una specifica; poi apri una sessione nuova e costruisci da lì, con un contesto pulito e una definizione scritta di "finito".
+
+```
+Voglio aggiungere [funzione] ma non ci ho ancora pensato bene.
+Intervistami finché non sei in grado di scrivere la specifica,
+poi scrivila nel file SPEC.md.
+```
+
+**Quando vuoi la versione completa, dillo.** Claude tende a leggere le richieste in modo prudente e a costruire il minimo indispensabile. Scrivere "sii ambizioso" e descrivere cosa ti aspetti (stati vuoti e di errore, salvataggio, navigazione da tastiera) gli dice quanto vuoi, cosa che dal codice non può sapere.
+
+```
+Costruisci la pagina delle impostazioni dal modello grafico allegato.
+Sii ambizioso: stati vuoti e di errore, salvataggio funzionante,
+navigazione da tastiera, non solo l'impaginazione.
+```
+
+**Dagli un controllo da eseguire.** Claude si ferma quando il lavoro *sembra* finito. Se ha qualcosa che risponde "passa" o "non passa" (test, compilazione, linter, uno screenshot da confrontare) può verificare da solo e correggere. Chiedi sempre le **prove**: il comando eseguito e il suo risultato, non solo "i test passano".
+
+**Abitudini che oggi non servono più** (secondo le buone pratiche ufficiali):
+
+- scrivere IMPORTANTE o usare le maiuscole: i modelli attuali seguono una riga scritta in modo semplice; se una regola non ammette eccezioni, va in un hook o in una regola di divieto;
+- "pensa passo passo", "sii accurato": il controllo vero è il livello di impegno (`/effort`); per una sola domanda difficile scrivi `ultrathink` nel messaggio;
+- "continua finché non hai finito": per i lavori lunghi usa piuttosto `/goal` o un hook `Stop`;
+- descrivere nel CLAUDE.md l'architettura e la disposizione dei file: Claude la legge da solo; scrivi solo ciò che nel repository non c'è.
+
+**Quando un prompt diventa permanente.** Se correggi Claude due volte sulla stessa convenzione, aggiungila al CLAUDE.md. Se scrivi spesso lo stesso prompt per iniziare un lavoro, o incolli per la terza volta la stessa procedura, trasformalo in una **Skill** (capitolo 20). Se qualcosa deve succedere sempre, senza chiedere, scrivi un **hook**.
+
+### 24.13 Sicurezza: regole che non ammettono eccezioni
+
+Ogni istruzione che dai a Claude Code è di uno di due tipi:
+
+| | Decide Claude (non garantito) | Applica Claude Code (garantito) |
+|---|---|---|
+| Cosa fare | Prompt, CLAUDE.md, Skills | Hook |
+| Cosa può toccare | Il controllo automatico dell'auto mode | Regole `deny`, sandbox, impostazioni gestite dall'azienda |
+| Quando è finito | Richiesta di prove, `/goal`, `/code-review` | Test, hook `Stop`, integrazione continua |
+| Chi ha l'ultima parola | Il riassunto di Claude | Protezione dei rami, una persona che approva l'unione |
+
+Una riga come "non leggere mai il file .env" nel CLAUDE.md viene seguita quasi sempre, ma resta una richiesta. Per le regole che devono valere **sempre** usa la configurazione:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm test)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  }
+}
+```
+
+Le regole **`deny` valgono in ogni modalità**, anche in auto mode. Hanno però dei limiti: confrontano le chiamate agli strumenti, non le intenzioni. Una regola `Read` blocca anche `cat .env`, ma non uno script che apre il file. Per un limite a livello di sistema operativo su file e rete attiva la **sandbox** con `/sandbox` (macOS, Linux e WSL2): limita i comandi della shell e rispetta anche le tue regole di divieto.
+
+**Prompt injection.** È il tentativo di far eseguire a Claude istruzioni nascoste in una pagina web, un file, un commento o un messaggio. Claude Code ha diverse difese: i permessi, l'approvazione dei comandi di rete come `curl` in modalità manuale, la richiesta di **fiducia** quando apri una cartella nuova, un'approvazione separata per i server MCP del file `.mcp.json`; in auto mode il controllo automatico blocca, tra l'altro, le azioni che sembrano guidate da contenuti letti invece che da te. Nessuna difesa è perfetta, quindi:
+
+1. rileggi i comandi proposti prima di approvarli;
+2. non passare a Claude contenuti di cui non ti fidi senza guardarli;
+3. controlla le modifiche ai file critici;
+4. per script e servizi esterni sconosciuti usa una macchina virtuale o un container;
+5. installa server MCP e plugin solo da fonti di cui ti fidi: Anthropic non verifica la sicurezza dei server MCP;
+6. segnala comportamenti sospetti con `/feedback`.
+
+**Le due estremità dei permessi.** In modalità manuale approvi ogni modifica e ogni comando: è sicura, ma dopo il decimo permesso si tende ad approvare senza leggere. `bypassPermissions` approva tutto ciò che le regole non vietano e ha senso **solo** in un container usa e getta. L'auto mode sta in mezzo: lavora senza fermarsi per le azioni di routine e blocca quelle rischiose (per esempio `curl | bash`, rilasci in produzione, push forzati sul lavoro altrui, dati sensibili inviati all'esterno). Le azioni bloccate compaiono in `/permissions`, dove puoi approvarle. Se dici in chat "non fare push finché non ho controllato", il controllo automatico ne tiene conto, ma ciò che conta davvero va comunque in una regola `deny`.
+
+```
+Esegui /security-review sulle modifiche di questo ramo. Poi
+controlla .claude/settings.json e proponimi le regole deny che
+mancano per proteggere file di segreti, chiavi e cartelle che
+non devono essere toccate. Non modificare nulla finché non approvo.
+```
+
+### 24.14 Flussi di lavoro pronti
+
+Ricette per i lavori più comuni. Ognuna funziona da terminale, editor, app desktop o web.
+
+**Entrare in un progetto che non conosci.** Parti da domande generali, poi scendi nei dettagli:
+
+```
+Dammi una panoramica di questo progetto: a cosa serve, come è
+organizzato, come si avvia e come si eseguono i test. Poi spiegami
+come sono gestiti i dati e l'autenticazione, e prepara un glossario
+dei termini specifici del progetto.
+```
+
+**Correggere un bug partendo da un test.** Dai il comando per riprodurre il problema e chiedi prima un test che fallisce:
+
+```
+Quando eseguo [comando] ottengo questo errore: [incolla l'errore].
+Succede [sempre / ogni tanto]. Trova la causa, scrivi prima un test
+che riproduce il problema e fallisce, poi correggi il codice finché
+il test passa. Mostrami il comando dei test e il risultato.
+```
+
+**Rifare il codice senza rompere nulla (refactoring).** A piccoli passi, con i test dopo ogni passo:
+
+```
+Voglio rendere più moderno [file o modulo] mantenendo esattamente
+lo stesso comportamento. Prima elenca i test che coprono questo
+codice e aggiungi quelli che mancano. Poi procedi a piccoli passi,
+eseguendo i test dopo ognuno. Se un test fallisce, fermati e
+spiegami perché.
+```
+
+**Aggiungere test al codice scoperto.**
+
+```
+Trova le funzioni di [file] non coperte dai test. Aggiungi test che
+seguono lo stile di quelli esistenti, compresi i casi limite: valori
+vuoti, errori, input inattesi. Esegui i nuovi test e correggi quelli
+che falliscono.
+```
+
+**Revisione rispetto alla specifica.** Un revisore che non ha visto come è stato scritto il codice trova più problemi. Chiedi di ignorare lo stile, altrimenti troverà sempre "qualcosa":
+
+```
+Usa un subagent per controllare le modifiche rispetto a SPEC.md:
+verifica che ogni requisito sia realizzato e che i casi limite
+indicati abbiano i test. Segnala solo i problemi di correttezza,
+non quelli di stile.
+```
+
+**Pull request e documentazione.** "Riassumi le modifiche che ho fatto al modulo X", poi "crea una pull request" e "evidenzia i rischi"; per la documentazione: "trova le funzioni senza commenti nel modulo X e documentale nello stile del progetto".
+
+**Prima di lasciare Claude lavorare da solo**, per esempio di notte o in un'attività programmata, rispondi a cinque domande:
+
+1. Sa cosa vuol dire "finito"? (una condizione con `/goal`, una specifica, un test da far passare)
+2. Può verificare il proprio lavoro? (test, hook `Stop`, una revisione)
+3. Cosa può toccare? (regole di permesso, sandbox, un worktree, un solo ramo su cui fare push)
+4. Cosa lo ferma? (`--max-turns`, `--max-budget-usd`, un limite di spesa)
+5. Dove va il risultato e chi lo approva? (una pull request che una persona unisce)
+
+### 24.15 CLAUDE.md, Skills, subagent, hook o MCP: quale scegliere
+
+Gli strumenti per estendere Claude Code si somigliano, ma si caricano in modo diverso e servono a cose diverse:
+
+| Strumento | Cosa fa | Quando usarlo | Peso sul contesto |
+|---|---|---|---|
+| **CLAUDE.md** | Istruzioni lette a ogni sessione | Regole "fai sempre così", comandi di build e test | A ogni richiesta |
+| **`.claude/rules/`** | Regole divise per argomento, anche solo per certi percorsi | Linee guida per un linguaggio o una cartella | Sempre, o solo quando Claude lavora su quei file |
+| **Skill** | Istruzioni, conoscenze e procedure richiamabili | Materiale di consultazione, procedure ripetibili (`/rilascio`) | Basso: la descrizione sempre, il contenuto quando serve |
+| **Subagent** | Un lavoratore con un contesto separato che restituisce un riassunto | Ricerche che leggono molti file, lavoro in parallelo, revisione indipendente | Separato dalla sessione principale |
+| **Hook** | Un comando che parte sempre a un certo evento | Formattare dopo ogni modifica, bloccare azioni pericolose, notifiche | Nullo, salvo ciò che l'hook restituisce |
+| **Server MCP** | Collegamento a servizi esterni | Database, Slack, browser, strumenti dell'azienda | Basso: i nomi degli strumenti, i dettagli quando servono |
+| **Plugin** | Un pacchetto con Skills, hook, subagent e server MCP | Riusare la stessa configurazione in più progetti o condividerla | Quello dei componenti |
+
+**Quando aggiungere cosa** (l'ordine tipico secondo la documentazione):
+
+- Claude sbaglia due volte una convenzione → **CLAUDE.md**;
+- scrivi sempre lo stesso prompt per iniziare un lavoro → **Skill**;
+- copi dati da un sito che Claude non vede → **server MCP**;
+- un'attività secondaria riempie la conversazione di output → **subagent**;
+- vuoi che qualcosa succeda sempre, senza chiedere → **hook**;
+- un secondo progetto ha bisogno della stessa configurazione → **plugin**.
+
+**Se lo stesso elemento esiste in due posti:** i CLAUDE.md e gli hook valgono **tutti** (se si contraddicono, Claude può seguire l'uno o l'altro: tienili coerenti). Per Skills, subagent e server MCP con lo stesso nome ne vale **uno solo**: quello distribuito dall'organizzazione vince sempre; poi, per le Skills, la tua personale vince su quella del progetto; per i subagent, quello del progetto vince su quello personale; per i server MCP, quello aggiunto da te in quel progetto, poi quello condiviso del progetto, poi quello valido in tutti i tuoi progetti.
+
+**Quanto costano i subagent.** Claude li usa già da solo (per esempio l'agente integrato *Explore* per le ricerche nel codice). Convengono per lavori indipendenti in parallelo, per tenere fuori dalla conversazione output lunghi e per avere un revisore che non ha visto come è stato scritto il codice. Ogni subagent però consuma token e deve prima raccogliere il contesto, quindi a volte è più lento. Per risparmiare: `model: haiku` per i lavori semplici, riassunti brevi, e `tools: Read, Grep, Glob` per un revisore che non può modificare nulla (un limite garantito da Claude Code, non solo richiesto nel prompt). Con `/usage` vedi quanto consuma ogni tipo di subagent.
+
+**Il modello giusto per la fase giusta.** L'alias `opusplan` usa Opus in plan mode per ragionare sull'architettura e passa automaticamente a Sonnet per scrivere il codice: `/model opusplan`.
+
+```
+Guarda come lavoro in questo progetto (CLAUDE.md, .claude/ e le
+ultime sessioni). Dimmi quali istruzioni del CLAUDE.md dovrebbero
+diventare Skills, regole in .claude/rules/ o hook, e quali puoi
+togliere perché le ricavi leggendo il codice. Proponi le modifiche
+senza applicarle.
+```
+
+> **Per esperti.** Per i lavori lunghi in autonomia combina: un'intervista che produce SPEC.md, plan mode (o `opusplan`) per il piano, auto mode con regole `deny` e sandbox per l'esecuzione, un subagent revisore con soli permessi di lettura, un hook `Stop` che esegue test e lint, e `/goal` con una condizione verificabile (per esempio "tutti i test passano"). Usa `/clear` tra un lavoro e l'altro e `/usage` per vedere cosa consuma i limiti.
 
 #### Ripasso del capitolo
 
@@ -357,11 +658,17 @@ Con le **GitHub Actions** (e con GitLab CI/CD) Claude Code può rispondere quand
 - CLAUDE.md contiene le istruzioni permanenti del progetto.
 - Permessi, hook, subagent e MCP si configurano in file JSON e Markdown dentro .claude/.
 - Plan mode per pianificare, auto mode per l'autonomia controllata.
+- `/context` mostra cosa occupa il contesto; `/clear` tra un lavoro e l'altro; `/compact` per riassumere.
+- `/rewind` (o `Esc Esc`) riporta codice e conversazione a un punto precedente, ma non sostituisce Git.
+- Le regole che non ammettono eccezioni vanno in hook e regole `deny`, non nel CLAUDE.md.
+- Il prompt deve dare ciò che non si trova nel codice, più un controllo da eseguire.
 
 **Mettiti alla prova**
 
 1. Scrivi il CLAUDE.md di un tuo progetto e aggiungi un hook che formatta il codice.
 2. Crea un subagent revisore e usalo su una modifica.
+3. Aggiungi regole `deny` per i file .env, chiedi a Claude di leggerli e verifica che venga bloccato.
+4. Durante una sessione lunga esegui `/context`, poi prova `/rewind` per annullare l'ultima modifica.
 
 ## 25. API, Agent SDK e Managed Agents
 

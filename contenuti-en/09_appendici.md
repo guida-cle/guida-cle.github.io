@@ -13,10 +13,12 @@
 | **Artifact** | Content Claude creates in a separate window: page, app, chart, document, animation |
 | **Auto mode** | Claude Code mode in which an automatic check approves safe actions and blocks risky ones |
 | **Prompt caching** | Temporary storage of repeated parts of the prompt, to reduce costs and time |
+| **Checkpoint** | In Claude Code, a restore point saved with every message: `/rewind` takes code and conversation back to it |
 | **Claude Code** | Coding agent that works on the project's files |
 | **Claude Design / Docs / Slides / Data / Sheets / Whiteboards / Motion** | The products of the Claude suite for graphics, documents, presentations, dashboards, spreadsheets, whiteboards and animations |
 | **Claude Duet** | Proactive agent that follows email, calendar and other connected services |
 | **CLAUDE.md** | File with a project's permanent instructions for Claude Code |
+| **Compaction** | In Claude Code, the summary of the conversation that frees up context space (automatic or with `/compact`) |
 | **Connector** | A link between Claude and an external service (email, calendar, documents...) |
 | **Context window** | The amount of text Claude can consider at once |
 | **Effort** | Level that sets how much Claude reasons before answering |
@@ -44,6 +46,7 @@
 | **Adaptive reasoning** | The model's ability to decide how much to reason before answering |
 | **Remotion** | Library for creating videos by writing React code |
 | **Research** | Feature that consults many sources and produces a report with citations |
+| **Sandbox** | Isolated environment that limits the files and network that commands run by Claude Code can reach |
 | **Skill** | Package of instructions and tools that teaches Claude a specific task |
 | **SSO / SCIM** | Single sign-on with company credentials / automatic user management |
 | **Storyboard** | The sequence of scenes in a video or animation, with duration, images and text |
@@ -81,10 +84,18 @@
 | `/doctor` | Configuration diagnostics |
 | `/code-review` | Code review |
 | `/fork` | Copies the conversation into the background |
+| `/context` | What fills the context |
+| `/compact` | Summarizes the conversation to free up space |
+| `/rewind` or `Esc Esc` | Goes back to an earlier point |
+| `/btw` | Quick question outside the conversation |
+| `/permissions` | Allow and deny rules |
+| `/sandbox` | Turns on the sandbox for commands |
 | `/goal` | Works until a completion condition is met |
 | `/design` | Claude Design boards in the terminal |
 | `Shift+Tab` | Changes permission mode |
+| `Esc` | Stops Claude so you can change direction |
 | `!command` | Runs a shell command |
+| `@file` | Includes a file in the message |
 
 ## C. Official resources
 
@@ -92,7 +103,7 @@
 - **claude.com/pricing** – up-to-date plans and prices.
 - **claude.com/changelog** – all the news, week by week.
 - **support.claude.com** – help centre with guides to every feature.
-- **code.claude.com/docs** – Claude Code documentation, with the "What's new" section.
+- **code.claude.com/docs** – Claude Code documentation, with the "What's new" section; for everyday use the Best practices, Common workflows, Checkpointing and Security pages are especially useful.
 - **platform.claude.com/docs** – developer documentation: models, API, prompting, agents.
 - **academy.claude.com** – free Anthropic courses (for example Claude Code 101).
 - **anthropic.com/news** – official Anthropic announcements.
@@ -181,7 +192,7 @@
 
 ### Essential Claude Code commands
 
-`claude` starts · `claude -c` continues · `/init` creates CLAUDE.md · `/model` changes model · `/effort` effort · `/usage` usage · `/code-review` review · `/doctor` diagnostics · `Shift+Tab` permission modes · `/help` help.
+`claude` starts · `claude -c` continues · `/init` creates CLAUDE.md · `/model` changes model · `/effort` effort · `/usage` usage · `/context` context · `/clear` new conversation · `/rewind` go back · `/code-review` review · `/doctor` diagnostics · `Shift+Tab` permission modes · `Esc` stop · `/help` help.
 
 ### The golden rules
 
@@ -196,3 +207,4 @@
 | Version | Date | Main changes |
 |---|---|---|
 | 1.0 | 15 December 2026 | First edition: 39 chapters in 8 parts, 22 diagrams, complete cases with results, technical deep dives on Claude Code, API and Agent SDK, FFmpeg cookbook and Remotion tutorial, chapters on images, professions and administration, review and exercises for every chapter, appendices A–G. Second revision: suite chapters expanded with procedures and complete cases, MCP server in Python, anatomy of Skills, Google connectors, Claude in Chrome and computer use, mobile app and voice mode, structured outputs and evaluations (evals), Memory and Research with complete cases, new cases for apps, writing and productivity. English web edition published alongside the Italian one. |
+| 1.1 | 17 December 2026 | Claude Code expanded: keyboard shortcuts and prefixes, comparison with other AI coding tools (ch. 23); managing the context, checkpoints and /rewind, effective prompts, security and prompt injection, ready-made workflows, choosing between CLAUDE.md, Skills, subagents, hooks and MCP (ch. 24, sections 24.10–24.15). New glossary entries, commands in Appendix B, updated quizzes |

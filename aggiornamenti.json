@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "data": "17 dicembre 2026",
+    "titolo": "Claude Code: contesto, checkpoint, sicurezza e flussi di lavoro",
+    "testo": "Nuove sezioni su Claude Code: gestione del contesto (/context, /compact, /clear), checkpoint e /rewind, /branch e /btw, prompt efficaci per Claude Code, sicurezza e prompt injection (regole deny, hook, sandbox), flussi di lavoro pronti e una guida per scegliere tra CLAUDE.md, Skills, subagent, hook e MCP. Il capitolo 23 aggiunge scorciatoie da tastiera, prefissi / ! @ e un confronto con gli altri strumenti di programmazione con l'IA. Aggiornati appendici, quiz, manuale Word/PDF e presentazione.",
+    "titolo_en": "Claude Code: context, checkpoints, security and workflows",
+    "testo_en": "New sections on Claude Code: managing the context (/context, /compact, /clear), checkpoints and /rewind, /branch and /btw, effective prompts for Claude Code, security and prompt injection (deny rules, hooks, sandbox), ready-made workflows and a guide to choosing between CLAUDE.md, Skills, subagents, hooks and MCP. Chapter 23 adds keyboard shortcuts, the / ! @ prefixes and a comparison with other AI coding tools. Appendices, quizzes, the Word/PDF manual and the presentation updated.",
+    "pagine": [
+      {
+        "id": "cap-23",
+        "nome": "Capitolo 23",
+        "nome_en": "Chapter 23"
+      },
+      {
+        "id": "cap-24",
+        "nome": "Capitolo 24",
+        "nome_en": "Chapter 24"
+      },
+      {
+        "id": "app-a",
+        "nome": "Appendice A",
+        "nome_en": "Appendix A"
+      },
+      {
+        "id": "app-b",
+        "nome": "Appendice B",
+        "nome_en": "Appendix B"
+      }
+    ]
+  }
+]

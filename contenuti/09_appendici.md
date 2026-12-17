@@ -13,10 +13,12 @@
 | **Artifact** | Contenuto creato da Claude in una finestra separata: pagina, app, grafico, documento, animazione |
 | **Auto mode** | Modalità di Claude Code in cui un sistema di controllo approva le azioni sicure e blocca quelle rischiose |
 | **Cache dei prompt** | Memorizzazione temporanea di parti ripetute del prompt, per ridurre costi e tempi |
+| **Checkpoint** | In Claude Code, punto di ripristino salvato a ogni messaggio: con `/rewind` si riportano indietro codice e conversazione |
 | **Claude Code** | Agente di programmazione che lavora sui file del progetto |
 | **Claude Design / Docs / Slides / Data / Sheets / Whiteboards / Motion** | I prodotti della suite di Claude per grafica, documenti, presentazioni, dashboard, fogli di calcolo, lavagne e animazioni |
 | **Claude Duet** | Agente proattivo che segue email, calendario e altri servizi collegati |
 | **CLAUDE.md** | File con le istruzioni permanenti di un progetto per Claude Code |
+| **Compattazione** | In Claude Code, il riassunto della conversazione che libera spazio nel contesto (automatico o con `/compact`) |
 | **Connettore** | Collegamento tra Claude e un servizio esterno (email, calendario, documenti...) |
 | **Contesto (finestra di)** | Quantità di testo che Claude può considerare in una volta |
 | **Effort (impegno)** | Livello che regola quanto Claude ragiona prima di rispondere |
@@ -44,6 +46,7 @@
 | **Ragionamento adattivo** | Capacità del modello di decidere quanto ragionare prima di rispondere |
 | **Remotion** | Libreria per creare video scrivendo codice React |
 | **Ricerca approfondita (Research)** | Funzione che consulta molte fonti e produce un report con citazioni |
+| **Sandbox** | Ambiente isolato che limita file e rete a cui possono accedere i comandi eseguiti da Claude Code |
 | **Skill** | Pacchetto di istruzioni e strumenti che insegna a Claude un compito specifico |
 | **SSO / SCIM** | Accesso unico con le credenziali aziendali / gestione automatica degli utenti |
 | **Storyboard** | Sequenza delle scene di un video o di un'animazione, con durata, immagini e testi |
@@ -81,10 +84,18 @@
 | `/doctor` | Diagnostica della configurazione |
 | `/code-review` | Revisione del codice |
 | `/fork` | Copia la conversazione in background |
+| `/context` | Cosa occupa il contesto |
+| `/compact` | Riassume la conversazione per liberare spazio |
+| `/rewind` o `Esc Esc` | Torna a un punto precedente |
+| `/btw` | Domanda veloce fuori dalla conversazione |
+| `/permissions` | Regole di permesso e divieto |
+| `/sandbox` | Attiva la sandbox per i comandi |
 | `/goal` | Lavora fino a una condizione di completamento |
 | `/design` | Tavole di Claude Design nel terminale |
 | `Maiusc+Tab` | Cambia modalità dei permessi |
+| `Esc` | Ferma Claude e permette di correggere la direzione |
 | `!comando` | Esegue un comando della shell |
+| `@file` | Include un file nel messaggio |
 
 ## C. Risorse ufficiali
 
@@ -92,7 +103,7 @@
 - **claude.com/pricing** – piani e prezzi aggiornati.
 - **claude.com/changelog** – tutte le novità, settimana per settimana.
 - **support.claude.com** – centro assistenza con guide su ogni funzione.
-- **code.claude.com/docs** – documentazione di Claude Code, con la sezione "What's new".
+- **code.claude.com/docs** – documentazione di Claude Code, con la sezione "What's new"; per l'uso quotidiano sono utili soprattutto le pagine Best practices, Common workflows, Checkpointing e Security.
 - **platform.claude.com/docs** – documentazione per sviluppatori: modelli, API, prompting, agenti.
 - **academy.claude.com** – corsi gratuiti di Anthropic (per esempio Claude Code 101).
 - **anthropic.com/news** – annunci ufficiali di Anthropic.
@@ -181,7 +192,7 @@
 
 ### Comandi essenziali di Claude Code
 
-`claude` avvia · `claude -c` continua · `/init` crea CLAUDE.md · `/model` cambia modello · `/effort` impegno · `/usage` consumi · `/code-review` revisione · `/doctor` diagnosi · `Maiusc+Tab` modalità dei permessi · `/help` aiuto.
+`claude` avvia · `claude -c` continua · `/init` crea CLAUDE.md · `/model` cambia modello · `/effort` impegno · `/usage` consumi · `/context` contesto · `/clear` nuova conversazione · `/rewind` torna indietro · `/code-review` revisione · `/doctor` diagnosi · `Maiusc+Tab` modalità dei permessi · `Esc` ferma · `/help` aiuto.
 
 ### Le regole d'oro
 
@@ -196,5 +207,4 @@
 | Versione | Data | Modifiche principali |
 |---|---|---|
 | 1.0 | 15 dicembre 2026 | Prima edizione: 39 capitoli in 8 parti, 22 schemi, casi completi con il risultato, approfondimenti tecnici su Claude Code, API e Agent SDK, ricettario FFmpeg e tutorial Remotion, capitoli su immagini, professioni e amministrazione, ripasso ed esercizi per ogni capitolo, appendici A–G. Seconda revisione: capitoli della suite ampliati con procedure e casi completi, server MCP in Python, anatomia delle Skills, connettori Google, Claude in Chrome e uso del computer, app mobile e modalità voce, output strutturati e valutazioni (eval), Memoria e Ricerca approfondita con casi completi, nuovi casi per app, scrittura e produttività |
-
-
+| 1.1 | 17 dicembre 2026 | Claude Code ampliato: scorciatoie da tastiera e prefissi, confronto con gli altri strumenti di programmazione con l'IA (cap. 23); gestione del contesto, checkpoint e /rewind, prompt efficaci, sicurezza e prompt injection, flussi di lavoro pronti, scelta tra CLAUDE.md, Skills, subagent, hook e MCP (cap. 24, sezioni 24.10–24.15). Nuove voci di glossario, comandi in Appendice B, quiz aggiornati |
