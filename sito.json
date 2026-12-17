@@ -5,11 +5,11 @@
   "descrizione": "Guida gratuita e non ufficiale a Claude in italiano: prompting, Progetti, Artifacts, la suite, connettori, agenti, Claude Code e API, con prompt pronti da copiare.",
   "autore": "Manuel De Chiara",
   "anno": "2026",
-  "versione": "1.0",
-  "verificato_al": "15 dicembre 2026",
-  "ultimo_controllo": "15 dicembre 2026",
+  "versione": "1.1",
+  "verificato_al": "17 dicembre 2026",
+  "ultimo_controllo": "17 dicembre 2026",
   "indirizzo": "https://guida-cle.github.io",
-  "build": "2",
+  "build": "3",
   "contatto_email": "",
   "goatcounter": "",
   "google_site_verification": "Jd1cLq9nkYX8gzhT9qmKj59EMcd0YXD3_Vh8wBDfjas",
@@ -18,23 +18,23 @@
     "titolo_breve": "Claude Manual",
     "sottotitolo": "From first use to professional use",
     "descrizione": "A free, unofficial guide to Claude: prompting, Projects, Artifacts, the suite, connectors, agents, Claude Code and the API, with ready-to-copy prompts.",
-    "verificato_al": "15 December 2026",
-    "ultimo_controllo": "15 December 2026"
+    "verificato_al": "17 December 2026",
+    "ultimo_controllo": "17 December 2026"
   },
   "download": [
     {
       "file": "Manuale_Claude.pdf",
       "nome": "Manuale completo (PDF)",
       "nome_en": "Complete manual (PDF, Italian)",
-      "desc": "121 pagine, edizione 1.0",
-      "desc_en": "121 pages, edition 1.0"
+      "desc": "129 pagine, edizione 1.1",
+      "desc_en": "129 pages, edition 1.1"
     },
     {
       "file": "Manuale_Claude.docx",
       "nome": "Manuale completo (Word)",
       "nome_en": "Complete manual (Word, Italian)",
-      "desc": "121 pagine, edizione 1.0, modificabile",
-      "desc_en": "121 pages, edition 1.0, editable"
+      "desc": "129 pagine, edizione 1.1, modificabile",
+      "desc_en": "129 pages, edition 1.1, editable"
     },
     {
       "file": "Manuale_Claude_Presentazione.pdf",

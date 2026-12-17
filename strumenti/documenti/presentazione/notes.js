@@ -786,8 +786,11 @@ Crea una cartella vuota, aprila nel terminale, scrivi claude, accedi, chiedi per
 PER CHI NON HA MAI USATO IL TERMINALE
 È un programma in cui si scrivono comandi invece di cliccare ("Terminale" su Mac, "PowerShell" su Windows). In alternativa si può partire dall'app desktop o dal web.
 
+QUANDO SCEGLIERLO
+Rispetto ai generatori di app nel browser (creano e pubblicano un'app sulla loro piattaforma) e agli assistenti nell'editor (suggeriscono righe di codice), Claude Code lavora sull'intero progetto con i tuoi strumenti: file, comandi, test, Git.
+
 APPROFONDIMENTO
-Capitolo 23.`,
+Capitoli 23.1-23.4 e 23.7.`,
 
 // 39 Lavoro tipico
 `DURATA: circa 3 minuti
@@ -807,6 +810,7 @@ I COMANDI ESSENZIALI (tabella)
 - claude avvia una sessione; claude "compito" parte con una richiesta; claude -p risponde una volta ed esce (utile negli script); claude -c continua l'ultima conversazione; claude -r ne riprende una precedente.
 - /init crea il CLAUDE.md; /model cambia modello; /effort regola l'impegno; /usage mostra i consumi; /code-review fa la revisione; /doctor diagnostica i problemi; /clear inizia una nuova conversazione; /help mostra i comandi.
 - Maiusc+Tab cambia la modalità dei permessi.
+- Tasti da ricordare: Esc ferma Claude e permette di correggere la direzione; Esc due volte (o /rewind) torna a un punto precedente; ! esegue un comando della shell; @ include un file nel messaggio.
 
 GIT IN LINGUAGGIO NATURALE
 "Quali file ho modificato?", "Fai un commit con un messaggio chiaro", "Crea un ramo per questa funzione", "Aiutami a risolvere i conflitti", "Apri una pull request".
@@ -815,7 +819,7 @@ BUONE PRATICHE
 Piano prima dei lavori grandi; un ramo separato; sempre i test; rileggere le modifiche prima di unirle; CLAUDE.md aggiornato.
 
 APPROFONDIMENTO
-Capitoli 23.4-23.5 e 24.7.`,
+Capitoli 23.4-23.6 e 24.7.`,
 
 // 40 CLAUDE.md e permessi
 `DURATA: circa 4 minuti
@@ -840,11 +844,16 @@ ESTENDERE CLAUDE CODE
 - Lavoro in parallelo: vista agenti, /fork, worktree Git, /goal, sessioni nel cloud, attività programmate, Remote Control dal telefono.
 - I file di configurazione stanno in .claude/ (settings.json, agents, hooks) e .mcp.json; quelli personali in ~/.claude/.
 
+CONTESTO, CHECKPOINT E SICUREZZA (se c'è tempo)
+- /context mostra cosa occupa il contesto; /clear tra un lavoro e l'altro; /compact per riassumere. Dopo due correzioni fallite meglio /clear e un prompt migliore.
+- I checkpoint salvano un punto di ripristino a ogni messaggio: /rewind riporta indietro codice e conversazione, ma non sostituisce Git.
+- Le regole che non ammettono eccezioni (per esempio "non leggere mai .env") vanno in regole deny e hook, non solo nel CLAUDE.md. Contro la prompt injection: rileggere i comandi, sandbox, server MCP solo da fonti fidate.
+
 PER ESPERTI
-Per i lavori lunghi in autonomia: plan mode, poi auto mode, un subagent revisore, hook che eseguono test e lint, e /goal con una condizione verificabile.
+Per i lavori lunghi in autonomia: una specifica scritta (SPEC.md), plan mode, poi auto mode con regole deny, un subagent revisore, hook che eseguono test e lint, e /goal con una condizione verificabile.
 
 APPROFONDIMENTO
-Capitolo 24.1-24.9.`,
+Capitolo 24 (24.10-24.15 per contesto, checkpoint, prompt, sicurezza, flussi pronti e scelta degli strumenti).`,
 
 // 41 API
 `DURATA: circa 3-4 minuti

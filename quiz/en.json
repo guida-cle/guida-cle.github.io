@@ -715,14 +715,14 @@
    "e": "Claude Code reads, edits and runs code in the project."
   },
   {
-   "q": "Where can you use Claude Code?",
+   "q": "What does the @ character before a path do in a message to Claude Code?",
    "o": [
-    "Terminal, editors, desktop app, web and phone",
-    "Terminal only",
-    "Web only"
+    "It includes that file or folder in the message",
+    "It sends the message by email",
+    "It runs a shell command"
    ],
    "c": 0,
-   "e": "It is available in many interfaces."
+   "e": "With @ you include a file (for example @src/login.js); shell commands run with !."
   },
   {
    "q": "Which plan is needed?",
@@ -747,24 +747,24 @@
    "e": "CLAUDE.md explains the project's rules, commands and architecture to Claude."
   },
   {
-   "q": "What is plan mode for?",
+   "q": "What does /rewind (or Esc twice with an empty prompt) do?",
    "o": [
-    "Planning before changing files",
-    "Changing subscription plan",
-    "Printing the code"
+    "It takes code and/or conversation back to an earlier message",
+    "It deletes the project",
+    "It publishes the changes to GitHub"
    ],
    "c": 0,
-   "e": "In plan mode Claude proposes a plan without touching the files."
+   "e": "Checkpoints let you go back, but they don't record files changed only by shell commands: they don't replace Git."
   },
   {
-   "q": "Where are permissions, hooks and subagents configured?",
+   "q": "Where does a rule that must always hold, like \"never read the .env file\", belong?",
    "o": [
-    "In files inside the .claude/ folder",
-    "In the BIOS",
-    "In an Excel sheet"
+    "In a deny rule or a hook",
+    "Only in CLAUDE.md, written in capitals",
+    "In a message at the start of every session"
    ],
    "c": 0,
-   "e": "Settings live in JSON and Markdown files in .claude/."
+   "e": "CLAUDE.md and prompts are requests Claude interprets; deny rules and hooks are enforced by Claude Code every time."
   }
  ],
  "25": [

@@ -715,14 +715,14 @@
    "e": "Claude Code legge, modifica ed esegue codice nel progetto."
   },
   {
-   "q": "Da dove puoi usare Claude Code?",
+   "q": "Cosa fa il carattere @ all'inizio di un percorso in un messaggio a Claude Code?",
    "o": [
-    "Terminale, editor, app desktop, web e telefono",
-    "Solo terminale",
-    "Solo web"
+    "Include quel file o quella cartella nel messaggio",
+    "Invia il messaggio per email",
+    "Esegue un comando della shell"
    ],
    "c": 0,
-   "e": "È disponibile in molte interfacce."
+   "e": "Con @ includi un file (per esempio @src/login.js); i comandi della shell si eseguono con !."
   },
   {
    "q": "Quale piano serve?",
@@ -747,24 +747,24 @@
    "e": "CLAUDE.md spiega a Claude regole, comandi e architettura del progetto."
   },
   {
-   "q": "A cosa serve la plan mode?",
+   "q": "Cosa fa /rewind (o Esc due volte con la casella vuota)?",
    "o": [
-    "A pianificare prima di modificare i file",
-    "A cambiare piano di abbonamento",
-    "A stampare il codice"
+    "Riporta codice e/o conversazione a un messaggio precedente",
+    "Cancella il progetto",
+    "Pubblica le modifiche su GitHub"
    ],
    "c": 0,
-   "e": "In plan mode Claude propone un piano senza toccare i file."
+   "e": "I checkpoint permettono di tornare indietro, ma non registrano i file cambiati solo da comandi della shell: non sostituiscono Git."
   },
   {
-   "q": "Dove si configurano permessi, hook e subagent?",
+   "q": "Dove va una regola che deve valere sempre, come «non leggere mai il file .env»?",
    "o": [
-    "In file dentro la cartella .claude/",
-    "Nel BIOS",
-    "Su un foglio Excel"
+    "In una regola deny o in un hook",
+    "Solo nel CLAUDE.md, scritta in maiuscolo",
+    "In un messaggio all'inizio di ogni sessione"
    ],
    "c": 0,
-   "e": "Le impostazioni stanno in file JSON e Markdown in .claude/."
+   "e": "CLAUDE.md e prompt sono richieste che Claude interpreta; regole deny e hook sono applicati da Claude Code ogni volta."
   }
  ],
  "25": [
