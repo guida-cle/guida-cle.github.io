@@ -16,13 +16,14 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return; // recensioni e statistiche passano sempre dalla rete
-  if (url.pathname.endsWith(".pdf") || url.pathname.endsWith(".pptx")) return;
+  if (url.pathname.includes("/download/") || url.pathname.endsWith(".pdf") || url.pathname.endsWith(".pptx")
+    || url.pathname.endsWith(".docx")) return; // i file scaricabili passano sempre dalla rete
   // pagine, dati e config.js: prima la rete, così le modifiche (per esempio le chiavi delle recensioni) arrivano subito
   const pagina = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".json")
     || url.pathname.endsWith("/config.js");
   if (pagina) {
     // prima la rete (contenuti aggiornati), poi la copia salvata
-    e.respondWith(fetch(req).then((res) => {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => { // no-cache: chiede sempre al server se la pagina è cambiata
       const copia = res.clone();
       caches.open(VERSIONE).then((c) => c.put(req, copia));
       return res;

@@ -825,7 +825,7 @@ def build_scarica(s):
         size = f"{os.path.getsize(path) / 1048576:.1f} MB"
         if code == "it":
             size = size.replace(".", ",")
-        rows += (f'<a class="scarica-voce" href="{s.L["R"]}download/{esc(f["file"])}" download>'
+        rows += (f'<a class="scarica-voce" href="{s.L["R"]}download/{esc(f["file"])}?v={esc(str(META["build"]))}" download>'
                  f'<span class="scarica-tipo">{esc(f["file"].rsplit(".", 1)[1].upper())}</span>'
                  f'<span><strong>{esc(tr(f, "nome", code))}</strong><span class="piccolo">{esc(tr(f, "desc", code))} · {size}</span></span></a>')
     if code == "it":
