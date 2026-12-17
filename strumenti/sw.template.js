@@ -17,7 +17,9 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return; // recensioni e statistiche passano sempre dalla rete
   if (url.pathname.endsWith(".pdf") || url.pathname.endsWith(".pptx")) return;
-  const pagina = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".json");
+  // pagine, dati e config.js: prima la rete, così le modifiche (per esempio le chiavi delle recensioni) arrivano subito
+  const pagina = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".json")
+    || url.pathname.endsWith("/config.js");
   if (pagina) {
     // prima la rete (contenuti aggiornati), poi la copia salvata
     e.respondWith(fetch(req).then((res) => {

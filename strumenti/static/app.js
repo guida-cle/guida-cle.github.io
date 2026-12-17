@@ -440,10 +440,10 @@
 
   /* ---------- recensioni (Supabase) ---------- */
   var attive = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
-  var API = attive ? CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/recensioni" : "";
+  var API = attive ? CFG.supabaseUrl.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "") + "/rest/v1/recensioni" : "";
   function richiesta(url, opz) {
     opz = opz || {};
-    var h = { apikey: CFG.supabaseAnonKey, "Content-Type": "application/json" };
+    var h = { apikey: CFG.supabaseAnonKey.trim(), "Content-Type": "application/json" };
     // le vecchie chiavi "anon" sono JWT (iniziano con eyJ) e vanno anche in Authorization; le nuove "publishable" no
     if (/^eyJ/.test(CFG.supabaseAnonKey)) h.Authorization = "Bearer " + CFG.supabaseAnonKey;
     opz.headers = Object.assign(h, opz.headers || {});
