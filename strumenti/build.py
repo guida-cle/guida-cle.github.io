@@ -411,6 +411,8 @@ class Site:
                               f'<link rel="alternate" hreflang="{self.other.code}" href="{ot}">')
         og_img = (BASE + "/og.png") if BASE else R + "og.png"
         feed = R + "feed.xml"
+        gv = META.get("google_site_verification", "")
+        google_meta = f'<meta name="google-site-verification" content="{esc(gv)}" />\n' if gv else ""
         return f"""<!DOCTYPE html>
 <html lang="{self.L['html_lang']}">
 <head>
@@ -426,7 +428,7 @@ class Site:
 <meta property="og:locale" content="{'it_IT' if self.code == 'it' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#C15F3C">
-{head_extra}
+{google_meta}{head_extra}
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{R}icona-192.png">
 <link rel="manifest" href="{R}manifest.webmanifest">
