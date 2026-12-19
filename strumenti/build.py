@@ -65,7 +65,7 @@ T = {
         "nearby": "Pagine vicine", "prompt": "Prompt", "copy": "Copia", "copy_label": "Copia il testo",
         "search_ph": "Cerca un argomento, una funzione, un prompt…", "close": "Chiudi la ricerca",
         "footer1": "<strong>Guida non ufficiale, non affiliata ad Anthropic.</strong> Claude, Claude Code e Anthropic sono marchi di Anthropic, PBC, citati solo per identificarli.",
-        "footer2": "Testo con licenza", "version": "Versione", "verified": "informazioni verificate al",
+        "cookie_prefs": "Preferenze cookie", "footer2": "Testo con licenza", "version": "Versione", "verified": "informazioni verificate al",
         "about": "Informazioni sull'edizione", "mark_read": "Segna come letto", "read_done": "Letto",
         "notes_h": "Le mie note", "notes_p": "Restano salvate solo in questo browser: nessuno le vede tranne te.",
         "notes_ph": "Scrivi qui appunti, idee, prompt personalizzati…", "notes_label": "Le mie note su questo capitolo",
@@ -88,7 +88,7 @@ T = {
         "nearby": "Nearby pages", "prompt": "Prompt", "copy": "Copy", "copy_label": "Copy the text",
         "search_ph": "Search a topic, a feature, a prompt…", "close": "Close search",
         "footer1": "<strong>Unofficial guide, not affiliated with Anthropic.</strong> Claude, Claude Code and Anthropic are trademarks of Anthropic, PBC, mentioned only to identify them.",
-        "footer2": "Text licensed under", "version": "Version", "verified": "information checked on",
+        "cookie_prefs": "Cookie preferences", "footer2": "Text licensed under", "version": "Version", "verified": "information checked on",
         "about": "About this edition", "mark_read": "Mark as read", "read_done": "Read",
         "notes_h": "My notes", "notes_p": "Saved only in this browser: nobody else can see them.",
         "notes_ph": "Write notes, ideas, your own prompts…", "notes_label": "My notes on this chapter",
@@ -413,6 +413,10 @@ class Site:
         feed = R + "feed.xml"
         gv = META.get("google_site_verification", "")
         google_meta = f'<meta name="google-site-verification" content="{esc(gv)}" />\n' if gv else ""
+        gtag_id = google_tag_id()
+        google_tag = (GOOGLE_TAG.replace("__ID__", gtag_id) + "\n") if gtag_id else ""
+        body_tag = ' data-tag-google="1"' if gtag_id else ""
+        cookie_link = f' · <button type="button" class="link preferenze-cookie">{t["cookie_prefs"]}</button>' if gtag_id else ""
         return f"""<!DOCTYPE html>
 <html lang="{self.L['html_lang']}">
 <head>
@@ -428,7 +432,7 @@ class Site:
 <meta property="og:locale" content="{'it_IT' if self.code == 'it' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#C15F3C">
-{google_meta}{head_extra}
+{google_tag}{google_meta}{head_extra}
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{R}icona-192.png">
 <link rel="manifest" href="{R}manifest.webmanifest">
@@ -436,7 +440,7 @@ class Site:
 <link rel="stylesheet" href="{R}stile.css?v={META['build']}">
 <script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
 </head>
-<body data-pagina="{esc(pid)}" data-radice="{R}">
+<body data-pagina="{esc(pid)}" data-radice="{R}"{body_tag}>
 <a class="salta" href="#contenuto">{t['skip']}</a>
 <header class="testata">
   <button class="menu" type="button" aria-label="{t['menu']}" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -453,7 +457,7 @@ class Site:
 </div>
 <footer class="piede">
   <p>{t['footer1']}</p>
-  <p>© {META['anno']} {esc(META['autore'])} · {t['footer2']} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/{'deed.it' if self.code == 'it' else ''}" rel="license">CC BY-NC-SA 4.0</a> · {t['version']} {esc(META['versione'])}, {t['verified']} {esc(self.m('verificato_al'))} · <a href="{self.F['legale']}.html">{t['about']}</a> · <a href="{self.F['privacy']}.html">{t['privacy']}</a> · <a href="{feed}">RSS</a></p>
+  <p>© {META['anno']} {esc(META['autore'])} · {t['footer2']} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/{'deed.it' if self.code == 'it' else ''}" rel="license">CC BY-NC-SA 4.0</a> · {t['version']} {esc(META['versione'])}, {t['verified']} {esc(self.m('verificato_al'))} · <a href="{self.F['legale']}.html">{t['about']}</a> · <a href="{self.F['privacy']}.html">{t['privacy']}</a>{cookie_link} · <a href="{feed}">RSS</a></p>
 </footer>
 <div class="cerca" hidden role="dialog" aria-modal="true" aria-label="{t['search']}">
   <div class="cerca-box">
@@ -848,7 +852,7 @@ def build_scarica(s):
 
 PRIVACY = {
     "it": """<p class="sopratitolo">Informativa</p><h1>Privacy</h1>
-<p class="in-breve">Questo sito non usa cookie, non mostra pubblicità e raccoglie solo i dati che scegli di inviare con una recensione.</p>
+{breve}
 <h2>Chi gestisce il sito</h2>
 <p>Il titolare del trattamento è {autore}, autore del manuale. Puoi contattarlo {how}.</p>
 <h2>Recensioni e messaggi</h2>
@@ -864,13 +868,13 @@ PRIVACY = {
 <p>Note personali, capitoli segnati come letti, risultati dei quiz e tema chiaro o scuro sono salvati solo nel tuo browser (localStorage). Non vengono inviati a nessuno e puoi cancellarli dalle impostazioni del browser. Il sito salva anche una copia delle pagine visitate per farle funzionare offline.</p>
 <h2>Statistiche delle visite</h2>
 <p>Se attive, le statistiche usano GoatCounter, un servizio che non usa cookie e non traccia le persone: conta solo le pagine viste, in forma aggregata e anonima.</p>
-<h2>Ospitalità del sito</h2>
+{cookie}<h2>Ospitalità del sito</h2>
 <p>Il sito è ospitato da GitHub Pages (GitHub, Inc.), che per motivi di sicurezza può registrare l'indirizzo IP dei visitatori nei propri log tecnici, secondo la sua informativa.</p>
 <h2>I tuoi diritti</h2>
 <p>Puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati, o revocare il consenso, {how}. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
 <p class="piccolo">Ultimo aggiornamento: {data}.</p>""",
     "en": """<p class="sopratitolo">Notice</p><h1>Privacy</h1>
-<p class="in-breve">This site uses no cookies, shows no ads and only collects what you choose to send in a review.</p>
+{breve}
 <h2>Who runs the site</h2>
 <p>The data controller is {autore}, author of the manual. You can reach him {how}.</p>
 <h2>Reviews and messages</h2>
@@ -886,12 +890,55 @@ PRIVACY = {
 <p>Personal notes, chapters marked as read, quiz results and the light or dark theme are stored only in your browser (localStorage). They are never sent anywhere and you can delete them from your browser settings. The site also keeps a copy of visited pages so they work offline.</p>
 <h2>Visit statistics</h2>
 <p>When enabled, statistics use GoatCounter, a service that uses no cookies and does not track people: it only counts page views, in aggregate and anonymous form.</p>
-<h2>Hosting</h2>
+{cookie}<h2>Hosting</h2>
 <p>The site is hosted by GitHub Pages (GitHub, Inc.), which may log visitors' IP addresses for security purposes, according to its own privacy statement.</p>
 <h2>Your rights</h2>
 <p>You can ask at any time to access, correct or delete your data, or withdraw consent, {how}. You also have the right to lodge a complaint with your data protection authority.</p>
 <p class="piccolo">Last updated: {data}.</p>""",
 }
+
+
+PRIVACY_BREVE = {
+    "it": ('<p class="in-breve">Questo sito non usa cookie, non mostra pubblicità e raccoglie solo i dati che scegli di inviare con una recensione.</p>',
+           '<p class="in-breve">Questo sito non mostra pubblicità. Usa cookie di Google solo se li accetti, per capire quante visite arrivano dagli annunci del manuale. Per il resto raccoglie solo i dati che scegli di inviare con una recensione.</p>'),
+    "en": ('<p class="in-breve">This site uses no cookies, shows no ads and only collects what you choose to send in a review.</p>',
+           '<p class="in-breve">This site shows no ads. It uses Google cookies only if you accept them, to see how many visits come from the manual\'s own ads. Otherwise it only collects what you choose to send in a review.</p>'),
+}
+PRIVACY_COOKIE = {
+    "it": """<h2>Cookie di Google (Tag Manager e Google Ads)</h2>
+<p>Il manuale viene promosso con annunci Google Ads. Per sapere quali annunci portano lettori, il sito può usare Google Tag Manager e Google Ads, che salvano cookie sul tuo dispositivo e inviano a Google dati sulla visita (per esempio pagina vista, provenienza dall'annuncio, tipo di dispositivo).</p>
+<ul>
+<li><strong>Solo con il tuo consenso:</strong> questi strumenti si attivano solo se premi «Accetta» nel banner. Se rifiuti o non scegli, non viene caricato nulla da Google (art. 6, par. 1, lett. a del GDPR e linee guida del Garante sui cookie).</li>
+<li><strong>Chi li tratta:</strong> Google Ireland Ltd., secondo la sua informativa (policies.google.com/privacy). I dati possono essere trasferiti fuori dall'UE con le garanzie previste da Google.</li>
+<li><strong>Cambiare idea:</strong> puoi modificare la scelta in qualsiasi momento con il link «Preferenze cookie» in fondo a ogni pagina.</li>
+</ul>
+""",
+    "en": """<h2>Google cookies (Tag Manager and Google Ads)</h2>
+<p>The manual is promoted with Google Ads. To learn which ads bring readers, the site may use Google Tag Manager and Google Ads, which store cookies on your device and send Google data about the visit (for example page viewed, arrival from an ad, device type).</p>
+<ul>
+<li><strong>Only with your consent:</strong> these tools are activated only if you press “Accept” in the banner. If you decline or make no choice, nothing is loaded from Google (Art. 6(1)(a) GDPR).</li>
+<li><strong>Who processes them:</strong> Google Ireland Ltd., under its own privacy policy (policies.google.com/privacy). Data may be transferred outside the EU with the safeguards Google provides.</li>
+<li><strong>Changing your mind:</strong> you can change your choice at any time with the “Cookie preferences” link at the bottom of every page.</li>
+</ul>
+""",
+}
+
+# Google tag (Tag Manager / Google Ads): parte con tutti i consensi negati (Consent Mode v2)
+# e si carica solo dopo che il visitatore ha accettato i cookie dal banner (app.js).
+GOOGLE_TAG = """<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+window.caricaTagGoogle=function(){if(window.tagGoogleCaricato)return;window.tagGoogleCaricato=true;
+gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=__ID__';document.head.appendChild(s);
+gtag('js',new Date());};
+try{if(localStorage.getItem('consenso-cookie')==='si')window.caricaTagGoogle();}catch(e){}
+</script>"""
+
+
+def google_tag_id():
+    v = (META.get("google_tag") or "").strip()
+    return v if re.fullmatch(r"(GTM|G|AW)-[A-Z0-9]+", v) else ""
 
 
 def build_privacy(s):
@@ -903,7 +950,9 @@ def build_privacy(s):
         how = (f'by writing to <a href="mailto:{esc(contact)}">{esc(contact)}</a>' if contact else
                f'with a private message from the form on the <a href="{rec}.html">Reviews</a> page (tick “Private message to the author”)')
     body = (f'<div class="briciole"><a href="index.html">{s.t["home"]}</a></div><article class="testo">' +
-            PRIVACY[s.code].format(autore=esc(META["autore"]), how=how, data=esc(s.m("verificato_al"))) + "</article>")
+            PRIVACY[s.code].format(autore=esc(META["autore"]), how=how, data=esc(s.m("verificato_al")),
+                                   breve=PRIVACY_BREVE[s.code][bool(google_tag_id())],
+                                   cookie=PRIVACY_COOKIE[s.code] if google_tag_id() else "") + "</article>")
     s.write(s.F["privacy"] + ".html", s.shell("Privacy", body, s.F["privacy"]))
 
 
