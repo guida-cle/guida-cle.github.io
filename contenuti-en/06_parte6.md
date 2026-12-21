@@ -191,6 +191,8 @@ Claude Code can ask for permission for every action, or work with more autonomy.
 
 You switch between them with `Shift+Tab`. You can also write precise allow and deny rules in the settings.
 
+> **Warning.** From **16 February 2027** auto mode will work only with safety checks run on Anthropic's servers. To keep using it, update Claude Code to at least version 2.1.345 and the desktop app to at least 19.9903.1 (also wherever you use `claude -p`, in scripts, in CI and on self-hosted runners). If you go through a gateway or proxy, it must pass requests and responses through unchanged to a Claude model.
+
 ### 24.3 Extending Claude Code
 
 - **Custom commands and Skills:** reusable instructions you call with `/name`. The Skills of your claude.ai account are also available in Claude Code.

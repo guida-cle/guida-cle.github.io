@@ -501,14 +501,14 @@
    "e": "Le Whiteboards servono per idee e mappe di gruppo."
   },
   {
-   "q": "Da quale piano sono disponibili Data e Sheets?",
+   "q": "Da quale piano è disponibile Claude Sheets?",
    "o": [
-    "Free",
-    "Pro",
+    "Da tutti i piani, compreso Free",
+    "Solo da Pro in su",
     "Solo Enterprise"
    ],
-   "c": 1,
-   "e": "Data, Sheets e Whiteboards sono disponibili da Pro in su."
+   "c": 0,
+   "e": "Dal 17 dicembre 2026 Sheets e Whiteboards sono in tutti i piani, compreso Free; Data resta da Pro in su."
   }
  ],
  "17": [
@@ -530,7 +530,7 @@
     "Solo Free"
    ],
    "c": 1,
-   "e": "A dicembre 2026 Motion è in beta per Team ed Enterprise."
+   "e": "Motion è disponibile solo per Team ed Enterprise (fuori dalla beta dal 17 dicembre 2026)."
   },
   {
    "q": "Da cosa conviene partire con Motion?",

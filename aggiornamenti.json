@@ -1,5 +1,49 @@
 [
   {
+    "data": "21 dicembre 2026",
+    "titolo": "Sheets, Whiteboards e Motion escono dalla beta; file con i connettori",
+    "testo": "Claude Sheets e Whiteboards sono usciti dalla beta e ora sono disponibili in tutti i piani, compreso Free (con Free le lavagne non si condividono); anche Claude Motion è uscito dalla beta (solo Team ed Enterprise). Claude Data aggiunge query certificate e condivisione dal vivo su Team ed Enterprise. Claude può inviare e salvare file con i connettori, le Skills dai server MCP sono uscite dalla beta e dal 16 febbraio 2027 l'auto mode di Claude Code richiede versioni aggiornate. Aggiornati quiz, appendici, manuale Word/PDF e presentazione.",
+    "titolo_en": "Sheets, Whiteboards and Motion leave beta; files with connectors",
+    "testo_en": "Claude Sheets and Whiteboards are out of beta and now available on all plans, including Free (on Free, boards cannot be shared); Claude Motion is also out of beta (Team and Enterprise only). Claude Data adds certified queries and live sharing on Team and Enterprise. Claude can send and save files through connectors, Skills from MCP servers are out of beta, and from 16 February 2027 Claude Code's auto mode requires updated versions. Quizzes, appendices, the Word/PDF manual and the presentation updated.",
+    "pagine": [
+      {
+        "id": "cap-03",
+        "nome": "Capitolo 3",
+        "nome_en": "Chapter 3"
+      },
+      {
+        "id": "cap-16",
+        "nome": "Capitolo 16",
+        "nome_en": "Chapter 16"
+      },
+      {
+        "id": "cap-17",
+        "nome": "Capitolo 17",
+        "nome_en": "Chapter 17"
+      },
+      {
+        "id": "cap-18",
+        "nome": "Capitolo 18",
+        "nome_en": "Chapter 18"
+      },
+      {
+        "id": "cap-20",
+        "nome": "Capitolo 20",
+        "nome_en": "Chapter 20"
+      },
+      {
+        "id": "cap-24",
+        "nome": "Capitolo 24",
+        "nome_en": "Chapter 24"
+      },
+      {
+        "id": "app-e",
+        "nome": "Appendice E",
+        "nome_en": "Appendix E"
+      }
+    ]
+  },
+  {
     "data": "17 dicembre 2026",
     "titolo": "Claude Code: contesto, checkpoint, sicurezza e flussi di lavoro",
     "testo": "Nuove sezioni su Claude Code: gestione del contesto (/context, /compact, /clear), checkpoint e /rewind, /branch e /btw, prompt efficaci per Claude Code, sicurezza e prompt injection (regole deny, hook, sandbox), flussi di lavoro pronti e una guida per scegliere tra CLAUDE.md, Skills, subagent, hook e MCP. Il capitolo 23 aggiunge scorciatoie da tastiera, prefissi / ! @ e un confronto con gli altri strumenti di programmazione con l'IA. Aggiornati appendici, quiz, manuale Word/PDF e presentazione.",

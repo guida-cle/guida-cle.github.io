@@ -10,11 +10,11 @@ In 2026 Claude also became a suite of tools for creating documents, presentation
 | Claude Slides | Presentations | All plans, including Free (beta) |
 | Claude Design | Graphic designs, prototypes, marketing material | All plans, including Free |
 | Claude Data | Dashboards and data analysis | Pro and above |
-| Claude Sheets | Spreadsheets | Pro and above (beta) |
-| Claude Whiteboards | Brainstorming whiteboards | Pro and above (beta) |
-| Claude Motion | Animations and explainer videos | Team and Enterprise only (beta) |
+| Claude Sheets | Spreadsheets | All plans, including Free |
+| Claude Whiteboards | Brainstorming whiteboards | All plans, including Free (on Free, boards cannot be shared) |
+| Claude Motion | Animations and explainer videos | Team and Enterprise only |
 
-> **Note.** Many of these products are in **beta**: they work, but they may change. On Enterprise plans the administrator decides when to turn them on.
+> **Note.** Docs and Slides are still in **beta**: they work, but they may change. Sheets, Whiteboards and Motion left beta on 17 December 2026. On Enterprise plans the administrator decides when to turn them on; if no choice has been made, Sheets, Whiteboards and Motion turn on by themselves on 6 January 2027 in eligible organisations.
 
 ## 13. Claude Docs
 
@@ -360,6 +360,8 @@ Keep hierarchy and colours, adapt only the layout.
 - live sharing and automatic refresh at a frequency you set;
 - respect for company colours and styles.
 
+On the **Team** and **Enterprise** plans two features left beta on 17 December 2026: **certified queries** (the data team approves a query and new dashboards reuse it; charts built on it show a badge) and **live sharing** (colleagues who open a shared dashboard see the results from your connections even without access to the data source, limited to that dashboard's queries). Both need a data connector, for example a data warehouse or a CRM. The administrator manages them in Organization settings → Artifacts.
+
 ```
 Using the attached sales data, create a dashboard with: monthly
 revenue, top 10 products, sales by region on a map, comparison
@@ -367,9 +369,9 @@ with the previous year. Add a short data story explaining
 the 3 most important trends.
 ```
 
-### 16.2 Claude Sheets (beta)
+### 16.2 Claude Sheets
 
-**Claude Sheets** is a spreadsheet that Claude builds and edits together with you: it creates tables, formulas and charts, checks for errors and explains the calculations.
+**Claude Sheets** is a spreadsheet that Claude builds and edits together with you: it creates tables, formulas and charts, checks for errors and explains the calculations. Since 17 December 2026 it is out of beta and available on all plans, including Free.
 
 ```
 Create a sheet to manage registrations for a course: name, email,
@@ -377,9 +379,9 @@ date, fee paid yes/no, total collected, a list of who still has
 to pay that updates itself.
 ```
 
-### 16.3 Claude Whiteboards (beta)
+### 16.3 Claude Whiteboards
 
-**Claude Whiteboards** is a shared whiteboard where the team brainstorms with Claude: ideas, diagrams, maps, groups of sticky notes. Claude can suggest ideas, group them by theme and turn them into a plan.
+**Claude Whiteboards** is a shared whiteboard where the team brainstorms with Claude: ideas, diagrams, maps, groups of sticky notes. Claude can suggest ideas, group them by theme and turn them into a plan. Since 17 December 2026 it is out of beta and available on all plans; on the Free plan, however, boards cannot be shared by link or invitation. On the Team plan it is on by default.
 
 ```
 Open a whiteboard to brainstorm the name of our new product:
@@ -475,7 +477,7 @@ group for impact and ease (high/medium/low) and propose a
 
 ### 17.1 What it does (and does not do)
 
-**Claude Motion**, in beta since October 2026, creates **animations by writing code**: it animates your text, charts, shapes and images. It is designed to explain your work:
+**Claude Motion**, in beta from October 2026 and generally available since 17 December 2026, creates **animations by writing code**: it animates your text, charts, shapes and images. It is designed to explain your work:
 
 - explainer videos;
 - animated charts and data;
@@ -496,7 +498,7 @@ It does **not** generate realistic footage or people: it is not a video generato
 
 ### 17.3 Availability
 
-As of December 2026 Claude Motion is available only on the **Team** and **Enterprise** plans, at no extra cost beyond the plan's limits. If you use Free, Pro, Max or Ultra, chapter 31 offers alternatives that work with every plan (for example animations from code with Claude Code).
+As of December 2026 Claude Motion is available only on the **Team** and **Enterprise** plans, at no extra cost beyond the plan's limits. On Enterprise plans, if the administrator has made no choice, it turns on by itself on 6 January 2027. If you use Free, Pro, Max or Ultra, chapter 31 offers alternatives that work with every plan (for example animations from code with Claude Code).
 
 ### 17.4 Examples
 

@@ -269,7 +269,7 @@ part('Parte I · Iniziare', 'PARTE I', 'Iniziare con Claude', ['1. Che cos\'è C
   label(s, 'Finestra di contesto: 1 milione di token', M, 3.45, 8);
   fig(s, 'f03_contesto.png', M + 0.9, 3.85, CW - 1.8, 'Cosa occupa la finestra di contesto');
 
-  s = slide('I piani per le persone', sec, 'Capitolo 3.1. Prezzi di dicembre 2026, in dollari e tasse escluse. Free include chat, ricerca web, file, memoria, connettori, Artifacts, Skills e fino a 5 progetti. Pro aggiunge Claude Code, Ricerca approfondita, progetti illimitati, Opus, Claude in Chrome, Microsoft 365 e Google Workspace, attività programmate, Data, Sheets, Whiteboards. Max: 5 volte Pro, Fable incluso fino a metà del limite settimanale, 100 dollari di crediti API. Ultra: 10 volte Pro, 200 dollari di crediti API.');
+  s = slide('I piani per le persone', sec, 'Capitolo 3.1. Prezzi di dicembre 2026, in dollari e tasse escluse. Free include chat, ricerca web, file, memoria, connettori, Artifacts, Skills e fino a 5 progetti. Pro aggiunge Claude Code, Ricerca approfondita, progetti illimitati, Opus, Claude in Chrome, Microsoft 365 e Google Workspace, attività programmate, Data. Sheets e Whiteboards sono anche nel Free. Max: 5 volte Pro, Fable incluso fino a metà del limite settimanale, 100 dollari di crediti API. Ultra: 10 volte Pro, 200 dollari di crediti API.');
   const plans = [['Free', '0 $', 'Per provare e per l\'uso saltuario', ['Chat, ricerca web, file', 'Memoria, connettori', 'Artifacts e Skills', 'Fino a 5 progetti']],
     ['Pro', '20 $', 'L\'uso quotidiano (17 $ annuale)', ['Claude Code', 'Ricerca approfondita', 'Opus, progetti illimitati', 'Chrome, Microsoft 365, Workspace', 'Attività programmate']],
     ['Max', '100 $', 'Uso intenso', ['5 volte l\'uso di Pro', 'Fable incluso', '100 $ al mese di crediti API', 'Accesso anticipato']],
@@ -422,7 +422,7 @@ part('Parte IV · La suite', 'PARTE IV', 'La suite di Claude', ['13. Claude Docs
   'I prodotti dedicati: documenti, presentazioni, grafica, dati e animazioni, tutti creati e modificati con Claude.');
 {
   const sec = 'Parte IV · La suite';
-  let s = slide('La suite: cosa usare per cosa', sec, 'Capitolo 13–17. Arancione chiaro: tutti i piani. Azzurro: da Pro in su. Arancione pieno: Team ed Enterprise. Sheets e Whiteboards sono in beta.');
+  let s = slide('La suite: cosa usare per cosa', sec, 'Capitolo 13–17. Arancione chiaro: tutti i piani. Azzurro: da Pro in su. Arancione pieno: Team ed Enterprise. Sheets, Whiteboards e Motion sono usciti dalla beta il 17 dicembre 2026.');
   fig(s, 'f11_suite.png', M + 0.9, 1.5, CW - 1.8, 'I prodotti della suite e la loro disponibilità');
 
   s = slide('Claude Docs e Claude Slides', sec, 'Capitoli 13 e 14. Docs: documenti modificabili con Claude, commentabili, con schede e versioni, esportabili. Caso completo: la policy sul lavoro da remoto. Slides: una buona presentazione nasce da un brief con pubblico, obiettivo, durata e stile; si presenta da Claude o si scarica in PowerPoint e PDF. Caso completo: la formazione per i nuovi assunti.');
@@ -438,12 +438,12 @@ part('Parte IV · La suite', 'PARTE IV', 'La suite di Claude', ['13. Claude Docs
     { x: M, y: 5.35, w: CW, h: 1.0, size: 14 });
   text(s, 'Il brief di una buona presentazione (capitolo 14.2)', { x: M, y: 6.45, w: CW, h: 0.3, fontSize: 13, color: C.text2 });
 
-  s = slide('Claude Design, Data, Sheets e Whiteboards', sec, 'Capitoli 15 e 16. Design crea interfacce, prototipi e grafiche rispettando il sistema di design del marchio, ed esporta in Canva, PDF, PowerPoint, HTML o passa a Claude Code. Data crea dashboard e storie dei dati (caso: la dashboard di un negozio online). Sheets crea fogli di calcolo, Whiteboards lavagne di gruppo; entrambi in beta.');
+  s = slide('Claude Design, Data, Sheets e Whiteboards', sec, 'Capitoli 15 e 16. Design crea interfacce, prototipi e grafiche rispettando il sistema di design del marchio, ed esporta in Canva, PDF, PowerPoint, HTML o passa a Claude Code. Data crea dashboard e storie dei dati (caso: la dashboard di un negozio online). Sheets crea fogli di calcolo, Whiteboards lavagne di gruppo; entrambi per tutti i piani, compreso Free.');
   cards(s, [
     { t: 'Claude Design', d: 'Interfacce, prototipi, volantini e grafiche coerenti con il sistema di design del marchio. Esporta in Canva, PDF, PowerPoint, HTML o passa a Claude Code.' },
     { t: 'Claude Data', d: 'Dashboard e storie dei dati da un file o da una fonte collegata.', blue: true },
-    { t: 'Claude Sheets (beta)', d: 'Fogli di calcolo costruiti e spiegati da Claude.', blue: true },
-    { t: 'Claude Whiteboards (beta)', d: 'Lavagne per il brainstorming e i piani di gruppo.', blue: true },
+    { t: 'Claude Sheets', d: 'Fogli di calcolo costruiti e spiegati da Claude. Tutti i piani.' },
+    { t: 'Claude Whiteboards', d: 'Lavagne per il brainstorming e i piani di gruppo. Tutti i piani.' },
   ], { x: M, y: 1.6, w: CW, h: 3.6, cols: 4, tsize: 17, dsize: 14 });
   label(s, 'Prova', M, 5.5, 3);
   bullets(s, ['Progetta 3 varianti di un volantino per un evento e scegli la migliore.', 'Carica un file di dati e chiedi una dashboard con 4 indicatori.'], { x: M, y: 5.9, w: CW, h: 0.9, fontSize: 16, paraSpaceAfter: 4 });

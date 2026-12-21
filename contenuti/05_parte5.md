@@ -17,6 +17,8 @@ Un **connettore** collega Claude a un servizio esterno. Una volta collegato, Cla
 
 I connettori sono disponibili anche nel piano Free.
 
+**File e connettori.** Dal 18 dicembre 2026 Claude può anche **inviare un file** a un'app collegata e **salvare un file** da quell'app: per esempio mettere nel tuo archivio cloud la presentazione che ha appena creato. Funziona con i connettori della directory che supportano i file; prima di inviare il primo file a ogni app Claude chiede il permesso. È attivo in modo predefinito su Pro, Max e Ultra; nel Free funziona solo nelle chat ed è in arrivo; nei piani Team ed Enterprise lo attiva il proprietario dell'organizzazione. Funziona sul web, nell'app desktop, su iOS e Android e in Claude Code (non in Claude Code sul web).
+
 ### 18.2 Esempi di connettori
 
 | Area | Esempi |
@@ -291,6 +293,8 @@ Una Skill è una cartella con un file principale chiamato `SKILL.md` (istruzioni
 ### 20.4 Plugin e condivisione
 
 I **plugin** raccolgono Skills, connettori e comandi in un unico pacchetto installabile. Nei piani Team ed Enterprise puoi condividere Skills e plugin con colleghi o con tutta l'organizzazione, anche tramite una libreria interna con approvazione degli amministratori.
+
+**Skills dai server MCP.** Un server MCP collegato (capitolo 19) può fornire, insieme ai suoi strumenti, anche delle Skills che spiegano a Claude come usarli bene. Dal 18 dicembre 2026 la funzione è uscita dalla beta, in Claude e in Claude Code: su Pro, Max e Ultra è attiva in modo predefinito; su Team ed Enterprise è spenta finché l'organizzazione non la attiva, e dal 21 gennaio 2027 si accenderà da sola per i membri idonei, salvo diversa scelta degli amministratori.
 
 > **Attenzione.** Installa Skills e plugin solo da fonti affidabili e controlla il codice incluso prima di attivarli.
 

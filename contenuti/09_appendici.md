@@ -150,10 +150,10 @@
 | Settembre | Cowork e chat diventano "un solo Claude"; nascono Claude Docs e Claude Slides; Claude Fable 5.1 |
 | Ottobre | Claude Motion e Claude Dashboards (beta); annuncio di Claude Duet |
 | Novembre | Claude Whiteboards e Sheets (beta); Claude Data (ex Dashboards) disponibile per tutti |
-| Dicembre | Claude Duet esce dall'anteprima in oltre 150 paesi (non ancora in UE, Regno Unito e Svizzera); Claude Design integrato in Claude; ritirato Dispatch di Cowork; widget per telefono; tool asincroni nelle API |
+| Dicembre | Claude Duet esce dall'anteprima in oltre 150 paesi (non ancora in UE, Regno Unito e Svizzera); Claude Design integrato in Claude; ritirato Dispatch di Cowork; widget per telefono; tool asincroni nelle API; Sheets, Whiteboards e Motion escono dalla beta (Sheets e Whiteboards anche nel piano Free); file inviati e salvati con i connettori; Skills dai server MCP fuori dalla beta |
 | Fine 2026 | Famiglia attuale: Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 |
 
-> Questa cronologia riporta le novità principali ricostruite dalle fonti ufficiali al 15 dicembre 2026 e va aggiornata a ogni revisione del manuale.
+> Questa cronologia riporta le novità principali ricostruite dalle fonti ufficiali al 21 dicembre 2026 e va aggiornata a ogni revisione del manuale.
 
 ## F. Scheda rapida da stampare
 
@@ -208,3 +208,4 @@
 |---|---|---|
 | 1.0 | 15 dicembre 2026 | Prima edizione: 39 capitoli in 8 parti, 22 schemi, casi completi con il risultato, approfondimenti tecnici su Claude Code, API e Agent SDK, ricettario FFmpeg e tutorial Remotion, capitoli su immagini, professioni e amministrazione, ripasso ed esercizi per ogni capitolo, appendici A–G. Seconda revisione: capitoli della suite ampliati con procedure e casi completi, server MCP in Python, anatomia delle Skills, connettori Google, Claude in Chrome e uso del computer, app mobile e modalità voce, output strutturati e valutazioni (eval), Memoria e Ricerca approfondita con casi completi, nuovi casi per app, scrittura e produttività |
 | 1.1 | 17 dicembre 2026 | Claude Code ampliato: scorciatoie da tastiera e prefissi, confronto con gli altri strumenti di programmazione con l'IA (cap. 23); gestione del contesto, checkpoint e /rewind, prompt efficaci, sicurezza e prompt injection, flussi di lavoro pronti, scelta tra CLAUDE.md, Skills, subagent, hook e MCP (cap. 24, sezioni 24.10–24.15). Nuove voci di glossario, comandi in Appendice B, quiz aggiornati |
+| 1.2 | 21 dicembre 2026 | Aggiornamento settimanale: Claude Sheets e Whiteboards fuori dalla beta e disponibili anche nel piano Free, Claude Motion fuori dalla beta, query certificate e condivisione dal vivo di Claude Data (Parte IV, cap. 3 e 16–17, figura 11); file inviati e salvati con i connettori (cap. 18); Skills dai server MCP fuori dalla beta (cap. 20); requisiti dell'auto mode dal 16 febbraio 2027 (cap. 24); quiz e presentazione aggiornati |
