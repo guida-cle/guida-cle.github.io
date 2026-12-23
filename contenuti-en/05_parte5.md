@@ -17,6 +17,8 @@ A **connector** links Claude to an external service. Once connected, Claude can,
 
 Connectors are also available on the Free plan.
 
+**Files and connectors.** Since 18 December 2026 Claude can also **send a file** to a connected app and **save a file** from that app: for example, put the presentation it has just created into your cloud storage. It works with directory connectors that support files; Claude asks for permission before sending the first file to each app. It is on by default on Pro, Max and Ultra; on Free it works only in chats and is still rolling out; on Team and Enterprise plans the organisation owner turns it on. It works on the web, in the desktop app, on iOS and Android and in Claude Code (not in Claude Code on the web).
+
 ### 18.2 Examples of connectors
 
 | Area | Examples |
@@ -291,6 +293,8 @@ A Skill is a folder with a main file called `SKILL.md` (instructions and a descr
 ### 20.4 Plugins and sharing
 
 **Plugins** bundle Skills, connectors and commands in a single installable package. On Team and Enterprise plans you can share Skills and plugins with colleagues or the whole organisation, including through an internal library with administrator approval.
+
+**Skills from MCP servers.** A connected MCP server (chapter 19) can supply, along with its tools, Skills that explain to Claude how to use them well. Since 18 December 2026 the feature is out of beta, in Claude and in Claude Code: on Pro, Max and Ultra it is on by default; on Team and Enterprise it is off until the organisation turns it on, and from 21 January 2027 it will turn on by itself for eligible members unless the administrators decide otherwise.
 
 > **Warning.** Only install Skills and plugins from trusted sources and check the included code before turning them on.
 

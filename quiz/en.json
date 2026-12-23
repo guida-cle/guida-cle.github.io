@@ -501,14 +501,14 @@
    "e": "Whiteboards are for team ideas and maps."
   },
   {
-   "q": "From which plan are Data and Sheets available?",
+   "q": "Which plans is Claude Sheets available on?",
    "o": [
-    "Free",
-    "Pro",
+    "All plans, including Free",
+    "Pro and above only",
     "Enterprise only"
    ],
-   "c": 1,
-   "e": "Data, Sheets and Whiteboards are available from Pro upwards."
+   "c": 0,
+   "e": "Since 17 December 2026 Sheets and Whiteboards are on all plans, including Free; Data remains Pro and above."
   }
  ],
  "17": [
@@ -530,7 +530,7 @@
     "Free only"
    ],
    "c": 1,
-   "e": "As of December 2026 Motion is in beta for Team and Enterprise."
+   "e": "Motion is available only on Team and Enterprise (out of beta since 17 December 2026)."
   },
   {
    "q": "What is the best starting point with Motion?",

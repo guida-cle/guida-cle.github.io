@@ -10,11 +10,11 @@ Nel 2026 Claude è diventato anche una suite di strumenti per creare documenti, 
 | Claude Slides | Presentazioni | Tutti i piani, compreso Free (beta) |
 | Claude Design | Progetti grafici, prototipi, materiali di marketing | Tutti i piani, compreso Free |
 | Claude Data | Dashboard e analisi dei dati | Da Pro in su |
-| Claude Sheets | Fogli di calcolo | Da Pro in su (beta) |
-| Claude Whiteboards | Lavagne per il brainstorming | Da Pro in su (beta) |
-| Claude Motion | Animazioni e video esplicativi | Solo Team ed Enterprise (beta) |
+| Claude Sheets | Fogli di calcolo | Tutti i piani, compreso Free |
+| Claude Whiteboards | Lavagne per il brainstorming | Tutti i piani, compreso Free (con Free le lavagne non si condividono) |
+| Claude Motion | Animazioni e video esplicativi | Solo Team ed Enterprise |
 
-> **Nota.** Molti di questi prodotti sono in **beta**: funzionano, ma possono cambiare. Nei piani Enterprise è l'amministratore a decidere quando attivarli.
+> **Nota.** Docs e Slides sono ancora in **beta**: funzionano, ma possono cambiare. Sheets, Whiteboards e Motion sono usciti dalla beta il 17 dicembre 2026. Nei piani Enterprise è l'amministratore a decidere quando attivarli; se non ha scelto, Sheets, Whiteboards e Motion si attivano da soli il 6 gennaio 2027 nelle organizzazioni che possono usarli.
 
 ## 13. Claude Docs
 
@@ -360,6 +360,8 @@ Mantieni gerarchia e colori, adatta solo l'impaginazione.
 - condivisione dal vivo e aggiornamento automatico con frequenza impostabile;
 - rispetto dei colori e degli stili aziendali.
 
+Nei piani **Team** ed **Enterprise** due funzioni sono uscite dalla beta il 17 dicembre 2026: le **query certificate** (il team dei dati approva una query e le nuove dashboard la riusano; i grafici costruiti su di essa mostrano un badge) e la **condivisione dal vivo** (i colleghi che aprono una dashboard condivisa vedono i risultati delle tue connessioni anche senza accesso alla fonte dei dati, limitatamente alle query di quella dashboard). Servono un connettore ai dati, per esempio un data warehouse o un CRM. L'amministratore le gestisce in Impostazioni dell'organizzazione → Artifacts.
+
 ```
 Con i dati di vendita allegati crea una dashboard con: fatturato
 mensile, top 10 prodotti, vendite per regione su mappa, confronto
@@ -367,9 +369,9 @@ con l'anno precedente. Aggiungi una breve storia dei dati che spieghi
 i 3 fenomeni più importanti.
 ```
 
-### 16.2 Claude Sheets (beta)
+### 16.2 Claude Sheets
 
-**Claude Sheets** è un foglio di calcolo che Claude costruisce e modifica insieme a te: crea tabelle, formule, grafici, controlla gli errori e spiega i calcoli.
+**Claude Sheets** è un foglio di calcolo che Claude costruisce e modifica insieme a te: crea tabelle, formule, grafici, controlla gli errori e spiega i calcoli. Dal 17 dicembre 2026 è uscito dalla beta ed è disponibile in tutti i piani, compreso il Free.
 
 ```
 Crea un foglio per gestire le iscrizioni a un corso: nome, email,
@@ -377,9 +379,9 @@ data, quota pagata sì/no, totale incassato, elenco di chi deve ancora
 pagare che si aggiorna da solo.
 ```
 
-### 16.3 Claude Whiteboards (beta)
+### 16.3 Claude Whiteboards
 
-**Claude Whiteboards** è una lavagna condivisa dove il team fa brainstorming con Claude: idee, schemi, mappe, gruppi di post-it. Claude può proporre idee, raggrupparle per temi e trasformarle in un piano.
+**Claude Whiteboards** è una lavagna condivisa dove il team fa brainstorming con Claude: idee, schemi, mappe, gruppi di post-it. Claude può proporre idee, raggrupparle per temi e trasformarle in un piano. Dal 17 dicembre 2026 è uscito dalla beta ed è disponibile in tutti i piani; con il piano Free però le lavagne non si possono condividere con un link o un invito. Nel piano Team è attivo in modo predefinito.
 
 ```
 Apri una lavagna per il brainstorming sul nome del nostro nuovo
@@ -475,7 +477,7 @@ piano di 30 giorni con le 3 azioni migliori.
 
 ### 17.1 Cosa fa (e cosa non fa)
 
-**Claude Motion**, in beta da ottobre 2026, crea **animazioni scrivendo codice**: anima i tuoi testi, grafici, forme e immagini. È pensato per spiegare il tuo lavoro:
+**Claude Motion**, in beta da ottobre 2026 e disponibile in versione definitiva dal 17 dicembre 2026, crea **animazioni scrivendo codice**: anima i tuoi testi, grafici, forme e immagini. È pensato per spiegare il tuo lavoro:
 
 - video esplicativi;
 - grafici e dati animati;
@@ -496,7 +498,7 @@ piano di 30 giorni con le 3 azioni migliori.
 
 ### 17.3 Disponibilità
 
-A dicembre 2026 Claude Motion è disponibile solo sui piani **Team** ed **Enterprise**, senza costi aggiuntivi oltre ai limiti del piano. Se usi Free, Pro, Max o Ultra, nel capitolo 31 trovi alternative che funzionano con ogni piano (per esempio animazioni da codice con Claude Code).
+A dicembre 2026 Claude Motion è disponibile solo sui piani **Team** ed **Enterprise**, senza costi aggiuntivi oltre ai limiti del piano. Nei piani Enterprise, se l'amministratore non ha scelto, si attiva da solo il 6 gennaio 2027. Se usi Free, Pro, Max o Ultra, nel capitolo 31 trovi alternative che funzionano con ogni piano (per esempio animazioni da codice con Claude Code).
 
 ### 17.4 Esempi
 

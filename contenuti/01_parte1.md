@@ -194,9 +194,9 @@ Quale modello di Claude e quale livello di impegno mi consigli, e perché?
 
 ![Figura 4. I piani individuali e cosa aggiunge ciascun livello](img/f04_piani.png){width=16cm}
 
-**Cosa include il piano Free:** chat su web, computer e telefono; ricerca sul web; creazione di file; esecuzione di codice; memoria; connettori; Artifacts; Skills; chat in incognito; fino a 5 progetti. Non include Claude Code né la Ricerca approfondita.
+**Cosa include il piano Free:** chat su web, computer e telefono; ricerca sul web; creazione di file; esecuzione di codice; memoria; connettori; Artifacts; Skills; Claude Sheets e Whiteboards (le lavagne non si condividono); chat in incognito; fino a 5 progetti. Non include Claude Code né la Ricerca approfondita.
 
-**Cosa aggiunge Pro:** più utilizzo, Claude Code, Ricerca approfondita, progetti illimitati, i modelli più potenti come Opus, Claude in Chrome, l'integrazione con Microsoft 365 e Google Workspace, le attività programmate, Claude Duet (non ancora disponibile in Italia, vedi 3.5), Claude Science, e i prodotti Data, Sheets e Whiteboards.
+**Cosa aggiunge Pro:** più utilizzo, Claude Code, Ricerca approfondita, progetti illimitati, i modelli più potenti come Opus, Claude in Chrome, l'integrazione con Microsoft 365 e Google Workspace, le attività programmate, Claude Duet (non ancora disponibile in Italia, vedi 3.5), Claude Science, Claude Data e la condivisione delle lavagne di Whiteboards.
 
 **Cosa aggiunge Max:** cinque volte l'utilizzo di Pro, il modello Fable incluso fino a metà del limite settimanale, 100 $ al mese di crediti per le API e accesso anticipato alle nuove funzioni.
 

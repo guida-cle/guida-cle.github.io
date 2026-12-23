@@ -194,9 +194,9 @@ Which Claude model and which effort level do you recommend, and why?
 
 ![Figure 4. Individual plans and what each tier adds](img/f04_piani.png){width=16cm}
 
-**What the Free plan includes:** chat on web, desktop and phone; web search; file creation; code execution; memory; connectors; Artifacts; Skills; incognito chats; up to 5 projects. It does not include Claude Code or Research.
+**What the Free plan includes:** chat on web, desktop and phone; web search; file creation; code execution; memory; connectors; Artifacts; Skills; Claude Sheets and Whiteboards (boards cannot be shared); incognito chats; up to 5 projects. It does not include Claude Code or Research.
 
-**What Pro adds:** more usage, Claude Code, Research, unlimited projects, the most powerful models such as Opus, Claude in Chrome, Microsoft 365 and Google Workspace integration, scheduled tasks, Claude Duet (not yet available in the EU, see 3.5), Claude Science, and the Data, Sheets and Whiteboards products.
+**What Pro adds:** more usage, Claude Code, Research, unlimited projects, the most powerful models such as Opus, Claude in Chrome, Microsoft 365 and Google Workspace integration, scheduled tasks, Claude Duet (not yet available in the EU, see 3.5), Claude Science, Claude Data and sharing of Whiteboards boards.
 
 **What Max adds:** five times the usage of Pro, the Fable model included up to half of the weekly limit, $100 per month of API credits and early access to new features.
 

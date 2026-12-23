@@ -162,8 +162,8 @@ MESSAGGIO CHIAVE
 Si può iniziare gratis; Pro è il piano per l'uso quotidiano e per Claude Code; Max e Ultra servono a chi lo usa in modo intenso.
 
 COSA DIRE
-- Free (gratuito): chat su web, computer e telefono, ricerca web, creazione di file, esecuzione di codice, memoria, connettori, Artifacts, Skills, chat in incognito, fino a 5 progetti. Non include Claude Code né la Ricerca approfondita.
-- Pro (20 dollari al mese, 17 con pagamento annuale): più utilizzo, Claude Code, Ricerca approfondita, progetti illimitati, Opus, Claude in Chrome, integrazione con Microsoft 365 e Google Workspace, attività programmate, Claude Science, Data, Sheets e Whiteboards. Include anche Claude Duet, che però non è ancora attivo in Italia.
+- Free (gratuito): chat su web, computer e telefono, ricerca web, creazione di file, esecuzione di codice, memoria, connettori, Artifacts, Skills, Sheets e Whiteboards, chat in incognito, fino a 5 progetti. Non include Claude Code né la Ricerca approfondita.
+- Pro (20 dollari al mese, 17 con pagamento annuale): più utilizzo, Claude Code, Ricerca approfondita, progetti illimitati, Opus, Claude in Chrome, integrazione con Microsoft 365 e Google Workspace, attività programmate, Claude Science, Data e la condivisione delle lavagne. Include anche Claude Duet, che però non è ancora attivo in Italia.
 - Max (100 dollari al mese): cinque volte l'uso di Pro, Fable incluso fino a metà del limite settimanale, 100 dollari al mese di crediti per le API, accesso anticipato alle novità.
 - Ultra (200 dollari al mese): dieci volte l'uso di Pro, 200 dollari di crediti API e, per gli account verificati, nessun limite delle 5 ore.
 - Prezzi di dicembre 2026, in dollari e tasse escluse: in euro l'importo varia per IVA e cambio.
@@ -535,7 +535,7 @@ Nel 2026 Claude è diventato una suite: documenti, presentazioni, grafica, dati,
 
 COSA DIRE
 - Cinque capitoli: Docs (13), Slides (14), Design (15), Data, Sheets e Whiteboards (16), Motion (17).
-- Molti prodotti sono in beta: funzionano, ma possono cambiare. Nei piani Enterprise è l'amministratore a decidere quando attivarli.
+- Docs e Slides sono ancora in beta: funzionano, ma possono cambiare. Nei piani Enterprise è l'amministratore a decidere quando attivarli.
 
 TRANSIZIONE
 "Vediamo prima la mappa: quale prodotto usare per cosa, e con quale piano."`,
@@ -547,9 +547,10 @@ MESSAGGIO CHIAVE
 Ogni prodotto della suite ha un compito preciso; il colore dello schema dice con quale piano è disponibile.
 
 COSA DIRE
-- Arancio chiaro, tutti i piani compreso Free: Docs (documenti da scrivere, commentare, esportare; beta), Slides (presentazioni da modificare, presentare, scaricare; beta), Design (interfacce, prototipi, grafiche per il marketing).
-- Azzurro, da Pro in su: Data (dashboard e storie dei dati), Sheets (fogli di calcolo; beta), Whiteboards (lavagne di brainstorming; beta).
-- Arancio pieno, solo Team ed Enterprise: Motion (animazioni e video esplicativi da codice, esportazione in MP4; beta).
+- Arancio chiaro, tutti i piani compreso Free: Docs (documenti da scrivere, commentare, esportare; beta), Slides (presentazioni da modificare, presentare, scaricare; beta), Design (interfacce, prototipi, grafiche per il marketing), Sheets (fogli di calcolo) e Whiteboards (lavagne di brainstorming; con Free non si condividono).
+- Azzurro, da Pro in su: Data (dashboard e storie dei dati).
+- Arancio pieno, solo Team ed Enterprise: Motion (animazioni e video esplicativi da codice, esportazione in MP4).
+- Sheets, Whiteboards e Motion sono usciti dalla beta il 17 dicembre 2026.
 - Tutti funzionano dentro la conversazione: chiedi, Claude crea, tu modifichi a parole o a mano, poi condividi o esporti.
 
 DOMANDA AL PUBBLICO
@@ -594,11 +595,11 @@ COSA DIRE - CLAUDE DESIGN (tutti i piani, integrato in Claude da dicembre 2026)
 - Caso 15.6: la campagna di una palestra con landing page, 3 post Instagram, una storia e un volantino A5.
 
 COSA DIRE - CLAUDE DATA (da Pro)
-- Dashboard e storie dei dati da file o fonti collegate; definizioni certificate delle metriche ("cliente attivo = ha comprato negli ultimi 90 giorni"); aggiornamento automatico.
+- Dashboard e storie dei dati da file o fonti collegate; su Team ed Enterprise query certificate e condivisione dal vivo (fuori dalla beta dal 17 dicembre 2026); definizioni certificate delle metriche ("cliente attivo = ha comprato negli ultimi 90 giorni"); aggiornamento automatico.
 - Prima di tutto far descrivere i dati: una dashboard su dati sporchi è bella ma sbagliata.
 - Caso 16.5: negozio online di prodotti tipici. Storia dei dati: dicembre vale il 31% del fatturato, 5 prodotti valgono il 58%, i clienti del Nord riacquistano di più.
 
-COSA DIRE - SHEETS E WHITEBOARDS (beta, da Pro)
+COSA DIRE - SHEETS E WHITEBOARDS (tutti i piani, compreso Free)
 - Sheets: puoi chiedere "perché" a ogni formula e fartela spiegare. Budget, ammortamenti, turni, inventari.
 - Whiteboards: tre momenti di una riunione, divergere, raggruppare, convergere in un piano con responsabili e scadenze.
 
@@ -615,7 +616,7 @@ COSA DIRE
 - Usi tipici: video esplicativi, dati e grafici animati, presentazioni di prodotto, titoli, sigle, infografiche in movimento.
 - Il flusso (schema): descrivi contenuto, durata, stile e formato; Claude crea l'animazione come artifact e la modifichi a parole; esporti in MP4 o la invii a programmi come Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI, Runway.
 - Attenzione: nel programma di montaggio l'MP4 è una clip unica; testi e forme si cambiano solo in Claude.
-- Disponibile in beta da ottobre 2026, solo Team ed Enterprise, senza costi aggiuntivi oltre ai limiti del piano. Con gli altri piani: Remotion con Claude Code (capitolo 31).
+- In beta da ottobre 2026, definitivo dal 17 dicembre 2026, solo Team ed Enterprise, senza costi aggiuntivi oltre ai limiti del piano. Con gli altri piani: Remotion con Claude Code (capitolo 31).
 
 IL SEGRETO: LO STORYBOARD PER SCENE
 - Una tabella con scena, durata, cosa si vede e testo. Approvala prima di creare l'animazione: modificare una tabella è più veloce che rifare un video.
@@ -835,7 +836,7 @@ COSA DIRE - MODALITÀ DEI PERMESSI (si cambiano con Maiusc+Tab)
 - Predefinita: chiede prima di modificare file ed eseguire comandi.
 - Accetta modifiche: modifica i file da sola, chiede per i comandi.
 - Plan mode: analizza e propone un piano senza toccare nulla. Ideale prima di un lavoro grande.
-- Auto mode: un controllo automatico approva le azioni sicure e blocca quelle rischiose (cancellazioni distruttive, comandi Git che farebbero perdere lavoro). Da agosto 2026 è la predefinita su Pro, Max e Team.
+- Auto mode: un controllo automatico approva le azioni sicure e blocca quelle rischiose (cancellazioni distruttive, comandi Git che farebbero perdere lavoro). Da agosto 2026 è la predefinita su Pro, Max e Team. Dal 16 febbraio 2027 servono Claude Code 2.1.345 o successivo e l'app desktop 19.9903.1 o successiva, altrimenti l'auto mode smette di funzionare.
 
 ESTENDERE CLAUDE CODE
 - Hook: comandi che partono sempre in un certo momento (formattare il codice dopo ogni modifica, bloccare i file protetti).
