@@ -2,7 +2,7 @@
 
 **Manuale completo di Claude — Dal primo utilizzo all'uso professionale**
 
-Versione 1.2 · Edizione dicembre 2026 · Informazioni verificate al 21 dicembre 2026
+Versione 1.3 · Edizione dicembre 2026 · Informazioni verificate al 28 dicembre 2026
 
 Autore: Manuel De Chiara
 

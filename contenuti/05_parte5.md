@@ -405,6 +405,7 @@ scadenza la settimana prossima. Mettilo in un documento.
 - È uscito dall'anteprima il 10 dicembre 2026 ed è disponibile per Pro, Max, Ultra e Team in oltre 150 paesi; per i piani Team viene attivato automaticamente dal 17 dicembre, salvo diversa scelta del proprietario.
 - **Non è ancora disponibile in Italia:** l'accesso dipende dal paese in cui il piano viene fatturato, e per i piani fatturati nello Spazio economico europeo (UE compresa), nel Regno Unito e in Svizzera Anthropic non ha ancora indicato una data.
 - Il lavoro in background consuma i limiti del piano.
+- Dal 21 dicembre 2026 puoi scegliere nelle Impostazioni il modello e il livello di impegno di Duet (nei piani Team se l'organizzazione lo permette).
 
 > **Attenzione.** Anthropic stessa avverte che Duet può fraintendere una conversazione, valutare male l'urgenza o perdere un aggiornamento. Controlla le sue proposte, almeno all'inizio.
 

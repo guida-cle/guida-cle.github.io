@@ -641,7 +641,7 @@ Gli strumenti per estendere Claude Code si somigliano, ma si caricano in modo di
 
 **Quanto costano i subagent.** Claude li usa già da solo (per esempio l'agente integrato *Explore* per le ricerche nel codice). Convengono per lavori indipendenti in parallelo, per tenere fuori dalla conversazione output lunghi e per avere un revisore che non ha visto come è stato scritto il codice. Ogni subagent però consuma token e deve prima raccogliere il contesto, quindi a volte è più lento. Per risparmiare: `model: haiku` per i lavori semplici, riassunti brevi, e `tools: Read, Grep, Glob` per un revisore che non può modificare nulla (un limite garantito da Claude Code, non solo richiesto nel prompt). Con `/usage` vedi quanto consuma ogni tipo di subagent.
 
-**Il modello giusto per la fase giusta.** L'alias `opusplan` usa Opus in plan mode per ragionare sull'architettura e passa automaticamente a Sonnet per scrivere il codice: `/model opusplan`.
+**Il modello giusto per la fase giusta.** L'alias `opusplan` usa Opus in plan mode per ragionare sull'architettura e passa automaticamente a Sonnet per scrivere il codice: `/model opusplan`. Dalla versione 2.1.354 Claude Code usa Opus 5.6 e Sonnet 5.6 nella maggior parte dei piani e parte da un impegno medio: il livello salvato per i modelli 5.5 non viene ripreso, quindi se ne preferivi un altro impostalo di nuovo con `/effort`. Per tornare al modello precedente: `/model claude-opus-5-5`.
 
 ```
 Guarda come lavoro in questo progetto (CLAUDE.md, .claude/ e le
@@ -693,12 +693,14 @@ import anthropic
 
 client = anthropic.Anthropic()
 risposta = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Scrivi un haiku sul caffè."}],
 )
-print(risposta.content[0].text)
+print(next(b.text for b in risposta.content if b.type == "text"))
 ```
+
+La risposta è una lista di blocchi. I modelli attuali ragionano prima di rispondere, quindi il primo blocco può essere di tipo `thinking`: per questo il codice cerca il blocco di tipo `text` invece di prendere il primo. Anche il ragionamento conta nel limite `max_tokens`: se la risposta arriva tronca o vuota, alza il limite.
 
 Esiste una libreria equivalente per JavaScript/TypeScript (`npm install @anthropic-ai/sdk`) e per altri linguaggi.
 
@@ -716,7 +718,17 @@ Esiste una libreria equivalente per JavaScript/TypeScript (`npm install @anthrop
 
 ### 25.4 Costi
 
-Si paga per token, con prezzi diversi per input e output (vedi capitolo 2). Per risparmiare: scegli il modello più piccolo che fa bene il lavoro, usa la cache e l'API Batch, limita la lunghezza delle risposte.
+Si paga per token, con prezzi diversi per input e output. Prezzi per milione di token a dicembre 2026, tasse escluse:
+
+| Modello | Input | Output |
+|---|---|---|
+| Claude Fable 5.2 | 8 $ | 40 $ |
+| Claude Opus 5.6 | 4 $ | 20 $ |
+| Claude Sonnet 5.6 | 2 $ | 10 $ |
+| Claude Haiku 5.5 (richieste fino a 100.000 token) | 0,10 $ | 0,50 $ |
+| Claude Haiku 5.5 (richieste oltre 100.000 token) | 0,50 $ | 2,50 $ |
+
+Anche il ragionamento si paga come output. Per risparmiare: scegli il modello più piccolo che fa bene il lavoro, usa la cache e l'API Batch, limita la lunghezza delle risposte.
 
 ### 25.5 Claude Agent SDK
 
@@ -739,14 +751,14 @@ import anthropic
 
 client = anthropic.Anthropic()
 risposta = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     system="Sei l'assistente clienti di un negozio di biciclette di Bologna. "
            "Rispondi in italiano, in modo cordiale e in massimo 5 righe.",
     messages=[{"role": "user", "content": "Fate anche riparazioni di e-bike?"}],
     output_config={"effort": "low"},   # low, medium, high, xhigh, max
 )
-print(risposta.content[0].text)
+print(next(b.text for b in risposta.content if b.type == "text"))
 print(risposta.usage)   # token in ingresso e in uscita, per calcolare i costi
 ```
 
@@ -758,18 +770,18 @@ L'API non ricorda nulla tra una chiamata e l'altra: sei tu a rimandare la cronol
 
 ```python
 storia = [{"role": "user", "content": "Ciao, mi chiamo Giulia."}]
-r = client.messages.create(model="claude-sonnet-5-5", max_tokens=500, messages=storia)
+r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024, messages=storia)
 storia.append({"role": "assistant", "content": r.content})
 storia.append({"role": "user", "content": "Come mi chiamo?"})
-r = client.messages.create(model="claude-sonnet-5-5", max_tokens=500, messages=storia)
-print(r.content[0].text)   # "Ti chiami Giulia."
+r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024, messages=storia)
+print(next(b.text for b in r.content if b.type == "text"))   # "Ti chiami Giulia."
 ```
 
 #### Streaming: la risposta parola per parola
 
 ```python
 with client.messages.stream(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Raccontami la storia del caffè in 10 righe."}],
 ) as stream:
@@ -795,7 +807,7 @@ strumenti = [{
 }]
 messaggi = [{"role": "user", "content": "A che punto è il mio ordine ORD-5521?"}]
 
-r = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024,
+r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024,
                            tools=strumenti, messages=messaggi)
 if r.stop_reason == "tool_use":
     chiamata = next(b for b in r.content if b.type == "tool_use")
@@ -807,20 +819,20 @@ if r.stop_reason == "tool_use":
                                       "tool_use_id": chiamata.id,
                                       "content": json.dumps(risultato)}]},
     ]
-    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024,
+    r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024,
                                tools=strumenti, messages=messaggi)
-print(r.content[0].text)
+print(next(b.text for b in r.content if b.type == "text"))
 
 # "Il tuo ordine ORD-5521 è stato spedito con BRT: la consegna è prevista per il 18 dicembre."
 ```
 
-Per non scrivere a mano questo ciclo, le librerie offrono un **tool runner** che esegue gli strumenti e rimanda i risultati in automatico. Aggiungendo `"strict": true` alla definizione dello strumento, le chiamate rispettano sempre esattamente lo schema.
+Per non scrivere a mano questo ciclo, le librerie offrono un **tool runner** che esegue gli strumenti e rimanda i risultati in automatico. Aggiungendo `"strict": true` alla definizione dello strumento, le chiamate seguono lo schema (con rare eccezioni sui modelli 5.6, vedi 25.10).
 
 #### Strumenti del server: ricerca web
 
 ```python
 r = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     tools=[{"type": "web_search_20260209", "name": "web_search"}],
     messages=[{"role": "user", "content": "Quali sono le ultime novità sulle tariffe dell'energia in Italia?"}],
@@ -835,7 +847,7 @@ Se mandi spesso lo stesso testo lungo (un manuale, un contratto, un catalogo), m
 
 ```python
 r = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system=[
         {"type": "text", "text": "Rispondi alle domande sul regolamento aziendale."},
@@ -846,11 +858,24 @@ r = client.messages.create(
 )
 ```
 
-La cache dura 5 minuti (si rinnova a ogni uso) oppure un'ora con `"ttl": "1h"`. Scrivere in cache costa un po' di più dell'input normale (1,25 volte per 5 minuti, 2 volte per un'ora), ma ogni lettura successiva costa molto meno: il 10% del prezzo normale, il 5% su Opus 5.5 e Sonnet 5.5, il 2,5% su Fable 5.2. Esiste anche una cache automatica, attivabile con `cache_control` a livello di richiesta.
+La cache dura 5 minuti (si rinnova a ogni uso) oppure un'ora con `"ttl": "1h"`. Scrivere in cache costa un po' di più dell'input normale (1,25 volte per 5 minuti, 2 volte per un'ora), ma ogni lettura successiva costa molto meno: il 10% del prezzo normale, il 5% su Opus 5.6 e Sonnet 5.6 (e sui rispettivi 5.5), il 2,5% su Fable 5.2. Esiste anche una cache automatica, attivabile con `cache_control` a livello di richiesta.
 
 #### API Batch: metà prezzo per i lavori non urgenti
 
 Per elaborare centinaia o migliaia di richieste (classificare recensioni, tradurre schede prodotto), invia un **batch**: i risultati arrivano entro qualche ora al 50% del prezzo.
+
+#### Passare a Opus 5.6 e Sonnet 5.6
+
+Il prezzo è lo stesso dei modelli 5.5, ma cambiare solo il nome del modello può far fallire un programma che funzionava. I controlli principali:
+
+- **Il ragionamento è sempre attivo:** le richieste che lo spengono (`thinking` con `disabled` o, su Sonnet, `between_tools`) danno errore 400. Per spendere meno abbassa `effort`; il valore predefinito è `medium` (su Sonnet 5.5 era `high`).
+- **Non si può imporre uno strumento:** `tool_choice` di tipo `any` o `tool` dà errore. Usa `auto` e scrivi nel prompt quando va usato lo strumento.
+- **La cronologia non si modifica:** aggiungi messaggi in fondo, come nell'esempio delle conversazioni. Cambiare il prompt di sistema, gli strumenti o i messaggi precedenti a conversazione iniziata di norma dà errore.
+- **JSON:** gestisci il nuovo motivo di arresto `schema_enforcement_failed` (vedi 25.10).
+- **Riassunti del ragionamento:** arrivano tutti insieme alla fine, non più parola per parola.
+- **Conservazione dei dati:** Opus 5.6 via API richiede che i dati siano conservati per 30 giorni, salvo per le organizzazioni idonee alla conservazione zero.
+
+In Claude Code il comando `/claude-api migrate this project to claude-sonnet-5-6` aiuta ad aggiornare il codice. L'elenco completo è nella guida alla migrazione su platform.claude.com.
 
 ### 25.8 Il tuo primo agente con l'Agent SDK
 
@@ -914,9 +939,9 @@ Esegui con `python agente.py`. L'agente legge il file, individua i casi che lo f
 | Automatizzare il lavoro sul codice da terminale o in CI | **Claude Code** con `-p` o GitHub Actions |
 | Un'app per pochi utenti senza server | **Artifact** pubblicato |
 
-### 25.10 Output strutturati: risposte in JSON garantito
+### 25.10 Output strutturati: risposte in JSON secondo uno schema
 
-Quando la risposta di Claude deve essere letta da un programma (salvata in un database, inviata a un altro sistema), non basta chiedere "rispondi in JSON": serve la garanzia che il formato sia sempre valido. Gli **output strutturati** vincolano la risposta a uno schema che definisci tu.
+Quando la risposta di Claude deve essere letta da un programma (salvata in un database, inviata a un altro sistema), non basta chiedere "rispondi in JSON": serve un formato su cui il programma possa contare. Gli **output strutturati** vincolano la risposta a uno schema che definisci tu. Con Opus 5.6 e Sonnet 5.6, in rari casi, la risposta può non rispettarlo: il campo `stop_reason` te lo dice, quindi controllalo prima di usare i dati.
 
 **Il modo consigliato in Python: un modello Pydantic.**
 
@@ -932,7 +957,7 @@ class Richiesta(BaseModel):
 
 client = anthropic.Anthropic()
 risposta = client.messages.parse(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content":
         "Estrai i dati da questa email: 'Sono Luca Neri "
@@ -940,15 +965,20 @@ risposta = client.messages.parse(
         "e in casa ho un neonato, potete venire oggi?'"}],
     output_format=Richiesta,
 )
-dati = risposta.parsed_output
-print(dati.nome, dati.urgente)   # Luca Neri True
+if risposta.stop_reason == "end_turn":
+    dati = risposta.parsed_output
+    print(dati.nome, dati.urgente)   # Luca Neri True
+else:
+    print("Risposta non utilizzabile:", risposta.stop_reason)
 ```
+
+Se `stop_reason` vale `schema_enforcement_failed`, scarta la risposta e riprova un numero limitato di volte. Se il JSON arriva tronco, `parse()` può sollevare un errore (`pydantic.ValidationError`): nei programmi veri gestiscilo con `try`/`except`. Lascia spazio in `max_tokens`: circa il doppio della risposta che ti aspetti, ragionamento compreso.
 
 **Senza Pydantic, con uno schema JSON:**
 
 ```python
 risposta = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Estrai i dati da questa email: ..."}],
     output_config={
@@ -969,9 +999,9 @@ risposta = client.messages.create(
 )
 ```
 
-La stessa garanzia esiste per gli **strumenti**: aggiungendo `"strict": True` alla definizione di uno strumento, i parametri che Claude passa rispettano sempre lo schema `input_schema`.
+Lo stesso vincolo esiste per gli **strumenti**: aggiungendo `"strict": True` alla definizione di uno strumento, i parametri che Claude passa seguono lo schema `input_schema`. Esegui lo strumento solo se `stop_reason` è `tool_use`.
 
-> **Attenzione.** Lo schema garantisce il **formato**, non la **correttezza**: se l'email non contiene il nome, Claude deve comunque scriverne uno. Prevedi campi facoltativi o un valore come "non indicato", e controlla i dati importanti.
+> **Attenzione.** Lo schema riguarda il **formato**, non la **correttezza**: se l'email non contiene il nome, Claude potrebbe inventarne uno. Permetti il valore `null` per i dati che possono mancare (in Pydantic `nome: str | None`), e controlla i dati importanti.
 
 ### 25.11 Testare i prompt: le valutazioni (eval)
 
@@ -994,7 +1024,7 @@ casi = [
 corretti = 0
 for caso in casi:
     r = client.messages.parse(
-        model="claude-haiku-5-5", max_tokens=300,
+        model="claude-haiku-5-5", max_tokens=1024,
         system="Classifica le email di un'azienda di assistenza caldaie.",
         messages=[{"role": "user", "content": caso["email"]}],
         output_format=Richiesta,

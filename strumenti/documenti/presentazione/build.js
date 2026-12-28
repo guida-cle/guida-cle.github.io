@@ -246,17 +246,17 @@ part('Parte I · Iniziare', 'PARTE I', 'Iniziare con Claude', ['1. Che cos\'è C
   const yb = fig(s, 'f01_modello.png', M + 0.3, 1.55, CW - 0.6, 'Come un modello linguistico trasforma la richiesta in risposta');
   cards(s, [
     { t: 'Cosa sa fare', d: 'Scrivere, riassumere, tradurre, analizzare file e immagini, programmare, creare documenti e app.' },
-    { t: 'Cosa non sa fare', d: 'Garantire che tutto sia vero: può sbagliare. Conosce i fatti fino a giugno 2026 senza ricerca web.' },
+    { t: 'Cosa non sa fare', d: 'Garantire che tutto sia vero: può sbagliare. Senza ricerca web conosce i fatti fino a giugno o ottobre 2026.' },
     { t: 'La regola d\'oro', d: 'Delega a Claude, ma controlla sempre il risultato.', dark: true },
   ], { x: M, y: Math.max(yb + 0.25, 4.3), w: CW, h: 6.8 - Math.max(yb + 0.25, 4.3), cols: 3 });
 
-  s = slide('I modelli: una famiglia, quattro taglie', sec, 'Capitolo 2. Tutti hanno 1 milione di token di contesto, fino a 128.000 token di risposta, conoscenze fino a giugno 2026 e leggono testo e immagini. Esistono anche modelli precedenti e Claude Mythos, riservato a organizzazioni verificate. Identificativi API: claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5.');
+  s = slide('I modelli: una famiglia, quattro taglie', sec, 'Capitolo 2. Tutti hanno 1 milione di token di contesto, fino a 128.000 token di risposta, conoscenze fino a giugno 2026 (Fable, Haiku) o ottobre 2026 (Opus, Sonnet) e leggono testo e immagini. Esistono anche modelli precedenti e Claude Mythos, riservato a organizzazioni verificate. Identificativi API: claude-fable-5-2, claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5.');
   const y2 = fig(s, 'f02_modelli.png', M + 0.6, 1.5, CW - 1.2, 'I quattro modelli dal più veloce al più potente');
   table(s, [
     ['Modello', 'Quando usarlo'],
     ['Haiku 5.5', 'Risposte rapide, compiti semplici e ripetitivi'],
-    ['Sonnet 5.5', 'L\'uso quotidiano: scrittura, analisi, programmazione'],
-    ['Opus 5.5', 'Il punto di partenza per i lavori impegnativi e il coding'],
+    ['Sonnet 5.6', 'L\'uso quotidiano: scrittura, analisi, programmazione'],
+    ['Opus 5.6', 'Il punto di partenza per i lavori impegnativi e il coding'],
     ['Fable 5.2', 'I problemi più difficili e i lavori lunghi e autonomi'],
   ], { x: M + 0.6, y: y2 + 0.2, w: CW - 1.2, colW: [2.6, CW - 1.2 - 2.6], size: 14 });
 
@@ -264,7 +264,7 @@ part('Parte I · Iniziare', 'PARTE I', 'Iniziare con Claude', ['1. Che cos\'è C
   label(s, 'Livello di impegno (effort)', M, 1.55, 6);
   cards(s, [
     { t: 'Basso', d: 'Risposte rapide' }, { t: 'Medio', d: 'Equilibrio' },
-    { t: 'Alto', d: 'Ragionamento profondo' }, { t: 'Molto alto', d: 'Il massimo, per i compiti più difficili', dark: true },
+    { t: 'Alto', d: 'Ragionamento profondo' }, { t: 'Molto alto e massimo', d: 'Per i compiti più difficili', dark: true },
   ], { x: M, y: 1.95, w: CW, h: 1.2, cols: 4, tsize: 17, dsize: 13 });
   label(s, 'Finestra di contesto: 1 milione di token', M, 3.45, 8);
   fig(s, 'f03_contesto.png', M + 0.9, 3.85, CW - 1.8, 'Cosa occupa la finestra di contesto');
@@ -546,9 +546,9 @@ part('Parte VI · Sviluppo', 'PARTE VI', 'Claude Code e sviluppo', ['23. Introdu
   ], { x: 5.85, y: 2.05, w: W - M - 5.85, h: 3.6, cols: 2, gap: 0.25, tsize: 17, dsize: 15 });
   text(s, 'Estendi Claude Code con hook, subagent, server MCP e lavoro in parallelo: tutto si configura nella cartella .claude/.', { x: 5.85, y: 5.9, w: W - M - 5.85, h: 0.85, fontSize: 15, color: C.text2 });
 
-  s = slide('L\'API: Claude dentro il tuo software', sec, 'Capitolo 25. Con l\'API controlli modello, prompt di sistema, strumenti, impegno e costi. Si paga per token, con prezzi diversi per input e output. Per risparmiare: il modello più piccolo che fa bene il lavoro, la cache dei prompt, l\'API Batch, risposte più corte. Esistono librerie per Python, JavaScript/TypeScript e altri linguaggi. Il manuale copre anche output in JSON garantito e le valutazioni (eval).');
+  s = slide('L\'API: Claude dentro il tuo software', sec, 'Capitolo 25. Con l\'API controlli modello, prompt di sistema, strumenti, impegno e costi. Si paga per token, con prezzi diversi per input e output. Per risparmiare: il modello più piccolo che fa bene il lavoro, la cache dei prompt, l\'API Batch, risposte più corte. Esistono librerie per Python, JavaScript/TypeScript e altri linguaggi. Il manuale copre anche output in JSON secondo uno schema e le valutazioni (eval).');
   const y3 = fig(s, 'f18_api.png', M + 0.9, 1.5, CW - 1.8, 'Il percorso di una chiamata API');
-  code(s, 'import anthropic                      # pip install anthropic\nclient = anthropic.Anthropic()        # legge ANTHROPIC_API_KEY\nr = client.messages.create(\n    model="claude-sonnet-5-5", max_tokens=1024,\n    messages=[{"role": "user",\n              "content": "Un haiku sul caffè."}])\nprint(r.content[0].text)',
+  code(s, 'import anthropic                      # pip install anthropic\nclient = anthropic.Anthropic()        # legge ANTHROPIC_API_KEY\nr = client.messages.create(\n    model="claude-sonnet-5-6", max_tokens=1024,\n    messages=[{"role": "user",\n              "content": "Un haiku sul caffè."}])\nprint(next(b.text for b in r.content if b.type == "text"))',
     { x: M, y: y3 + 0.2, w: 8.3, h: 6.75 - y3 - 0.2, size: 14 });
   callout(s, 'Cache e API Batch riducono molto i costi', { x: 9.2, y: y3 + 0.2, w: W - M - 9.2, h: 6.75 - y3 - 0.2, size: 18 });
 
@@ -628,7 +628,7 @@ part('Parte VII · Campi', 'PARTE VII', 'Claude nei campi di applicazione', ['26
   code(s, 'Sei il mio tutor di matematica. Non darmi la soluzione: fammi una domanda alla volta\nper guidarmi, e dimmi se il mio ragionamento è corretto.', { x: M, y: 5.45, w: CW, h: 1.0, size: 15 });
   text(s, 'Il tutor che non dà la soluzione (capitolo 33.7)', { x: M, y: 6.5, w: CW, h: 0.3, fontSize: 13, color: C.text2 });
 
-  s = slide('Produttività quotidiana, immagini e grafica', sec, 'Capitoli 34 e 35. Email, riunioni e agenda diventano più leggere con i connettori; le attività programmate automatizzano i lavori ricorrenti (caso: la mattina di un libero professionista; una giornata tipo con Claude). Claude legge foto, scansioni, grafici e appunti a mano, ma non genera fotografie: per la grafica usa Claude Design, SVG, Artifacts o un generatore dedicato.');
+  s = slide('Produttività quotidiana, immagini e grafica', sec, 'Capitoli 34 e 35. Email, riunioni e agenda diventano più leggere con i connettori; le attività programmate automatizzano i lavori ricorrenti (caso: la mattina di un libero professionista; una giornata tipo con Claude). Claude legge foto, scansioni, grafici e appunti a mano, ma non genera fotografie: per la grafica usa Claude Design, SVG, Artifacts o un generatore dedicato. Con Claude 3D Builds (beta, piani Pro, Max e Ultra) progetta oggetti da stampare in 3D (capitolo 35.6).');
   cards(s, [
     { t: 'Email', d: 'Riepiloghi e risposte nel tuo tono' }, { t: 'Riunioni', d: 'Ordine del giorno, verbali, azioni' },
     { t: 'Agenda', d: 'Priorità e tempi liberi' }, { t: 'Automazioni', d: 'Attività programmate ricorrenti', dark: true },

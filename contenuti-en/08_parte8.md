@@ -110,6 +110,7 @@ Administrators can distribute **managed settings** that no developer can overrid
 - **Spending limits** per user or group (Enterprise).
 - **Cost tags** (beta, Enterprise): chats, Claude Code sessions and tasks can be tagged with a cost centre; projects can also have tags set through the API.
 - **Automatic model router** (beta, Enterprise): chooses the right model and effort for each new chat, to balance quality and cost.
+- **New models** (Enterprise): Opus 5.6 and Sonnet 5.6 are off until an owner turns them on in Organisation settings → Models. On 5 January 2027 access and default models will update based on the current settings: anyone who does not want this has to opt out before that date.
 
 ### 38.6 Internal policy and training
 
@@ -171,7 +172,7 @@ Claude refuses requests that could cause harm (for example weapons, illegal acti
 It depends on your privacy settings and your plan: you can check and change this in Settings. On business plans the agreements with the organisation apply.
 
 **Is Claude connected to the internet?**\
-Yes, when it uses web search, Research, connectors or the browser. Otherwise it uses its own knowledge, which goes up to June 2026.
+Yes, when it uses web search, Research, connectors or the browser. Otherwise it uses its own knowledge, which goes up to June or October 2026, depending on the model.
 
 **Can I use Claude for work and sell what it creates?**\
 In general yes, in line with Anthropic's terms of use and the law; responsibility for the content remains yours.
@@ -210,7 +211,7 @@ Memory remembers facts about you across conversations; a Project gathers documen
 Not for simple projects: describe what you want and Claude Code builds it. Knowing the basics does help you understand and check what it does (chapter 23).
 
 **How much does it cost to use Claude through the API?**\
-You pay per token: for example Sonnet 5.5 costs $2 per million input tokens and $10 per million output tokens. A typical conversation costs a few cents (chapters 2 and 25).
+You pay per token: for example Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens. A typical conversation costs a few cents (chapter 25).
 
 **What do I do if Claude makes an obvious mistake?**\
 Tell it in the conversation, pointing out the error: it usually corrects itself. For facts, ask for the source or turn on web search. You can also flag the answer with the rating buttons.

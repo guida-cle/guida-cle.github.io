@@ -1,5 +1,64 @@
 [
   {
+    "data": "28 dicembre 2026",
+    "titolo": "Arrivano Claude Opus 5.6 e Sonnet 5.6; oggetti 3D con Claude 3D Builds",
+    "testo": "Claude Opus 5.6 e Sonnet 5.6 sostituiscono i modelli 5.5 allo stesso prezzo, con conoscenze fino a ottobre 2026; Sonnet 5.6 è il modello predefinito del piano Free. Il capitolo 2 spiega come scegliere il livello di impegno, compreso il massimo. Il capitolo 25 aggiorna gli esempi di codice, aggiunge la tabella dei prezzi API e una guida per passare ai nuovi modelli. Nuova sezione 35.6 su Claude 3D Builds (beta, piani Pro, Max e Ultra), che progetta oggetti da stampare in 3D. In Claude Duet si può scegliere il modello. Aggiornati quiz, appendici, manuale Word/PDF e presentazione.",
+    "titolo_en": "Claude Opus 5.6 and Sonnet 5.6 are here; 3D objects with Claude 3D Builds",
+    "testo_en": "Claude Opus 5.6 and Sonnet 5.6 replace the 5.5 models at the same price, with knowledge up to October 2026; Sonnet 5.6 is the default model on the Free plan. Chapter 2 explains how to choose the effort level, including max. Chapter 25 updates the code examples and adds the API price table and a guide to moving to the new models. New section 35.6 on Claude 3D Builds (beta, Pro, Max and Ultra plans), which designs objects to 3D print. In Claude Duet you can choose the model. Quizzes, appendices, the Word/PDF manual and the presentation updated.",
+    "pagine": [
+      {
+        "id": "cap-01",
+        "nome": "Capitolo 1",
+        "nome_en": "Chapter 1"
+      },
+      {
+        "id": "cap-02",
+        "nome": "Capitolo 2",
+        "nome_en": "Chapter 2"
+      },
+      {
+        "id": "cap-11",
+        "nome": "Capitolo 11",
+        "nome_en": "Chapter 11"
+      },
+      {
+        "id": "cap-21",
+        "nome": "Capitolo 21",
+        "nome_en": "Chapter 21"
+      },
+      {
+        "id": "cap-24",
+        "nome": "Capitolo 24",
+        "nome_en": "Chapter 24"
+      },
+      {
+        "id": "cap-25",
+        "nome": "Capitolo 25",
+        "nome_en": "Chapter 25"
+      },
+      {
+        "id": "cap-35",
+        "nome": "Capitolo 35",
+        "nome_en": "Chapter 35"
+      },
+      {
+        "id": "cap-38",
+        "nome": "Capitolo 38",
+        "nome_en": "Chapter 38"
+      },
+      {
+        "id": "cap-39",
+        "nome": "Capitolo 39",
+        "nome_en": "Chapter 39"
+      },
+      {
+        "id": "app-e",
+        "nome": "Appendice E",
+        "nome_en": "Appendix E"
+      }
+    ]
+  },
+  {
     "data": "21 dicembre 2026",
     "titolo": "Sheets, Whiteboards e Motion escono dalla beta; file con i connettori",
     "testo": "Claude Sheets e Whiteboards sono usciti dalla beta e ora sono disponibili in tutti i piani, compreso Free (con Free le lavagne non si condividono); anche Claude Motion è uscito dalla beta (solo Team ed Enterprise). Claude Data aggiunge query certificate e condivisione dal vivo su Team ed Enterprise. Claude può inviare e salvare file con i connettori, le Skills dai server MCP sono uscite dalla beta e dal 16 febbraio 2027 l'auto mode di Claude Code richiede versioni aggiornate. Aggiornati quiz, appendici, manuale Word/PDF e presentazione.",

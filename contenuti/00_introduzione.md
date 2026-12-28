@@ -33,7 +33,7 @@ I paragrafi rientrati in grigio sono note, avvertenze o approfondimenti. I testi
 
 ## Una premessa importante: Claude cambia in fretta
 
-Anthropic rilascia novità quasi ogni settimana. Le informazioni di questo manuale sono state verificate sulle fonti ufficiali al **15 dicembre 2026**. Prezzi, nomi dei menu e disponibilità delle funzioni possono cambiare: quando trovi una differenza, controlla le fonti ufficiali elencate nell'Appendice C. L'Appendice E raccoglie la cronologia delle novità del 2026.
+Anthropic rilascia novità quasi ogni settimana. Le informazioni di questo manuale sono state verificate sulle fonti ufficiali al **28 dicembre 2026**. Prezzi, nomi dei menu e disponibilità delle funzioni possono cambiare: quando trovi una differenza, controlla le fonti ufficiali elencate nell'Appendice C. L'Appendice E raccoglie la cronologia delle novità del 2026.
 
 > **Nota sui prezzi.** Anthropic pubblica i prezzi in dollari statunitensi, tasse escluse. In Italia l'importo finale può essere diverso per effetto dell'IVA e del cambio.
 

@@ -639,7 +639,7 @@ The tools for extending Claude Code look alike, but they load differently and se
 
 **What subagents cost.** Claude already uses them by itself (for example the built-in *Explore* agent for code searches). They pay off for independent work in parallel, for keeping long output out of the conversation and for a reviewer who hasn't seen how the code was written. But every subagent uses tokens and first has to gather context, so it is sometimes slower. To save: `model: haiku` for simple jobs, short summaries, and `tools: Read, Grep, Glob` for a reviewer that can't change anything (a limit enforced by Claude Code, not just requested in the prompt). `/usage` shows how much each type of subagent uses.
 
-**The right model for the right phase.** The `opusplan` alias uses Opus in plan mode to reason about the architecture and automatically switches to Sonnet to write the code: `/model opusplan`.
+**The right model for the right phase.** The `opusplan` alias uses Opus in plan mode to reason about the architecture and automatically switches to Sonnet to write the code: `/model opusplan`. From version 2.1.354 Claude Code uses Opus 5.6 and Sonnet 5.6 on most plans and starts at medium effort: the level you saved for the 5.5 models does not carry over, so if you preferred another one set it again with `/effort`. To go back to the previous model: `/model claude-opus-5-5`.
 
 ```
 Look at how I work in this project (CLAUDE.md, .claude/ and the
@@ -691,12 +691,14 @@ import anthropic
 
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Write a haiku about coffee."}],
 )
-print(response.content[0].text)
+print(next(b.text for b in response.content if b.type == "text"))
 ```
+
+The answer is a list of blocks. Current models reason before answering, so the first block may be of type `thinking`: that is why the code looks for the block of type `text` instead of taking the first one. Reasoning also counts towards the `max_tokens` limit: if the answer arrives cut off or empty, raise the limit.
 
 There is an equivalent library for JavaScript/TypeScript (`npm install @anthropic-ai/sdk`) and for other languages.
 
@@ -714,7 +716,17 @@ There is an equivalent library for JavaScript/TypeScript (`npm install @anthropi
 
 ### 25.4 Costs
 
-You pay per token, with different prices for input and output (see chapter 2). To save money: choose the smallest model that does the job well, use caching and the Batch API, limit the length of answers.
+You pay per token, with different prices for input and output. Prices per million tokens in December 2026, excluding taxes:
+
+| Model | Input | Output |
+|---|---|---|
+| Claude Fable 5.2 | $8 | $40 |
+| Claude Opus 5.6 | $4 | $20 |
+| Claude Sonnet 5.6 | $2 | $10 |
+| Claude Haiku 5.5 (requests up to 100,000 tokens) | $0.10 | $0.50 |
+| Claude Haiku 5.5 (requests over 100,000 tokens) | $0.50 | $2.50 |
+
+Reasoning is also billed as output. To save money: choose the smallest model that does the job well, use caching and the Batch API, limit the length of answers.
 
 ### 25.5 Claude Agent SDK
 
@@ -737,14 +749,14 @@ import anthropic
 
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     system="You are the customer assistant of a bicycle shop in Bologna. "
            "Answer in a friendly way, in at most 5 lines.",
     messages=[{"role": "user", "content": "Do you also repair e-bikes?"}],
     output_config={"effort": "low"},   # low, medium, high, xhigh, max
 )
-print(response.content[0].text)
+print(next(b.text for b in response.content if b.type == "text"))
 print(response.usage)   # input and output tokens, to calculate costs
 ```
 
@@ -756,18 +768,18 @@ The API remembers nothing between one call and the next: you send the history ba
 
 ```python
 history = [{"role": "user", "content": "Hi, my name is Giulia."}]
-r = client.messages.create(model="claude-sonnet-5-5", max_tokens=500, messages=history)
+r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024, messages=history)
 history.append({"role": "assistant", "content": r.content})
 history.append({"role": "user", "content": "What is my name?"})
-r = client.messages.create(model="claude-sonnet-5-5", max_tokens=500, messages=history)
-print(r.content[0].text)   # "Your name is Giulia."
+r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024, messages=history)
+print(next(b.text for b in r.content if b.type == "text"))   # "Your name is Giulia."
 ```
 
 #### Streaming: the answer word by word
 
 ```python
 with client.messages.stream(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Tell me the history of coffee in 10 lines."}],
 ) as stream:
@@ -793,7 +805,7 @@ tools = [{
 }]
 messages = [{"role": "user", "content": "Where is my order ORD-5521?"}]
 
-r = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024,
+r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024,
                            tools=tools, messages=messages)
 if r.stop_reason == "tool_use":
     call = next(b for b in r.content if b.type == "tool_use")
@@ -805,20 +817,20 @@ if r.stop_reason == "tool_use":
                                       "tool_use_id": call.id,
                                       "content": json.dumps(result)}]},
     ]
-    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024,
+    r = client.messages.create(model="claude-sonnet-5-6", max_tokens=1024,
                                tools=tools, messages=messages)
-print(r.content[0].text)
+print(next(b.text for b in r.content if b.type == "text"))
 
 # "Your order ORD-5521 has been shipped with BRT: delivery is expected on 18 December."
 ```
 
-To avoid writing this loop by hand, the libraries offer a **tool runner** that runs the tools and sends the results back automatically. By adding `"strict": true` to the tool definition, calls always match the schema exactly.
+To avoid writing this loop by hand, the libraries offer a **tool runner** that runs the tools and sends the results back automatically. By adding `"strict": true` to the tool definition, calls follow the schema (with rare exceptions on the 5.6 models, see 25.10).
 
 #### Server tools: web search
 
 ```python
 r = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     tools=[{"type": "web_search_20260209", "name": "web_search"}],
     messages=[{"role": "user", "content": "What is the latest news on energy prices in Italy?"}],
@@ -833,7 +845,7 @@ If you often send the same long text (a manual, a contract, a catalogue), put it
 
 ```python
 r = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system=[
         {"type": "text", "text": "Answer questions about the company handbook."},
@@ -844,11 +856,24 @@ r = client.messages.create(
 )
 ```
 
-The cache lasts 5 minutes (renewed with each use) or one hour with `"ttl": "1h"`. Writing to the cache costs a little more than normal input (1.25 times for 5 minutes, 2 times for one hour), but every later read costs much less: 10% of the normal price, 5% on Opus 5.5 and Sonnet 5.5, 2.5% on Fable 5.2. There is also automatic caching, which can be turned on with `cache_control` at request level.
+The cache lasts 5 minutes (renewed with each use) or one hour with `"ttl": "1h"`. Writing to the cache costs a little more than normal input (1.25 times for 5 minutes, 2 times for one hour), but every later read costs much less: 10% of the normal price, 5% on Opus 5.6 and Sonnet 5.6 (and their 5.5 versions), 2.5% on Fable 5.2. There is also automatic caching, which can be turned on with `cache_control` at request level.
 
 #### Batch API: half price for non-urgent work
 
 To process hundreds or thousands of requests (classifying reviews, translating product sheets), send a **batch**: results arrive within a few hours at 50% of the price.
+
+#### Moving to Opus 5.6 and Sonnet 5.6
+
+The price is the same as for the 5.5 models, but changing only the model name can break a program that used to work. The main checks:
+
+- **Reasoning is always on:** requests that turn it off (`thinking` set to `disabled` or, on Sonnet, `between_tools`) return a 400 error. To spend less, lower `effort`; the default is `medium` (on Sonnet 5.5 it was `high`).
+- **You cannot force a tool:** `tool_choice` of type `any` or `tool` returns an error. Use `auto` and say in the prompt when the tool should be used.
+- **The history must not be edited:** add messages at the end, as in the conversation example. Changing the system prompt, the tools or earlier messages once a conversation has started normally returns an error.
+- **JSON:** handle the new stop reason `schema_enforcement_failed` (see 25.10).
+- **Reasoning summaries:** they arrive all at once at the end, no longer word by word.
+- **Data retention:** Opus 5.6 through the API requires data to be kept for 30 days, except for organisations eligible for zero data retention.
+
+In Claude Code the command `/claude-api migrate this project to claude-sonnet-5-6` helps you update the code. The full list is in the migration guide on platform.claude.com.
 
 ### 25.8 Your first agent with the Agent SDK
 
@@ -912,9 +937,9 @@ Run it with `python agent.py`. The agent reads the file, identifies the cases th
 | To automate work on code from the terminal or in CI | **Claude Code** with `-p` or GitHub Actions |
 | An app for a few users without a server | A published **Artifact** |
 
-### 25.10 Structured outputs: guaranteed JSON answers
+### 25.10 Structured outputs: JSON answers that follow a schema
 
-When Claude's answer has to be read by a program (saved in a database, sent to another system), asking "answer in JSON" is not enough: you need a guarantee that the format is always valid. **Structured outputs** constrain the answer to a schema you define.
+When Claude's answer has to be read by a program (saved in a database, sent to another system), asking "answer in JSON" is not enough: you need a format the program can rely on. **Structured outputs** constrain the answer to a schema you define. With Opus 5.6 and Sonnet 5.6, in rare cases, the answer may not match it: the `stop_reason` field tells you, so check it before using the data.
 
 **The recommended way in Python: a Pydantic model.**
 
@@ -930,7 +955,7 @@ class Request(BaseModel):
 
 client = anthropic.Anthropic()
 response = client.messages.parse(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content":
         "Extract the data from this email: 'I am Luca Neri "
@@ -938,15 +963,20 @@ response = client.messages.parse(
         "and I have a newborn at home, can you come today?'"}],
     output_format=Request,
 )
-data = response.parsed_output
-print(data.name, data.urgent)   # Luca Neri True
+if response.stop_reason == "end_turn":
+    data = response.parsed_output
+    print(data.name, data.urgent)   # Luca Neri True
+else:
+    print("Unusable answer:", response.stop_reason)
 ```
+
+If `stop_reason` is `schema_enforcement_failed`, discard the answer and retry a limited number of times. If the JSON arrives cut off, `parse()` can raise an error (`pydantic.ValidationError`): in real programs handle it with `try`/`except`. Leave room in `max_tokens`: about twice the answer you expect, reasoning included.
 
 **Without Pydantic, with a JSON schema:**
 
 ```python
 response = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Extract the data from this email: ..."}],
     output_config={
@@ -967,9 +997,9 @@ response = client.messages.create(
 )
 ```
 
-The same guarantee exists for **tools**: by adding `"strict": True` to a tool definition, the parameters Claude passes always match the `input_schema`.
+The same constraint exists for **tools**: by adding `"strict": True` to a tool definition, the parameters Claude passes follow the `input_schema`. Run the tool only if `stop_reason` is `tool_use`.
 
-> **Warning.** The schema guarantees the **format**, not the **correctness**: if the email does not contain a name, Claude still has to write one. Plan for optional fields or a value such as "not given", and check important data.
+> **Warning.** The schema is about the **format**, not the **correctness**: if the email does not contain a name, Claude might make one up. Allow the value `null` for data that may be missing (in Pydantic `name: str | None`), and check important data.
 
 ### 25.11 Testing prompts: evaluations (evals)
 
@@ -992,7 +1022,7 @@ cases = [
 correct = 0
 for case in cases:
     r = client.messages.parse(
-        model="claude-haiku-5-5", max_tokens=300,
+        model="claude-haiku-5-5", max_tokens=1024,
         system="Classify the emails of a boiler service company.",
         messages=[{"role": "user", "content": case["email"]}],
         output_format=Request,

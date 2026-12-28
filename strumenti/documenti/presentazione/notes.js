@@ -96,7 +96,7 @@ COSA DIRE
 - Due obiettivi dichiarati: essere utile ed essere sicuro (onesto, attento a non causare danni). Nell'uso si nota: Claude tende a dire quando non è sicuro.
 - Come funziona (schema): la richiesta viene divisa in token, piccoli pezzi di testo (in media un token vale circa tre quarti di una parola italiana breve). Il modello, addestrato su enormi quantità di testi, ragiona sul contesto e prevede pezzo dopo pezzo il testo più adatto. Il risultato può essere un testo, un documento, del codice, una tabella.
 - Cosa sa fare: scrittura, studio, lavoro d'ufficio, analisi di PDF e dati, programmazione, app e siti, progetti, video e grafica, automazione.
-- Cosa non sa fare: garantire che tutto sia vero. Le "allucinazioni" sono informazioni false scritte in modo convincente, soprattutto su date, citazioni, numeri e riferimenti di legge. Conosce i fatti fino a giugno 2026: per quelli successivi deve cercare sul web. Non genera video realistici né fotografie. Non agisce senza permesso.
+- Cosa non sa fare: garantire che tutto sia vero. Le "allucinazioni" sono informazioni false scritte in modo convincente, soprattutto su date, citazioni, numeri e riferimenti di legge. Conosce i fatti fino a giugno o ottobre 2026, secondo il modello: per quelli successivi deve cercare sul web. Non genera video realistici né fotografie. Non agisce senza permesso.
 - Rispetto ad altri assistenti (ChatGPT, Gemini) è apprezzato per la qualità della scrittura in italiano, il coding, il lavoro "agentico" su compiti lunghi e la grande quantità di testo che legge.
 
 METAFORA DA USARE
@@ -116,11 +116,12 @@ Claude è una famiglia di quattro modelli: si sceglie la "taglia" in base alla d
 
 COSA DIRE
 - Haiku 5.5: il più veloce ed economico, per risposte rapide e compiti semplici e ripetitivi.
-- Sonnet 5.5: il miglior equilibrio tra velocità e intelligenza, per l'uso quotidiano (scrittura, analisi, programmazione).
-- Opus 5.5: molto intelligente, pensato per il lavoro lungo e il coding; il punto di partenza consigliato per i lavori impegnativi.
+- Sonnet 5.6: il miglior equilibrio tra velocità e intelligenza, per l'uso quotidiano (scrittura, analisi, programmazione).
+- Opus 5.6: molto intelligente, pensato per il lavoro lungo e il coding; il punto di partenza consigliato per i lavori impegnativi.
 - Fable 5.2: il più potente, per i ragionamenti molto complessi e i lavori lunghi e autonomi.
-- Caratteristiche comuni: leggono testo e immagini, parlano italiano, finestra di contesto di 1 milione di token, risposte fino a 128.000 token, conoscenze fino a giugno 2026.
-- Esistono modelli precedenti (Opus 5, Sonnet 5, serie 4.x) ancora usabili via API, e Claude Mythos, riservato a organizzazioni verificate per usi come la sicurezza informatica.
+- Caratteristiche comuni: leggono testo e immagini, parlano italiano, finestra di contesto di 1 milione di token, risposte fino a 128.000 token, conoscenze fino a giugno 2026 (Fable e Haiku) o ottobre 2026 (Opus e Sonnet).
+- Opus 5.6 e Sonnet 5.6 sono usciti il 21 dicembre 2026; Sonnet 5.6 è il modello predefinito del piano Free.
+- Esistono modelli precedenti (Opus 5.5, Sonnet 5.5, serie 4.x) ancora usabili via API, e Claude Mythos, riservato a organizzazioni verificate per usi come la sicurezza informatica.
 
 REGOLA PRATICA (in tre passi)
 1. Parti dal modello predefinito dell'app.
@@ -128,7 +129,7 @@ REGOLA PRATICA (in tre passi)
 3. Usa Sonnet o Haiku per le cose semplici e per risparmiare i limiti: i modelli più potenti li consumano più in fretta.
 
 PER IL PUBBLICO TECNICO
-Identificativi API: claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5. Con l'API Batch si possono chiedere fino a 300.000 token di risposta.
+Identificativi API: claude-fable-5-2, claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5. Con l'API Batch i modelli 5.5 arrivano a 300.000 token di risposta, i 5.6 a 128.000.
 
 APPROFONDIMENTO
 Capitolo 2.1-2.2.`,
@@ -141,7 +142,7 @@ Puoi regolare quanto Claude "pensa" prima di rispondere, e devi sapere quanto te
 
 COSA DIRE - IL RAGIONAMENTO
 - I modelli attuali usano il ragionamento adattivo: prima di rispondere analizzano il problema, valutano alternative e controllano i passaggi, decidendo da soli quanto ragionare.
-- Il livello di impegno (effort) influenza questa scelta: basso per risposte rapide, medio per un equilibrio, alto per un ragionamento approfondito, molto alto (xhigh) per i compiti più difficili, per esempio nella programmazione.
+- Il livello di impegno (effort) influenza questa scelta: basso per risposte rapide, medio per un equilibrio, alto per un ragionamento approfondito, molto alto (xhigh) per lavori lunghi e difficili, per esempio nella programmazione, massimo (max) solo per i problemi più difficili in assoluto. Con Opus 5.6 e Sonnet 5.6 conviene partire da medio.
 - Più impegno significa più accuratezza nei compiti difficili, ma anche più tempo e più consumo dei limiti.
 
 COSA DIRE - LA FINESTRA DI CONTESTO
@@ -489,7 +490,7 @@ MESSAGGIO CHIAVE
 La ricerca web porta informazioni aggiornate con le fonti; la Ricerca approfondita produce report completi con citazioni. In entrambi i casi le fonti vanno verificate.
 
 COSA DIRE - RICERCA WEB
-- Le conoscenze di Claude arrivano a giugno 2026: per notizie, prezzi, orari, leggi recenti serve la ricerca web. È disponibile in tutti i piani, compreso il Free. Claude decide da solo quando cercare, ma si può chiedere esplicitamente.
+- Le conoscenze di Claude arrivano a giugno o ottobre 2026, secondo il modello: per notizie, prezzi, orari, leggi recenti serve la ricerca web. È disponibile in tutti i piani, compreso il Free. Claude decide da solo quando cercare, ma si può chiedere esplicitamente.
 
 COSA DIRE - RICERCA APPROFONDITA
 - Dal piano Pro. Fa molte ricerche in sequenza, legge decine di fonti e scrive un report strutturato con citazioni. Richiede diversi minuti.
@@ -865,13 +866,13 @@ Con l'API controlli tutto (modello, prompt di sistema, strumenti, impegno, costi
 COSA DIRE
 - Il punto di partenza è la Claude Developer Platform (platform.claude.com): account, credito, chiavi API, la Console per provare i prompt, la documentazione.
 - Il percorso di una chiamata (schema): la tua applicazione invia una richiesta con modello, prompt di sistema, messaggi, strumenti ed effort; Claude risponde con un testo oppure chiedendo di usare uno dei tuoi strumenti.
-- Il codice del riquadro: pip install anthropic, chiave nella variabile ANTHROPIC_API_KEY, una chiamata a messages.create con il modello claude-sonnet-5-5. Esistono librerie per TypeScript, Java, Go, C#, PHP e Ruby.
+- Il codice del riquadro: pip install anthropic, chiave nella variabile ANTHROPIC_API_KEY, una chiamata a messages.create con il modello claude-sonnet-5-6; il codice cerca il blocco di testo perché il primo può contenere il ragionamento. Esistono librerie per TypeScript, Java, Go, C#, PHP e Ruby.
 
 FUNZIONI PRINCIPALI
-Prompt di sistema; tool use (Claude chiama le tue funzioni); strumenti del server (ricerca web, esecuzione di codice); streaming; ragionamento adattivo ed effort; output strutturati in JSON garantito; Skills via API. L'API non ricorda nulla tra una chiamata e l'altra: la cronologia la rimandi tu.
+Prompt di sistema; tool use (Claude chiama le tue funzioni); strumenti del server (ricerca web, esecuzione di codice); streaming; ragionamento adattivo ed effort; output strutturati in JSON secondo uno schema; Skills via API. L'API non ricorda nulla tra una chiamata e l'altra: la cronologia la rimandi tu.
 
 COSTI
-- Si paga per token, con prezzi diversi per ingresso e uscita. Esempio dalle FAQ: Sonnet 5.5 costa 2 dollari per milione di token in ingresso e 10 in uscita; una conversazione tipica costa pochi centesimi.
+- Si paga per token, con prezzi diversi per ingresso e uscita. Esempio dalle FAQ: Sonnet 5.6 costa 2 dollari per milione di token in ingresso e 10 in uscita; una conversazione tipica costa pochi centesimi.
 - Cache dei prompt: le parti ripetute costano molto meno (lettura al 10% del prezzo normale).
 - API Batch: lavori non urgenti con il 50% di sconto, risultati entro qualche ora.
 - Scegli il modello più piccolo che fa bene il lavoro e limita la lunghezza delle risposte.
@@ -1102,6 +1103,7 @@ COSA DIRE - PRODUTTIVITÀ
 COSA DIRE - IMMAGINI
 - Claude legge foto, screenshot, scansioni, grafici, appunti a mano: descrive, trascrive, estrae dati (scontrini, bollette, tabelle), analizza, confronta.
 - Limiti: immagini sfocate o piccole riducono la precisione; i numeri importanti vanno ricontrollati; non riconosce le persone dal volto.
+- Claude 3D Builds (35.6, beta dal 21 dicembre 2026, piani Pro, Max e Ultra): progetta oggetti da stampare in 3D o costruire; i test di resistenza sono solo stime.
 - Grafica senza foto: Claude Design, disegni SVG, diagrammi con gli Artifacts, grafici dai dati. Per le foto realistiche scrive il prompt per un generatore dedicato.
 - Accessibilità: testi alternativi, descrizioni, controllo dei contrasti.
 
@@ -1202,7 +1204,7 @@ COSA DIRE (tabella)
 
 DOMANDE FREQUENTI DA TENERE PRONTE
 - Le conversazioni servono ad addestrare i modelli? Dipende dalle impostazioni sulla privacy e dal piano.
-- È connesso a internet? Sì con ricerca web, connettori e browser; altrimenti conosce i fatti fino a giugno 2026.
+- È connesso a internet? Sì con ricerca web, connettori e browser; altrimenti conosce i fatti fino a giugno o ottobre 2026, secondo il modello.
 - Perché risposte diverse alla stessa domanda? I modelli non sono deterministici: istruzioni ed esempi rendono i risultati più coerenti.
 - Sostituisce un medico o un avvocato? No: aiuta a capire e a prepararsi.
 - Funziona senza connessione? No, gira sui server di Anthropic.

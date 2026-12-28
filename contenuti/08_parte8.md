@@ -110,6 +110,7 @@ Gli amministratori possono distribuire **impostazioni gestite** che nessuno svil
 - **Limiti di spesa** per utente o gruppo (Enterprise).
 - **Etichette di costo** (beta, Enterprise): chat, sessioni di Claude Code e attività si possono etichettare con un centro di costo; anche i progetti possono avere etichette impostate via API.
 - **Router automatico dei modelli** (beta, Enterprise): sceglie modello e impegno adatti a ogni nuova chat, per bilanciare qualità e costi.
+- **Nuovi modelli** (Enterprise): Opus 5.6 e Sonnet 5.6 sono spenti finché un proprietario non li attiva in Impostazioni dell'organizzazione → Modelli. Il 5 gennaio 2027 accesso e modelli predefiniti si aggiorneranno in base alle impostazioni attuali: chi non vuole deve rinunciare (*opt out*) prima di quella data.
 
 ### 38.6 Policy interna e formazione
 
@@ -171,7 +172,7 @@ Claude rifiuta le richieste che potrebbero causare danni (per esempio armi, atti
 Dipende dalle tue impostazioni sulla privacy e dal piano: puoi controllarlo e modificarlo nelle Impostazioni. Nei piani aziendali valgono gli accordi con l'organizzazione.
 
 **Claude è connesso a internet?**\
-Sì, quando usa la ricerca web, la Ricerca approfondita, i connettori o il browser. Altrimenti usa le sue conoscenze, aggiornate a giugno 2026.
+Sì, quando usa la ricerca web, la Ricerca approfondita, i connettori o il browser. Altrimenti usa le sue conoscenze, aggiornate a giugno o ottobre 2026, secondo il modello.
 
 **Posso usare Claude per lavoro e vendere ciò che crea?**\
 In generale sì, nel rispetto delle condizioni d'uso di Anthropic e delle leggi; resta tua la responsabilità del contenuto.
@@ -210,7 +211,7 @@ La memoria ricorda fatti su di te tra le conversazioni; un Progetto raccoglie do
 No per i progetti semplici: descrivi cosa vuoi e Claude Code lo costruisce. Conoscere le basi aiuta però a capire e controllare ciò che fa (capitolo 23).
 
 **Quanto costa usare Claude tramite API?**\
-Si paga per token: per esempio Sonnet 5.5 costa 2 $ per milione di token in ingresso e 10 $ in uscita. Una conversazione tipica costa pochi centesimi (capitoli 2 e 25).
+Si paga per token: per esempio Sonnet 5.6 costa 2 $ per milione di token in ingresso e 10 $ in uscita. Una conversazione tipica costa pochi centesimi (capitolo 25).
 
 **Cosa faccio se Claude sbaglia in modo evidente?**\
 Diglielo nella conversazione indicando l'errore: di solito si corregge. Per i fatti, chiedi la fonte o attiva la ricerca web. Puoi anche segnalare la risposta con i pulsanti di valutazione.

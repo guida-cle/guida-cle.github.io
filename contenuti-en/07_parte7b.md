@@ -924,6 +924,7 @@ Claude **does not generate photographs or realistic images** the way specialised
 | Diagrams, concept maps, org charts | **Artifacts** or diagrams (for example Mermaid) |
 | Charts from data | Claude Data, Artifacts, Excel (ch. 16, 30) |
 | Infographics | Artifacts or Claude Design |
+| Objects to 3D print or build | **Claude 3D Builds** (see 35.6) |
 | Photographic images | A dedicated image generator: Claude writes you the **perfect prompt** to use with it |
 
 ```
@@ -948,12 +949,34 @@ Write the alternative text for these 5 product photos from my
 online shop: at most 125 characters, descriptive, without "image of".
 ```
 
+### 35.6 3D objects with Claude 3D Builds (beta)
+
+**Claude 3D Builds**, in beta since 21 December 2026 on the **Pro, Max and Ultra** plans, designs real objects: describe what you need and Claude creates a 3D model to refine, print or build.
+
+1. In **Settings › Capabilities** check that code execution and file creation are on.
+2. In a chat, ask to use 3D Builds and describe the object, its **sizes** and how you will make it. You can attach a photo, a sketch or a CAD file (STEP, STL, 3MF, OBJ). The first model takes a few minutes.
+3. Ask for changes in words, or change the sizes directly on the model.
+4. Try it with the simulation or with the **stress test**, which estimates where a part might bend or break.
+5. Open **Build it** for the parts list and the instructions, then export to 3MF or STL for 3D printing, or to STEP for other CAD programs.
+
+```
+Use 3D Builds. Design a desk stand for my phone:
+the phone is 78 mm wide and 10 mm thick with its case, tilted
+at 60 degrees, with an opening for the charging cable. I will 3D
+print it in PLA. Before you start, ask me the questions you need.
+```
+
+It works best on the web or in the desktop app and uses more than a normal chat. Claude refuses to design weapons (replicas included) and to recreate copyrighted characters.
+
+> **Warning.** The tests are only estimates: they check one part at a time and do not consider joints, impacts or tipping over. Always test in the real world anything that has to bear weight or that someone's safety depends on.
+
 #### Chapter review
 
 **Remember**
 
 - Claude reads photos, scans, charts and handwritten notes.
 - It does not generate photographs: for graphics use Claude Design, SVG, Artifacts or a dedicated generator.
+- With Claude 3D Builds (beta, Pro to Ultra) it designs objects to 3D print: the strength tests are only estimates.
 
 **Test yourself**
 
