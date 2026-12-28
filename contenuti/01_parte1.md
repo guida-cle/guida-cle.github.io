@@ -50,7 +50,7 @@ In questo manuale vedrai Claude al lavoro in moltissimi campi. Ecco una panorami
 Conoscere i limiti è il primo passo per usare bene qualsiasi strumento.
 
 - **Può sbagliare.** Claude può produrre informazioni false ma scritte in modo convincente: in gergo si chiamano **allucinazioni**. Succede soprattutto con dati molto specifici (date, citazioni, numeri, riferimenti di legge). Verifica sempre le informazioni importanti.
-- **Ha una data di aggiornamento.** Le conoscenze dei modelli attuali arrivano fino a **giugno 2026**. Per fatti successivi Claude deve cercare sul web (capitolo 11).
+- **Ha una data di aggiornamento.** Le conoscenze dei modelli attuali arrivano fino a **giugno 2026** (Fable e Haiku) o **ottobre 2026** (Opus e Sonnet). Per fatti successivi Claude deve cercare sul web (capitolo 11).
 - **Non ricorda tutto per sempre.** Ricorda ciò che è nella conversazione corrente e, se attivi la memoria, alcune informazioni tra una conversazione e l'altra (capitolo 10).
 - **Non genera video realistici né fotografie.** Può creare grafica, animazioni da codice e progetti visivi, ma non è un generatore di immagini fotorealistiche o di filmati (capitolo 31).
 - **Non agisce senza permesso.** Quando lavora sul tuo computer, nel browser o con le tue app, Claude chiede conferma prima delle azioni importanti, salvo che tu gli dia più autonomia.
@@ -84,7 +84,7 @@ come posso accorgermi di un errore e come verificarlo.
 **Da ricordare**
 
 - Claude è un assistente di Anthropic basato su modelli linguistici che elaborano il testo in token.
-- Può sbagliare (allucinazioni) e conosce i fatti fino a giugno 2026: verifica le informazioni importanti.
+- Può sbagliare (allucinazioni) e conosce i fatti fino a giugno o ottobre 2026, secondo il modello: verifica le informazioni importanti.
 - Delega a Claude, ma controlla sempre il risultato.
 
 **Mettiti alla prova**
@@ -107,8 +107,8 @@ Claude non è un unico programma, ma una famiglia di modelli con dimensioni e ca
 | Modello | Caratteristiche | Quando usarlo |
 |---|---|---|
 | **Claude Fable 5.2** | Il più potente, per ragionamenti molto complessi e lavori lunghi e autonomi | Problemi difficili, ricerca approfondita, progetti software complessi |
-| **Claude Opus 5.5** | Molto intelligente, pensato per il lavoro di lunga durata e il coding | Il punto di partenza consigliato per la maggior parte dei lavori impegnativi |
-| **Claude Sonnet 5.5** | Il miglior equilibrio tra velocità e intelligenza | L'uso quotidiano: scrittura, analisi, programmazione |
+| **Claude Opus 5.6** | Molto intelligente, pensato per il lavoro di lunga durata e il coding | Il punto di partenza consigliato per la maggior parte dei lavori impegnativi |
+| **Claude Sonnet 5.6** | Il miglior equilibrio tra velocità e intelligenza | L'uso quotidiano: scrittura, analisi, programmazione |
 | **Claude Haiku 5.5** | Il più veloce ed economico | Risposte rapide, compiti semplici e ripetitivi |
 
 Tutti e quattro:
@@ -117,9 +117,11 @@ Tutti e quattro:
 - parlano molte lingue, italiano compreso;
 - hanno una **finestra di contesto** di 1 milione di token;
 - possono scrivere risposte fino a 128.000 token;
-- hanno conoscenze affidabili fino a giugno 2026.
+- hanno conoscenze affidabili fino a giugno 2026 (Fable 5.2 e Haiku 5.5) o a ottobre 2026 (Opus 5.6 e Sonnet 5.6).
 
-Esistono anche modelli precedenti (come Opus 5, Sonnet 5 o la serie 4.x), ancora disponibili per chi li usa nelle proprie applicazioni, e il modello **Claude Mythos**, riservato a organizzazioni verificate per usi particolari come la sicurezza informatica.
+**Opus 5.6 e Sonnet 5.6** sono usciti il 21 dicembre 2026 al posto dei modelli 5.5. Opus 5.6 è più forte nei lavori lunghi e complessi e legge meglio grafici, schemi e disegni 3D; Sonnet 5.6 è più affidabile nel lavoro di tutti i giorni, per esempio correggere errori nel codice, controllare fogli di calcolo e scrivere relazioni. Sonnet 5.6 è il modello predefinito del piano Free; entrambi sono disponibili nei piani a pagamento (in Enterprise li attiva l'amministratore, vedi 38.5).
+
+Esistono anche modelli precedenti (come Opus 5.5, Sonnet 5.5 o la serie 4.x), ancora disponibili per chi li usa nelle proprie applicazioni, e il modello **Claude Mythos**, riservato a organizzazioni verificate per usi particolari come la sicurezza informatica.
 
 ### 2.2 Quale modello scegliere
 
@@ -131,6 +133,8 @@ Nell'app Claude puoi scegliere il modello dal selettore vicino alla casella in c
 
 > **Nota.** I modelli più potenti consumano più rapidamente i limiti di utilizzo del tuo piano. Se arrivi spesso al limite, usa i modelli più leggeri per i compiti semplici.
 
+> **Se Claude cambia modello da solo.** Quando un messaggio tocca temi delicati, come la sicurezza informatica offensiva o certe ricerche di biologia, un controllo automatico può far rispondere un modello precedente o bloccare la richiesta. Può succedere anche con domande innocue: dal selettore puoi tornare al modello che usavi, oppure riscrivere il messaggio spiegando meglio il contesto.
+
 ### 2.3 Il ragionamento e i livelli di impegno
 
 I modelli attuali possono "pensare" prima di rispondere: analizzano il problema, valutano alternative, controllano i passaggi. Questo si chiama **ragionamento adattivo** perché è il modello a decidere quanto pensare in base alla difficoltà.
@@ -140,7 +144,10 @@ Puoi influenzare quanto Claude ragiona tramite il **livello di impegno**:
 - **basso (low):** risposte rapide, poco ragionamento;
 - **medio (medium):** equilibrio tra velocità e accuratezza;
 - **alto (high):** ragionamento approfondito;
-- **molto alto (xhigh):** il massimo, consigliato per i compiti più difficili, ad esempio nella programmazione.
+- **molto alto (xhigh):** per lavori lunghi e difficili, ad esempio nella programmazione;
+- **massimo (max):** il livello più alto, per i problemi più difficili in assoluto; consuma molto di più e spesso migliora poco il risultato.
+
+Nell'app apri il menu del modello, accanto al pulsante di invio, e scegli **Impegno** (*Effort*): il livello consigliato per ogni modello è indicato come predefinito. Con Opus 5.6 e Sonnet 5.6 conviene partire da **medio** e salire solo se il risultato non basta.
 
 Più impegno significa risposte più accurate nei compiti difficili, ma anche più tempo e più consumo dei limiti.
 
@@ -156,7 +163,7 @@ Anche se la finestra è grande, conviene ricordare che:
 - quando cambi argomento, è meglio aprire una **nuova conversazione**;
 - per lavori lunghi su più conversazioni conviene usare i **Progetti** (capitolo 8).
 
-> **Per esperti.** Tramite le API ogni modello ha un identificativo preciso: `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`. Il ragionamento esteso "manuale" dei modelli più vecchi (con un budget di token fisso) è stato sostituito dal ragionamento adattivo, regolato dal parametro `effort`. Con l'API batch puoi chiedere fino a 300.000 token di risposta. Vedi il capitolo 25.
+> **Per esperti.** Tramite le API ogni modello ha un identificativo preciso: `claude-fable-5-2`, `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`. Il ragionamento esteso "manuale" dei modelli più vecchi (con un budget di token fisso) è stato sostituito dal ragionamento adattivo, regolato dal parametro `effort`. Con l'API Batch i modelli 5.5 arrivano fino a 300.000 token di risposta; Opus 5.6 e Sonnet 5.6 si fermano a 128.000. Vedi il capitolo 25.
 
 ### 2.5 Prompt pronti
 
@@ -196,7 +203,7 @@ Quale modello di Claude e quale livello di impegno mi consigli, e perché?
 
 **Cosa include il piano Free:** chat su web, computer e telefono; ricerca sul web; creazione di file; esecuzione di codice; memoria; connettori; Artifacts; Skills; Claude Sheets e Whiteboards (le lavagne non si condividono); chat in incognito; fino a 5 progetti. Non include Claude Code né la Ricerca approfondita.
 
-**Cosa aggiunge Pro:** più utilizzo, Claude Code, Ricerca approfondita, progetti illimitati, i modelli più potenti come Opus, Claude in Chrome, l'integrazione con Microsoft 365 e Google Workspace, le attività programmate, Claude Duet (non ancora disponibile in Italia, vedi 3.5), Claude Science, Claude Data e la condivisione delle lavagne di Whiteboards.
+**Cosa aggiunge Pro:** più utilizzo, Claude Code, Ricerca approfondita, progetti illimitati, i modelli più potenti come Opus, Claude in Chrome, l'integrazione con Microsoft 365 e Google Workspace, le attività programmate, Claude Duet (non ancora disponibile in Italia, vedi 3.5), Claude Science, Claude Data, Claude 3D Builds (beta, vedi 35.6) e la condivisione delle lavagne di Whiteboards.
 
 **Cosa aggiunge Max:** cinque volte l'utilizzo di Pro, il modello Fable incluso fino a metà del limite settimanale, 100 $ al mese di crediti per le API e accesso anticipato alle nuove funzioni.
 

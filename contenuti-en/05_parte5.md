@@ -405,6 +405,7 @@ due next week. Put it in a document.
 - It left preview on 10 December 2026 and is available for Pro, Max, Ultra and Team in more than 150 countries; on Team plans it is switched on automatically from 17 December, unless the owner chooses otherwise.
 - **It is not yet available in Italy:** access depends on the country where the plan is billed, and for plans billed in the European Economic Area (EU included), the United Kingdom and Switzerland Anthropic has not yet given a date.
 - Background work uses up the plan's limits.
+- Since 21 December 2026 you can choose Duet's model and effort level in Settings (on Team plans if the organisation allows it).
 
 > **Warning.** Anthropic itself warns that Duet can misunderstand a conversation, misjudge urgency or miss an update. Check its proposals, at least at the beginning.
 

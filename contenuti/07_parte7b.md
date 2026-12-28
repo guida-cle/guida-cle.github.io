@@ -924,6 +924,7 @@ Claude **non genera fotografie o immagini realistiche** come i generatori di imm
 | Diagrammi, mappe concettuali, organigrammi | **Artifacts** o diagrammi (per esempio Mermaid) |
 | Grafici dai dati | Claude Data, Artifacts, Excel (cap. 16, 30) |
 | Infografiche | Artifacts o Claude Design |
+| Oggetti da stampare in 3D o costruire | **Claude 3D Builds** (vedi 35.6) |
 | Immagini fotografiche | Un generatore di immagini dedicato: Claude ti scrive il **prompt perfetto** da usarci |
 
 ```
@@ -948,12 +949,34 @@ Scrivi il testo alternativo per queste 5 foto prodotto del mio
 e-commerce: massimo 125 caratteri, descrittivo, senza "immagine di".
 ```
 
+### 35.6 Oggetti 3D con Claude 3D Builds (beta)
+
+**Claude 3D Builds**, in beta dal 21 dicembre 2026 per i piani **Pro, Max e Ultra**, progetta oggetti reali: descrivi cosa ti serve e Claude crea un modello 3D da perfezionare, stampare o costruire.
+
+1. In **Impostazioni › Funzionalità** (*Capabilities*) controlla che l'esecuzione di codice e la creazione di file siano attive.
+2. In una chat chiedi di usare 3D Builds e descrivi l'oggetto, le **misure** e come lo realizzerai. Puoi allegare una foto, uno schizzo o un file CAD (STEP, STL, 3MF, OBJ). Il primo modello richiede alcuni minuti.
+3. Chiedi modifiche a parole oppure cambia le misure direttamente sul modello.
+4. Provalo con la simulazione o con lo **stress test**, che stima dove un pezzo potrebbe piegarsi o rompersi.
+5. Apri **Build it** per l'elenco dei pezzi e le istruzioni, poi esporta in 3MF o STL per la stampa 3D, o in STEP per altri programmi CAD.
+
+```
+Usa 3D Builds. Progetta un supporto da scrivania per il telefono:
+telefono largo 78 mm e spesso 10 mm con la custodia, inclinazione
+di 60 gradi, passaggio per il cavo di ricarica. Lo stamperò in 3D
+in PLA. Prima di iniziare fammi le domande che ti servono.
+```
+
+I pulsanti sono in inglese, ma puoi scrivere in italiano. Funziona meglio sul web o nell'app desktop e consuma più di una chat normale. Claude rifiuta di progettare armi (anche repliche) e di ricreare personaggi protetti da copyright.
+
+> **Attenzione.** I test sono solo stime: provano un pezzo alla volta e non considerano giunti, urti o ribaltamenti. Prova sempre dal vero tutto ciò che deve reggere un peso o da cui dipende la sicurezza di qualcuno.
+
 #### Ripasso del capitolo
 
 **Da ricordare**
 
 - Claude legge foto, scansioni, grafici e appunti a mano.
 - Non genera fotografie: per la grafica usa Claude Design, SVG, Artifacts o un generatore dedicato.
+- Con Claude 3D Builds (beta, da Pro a Ultra) progetta oggetti da stampare in 3D: i test di resistenza sono solo stime.
 
 **Mettiti alla prova**
 

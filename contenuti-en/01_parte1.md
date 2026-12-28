@@ -50,7 +50,7 @@ In this manual you will see Claude at work in many fields. Here is an overview:
 Knowing the limits is the first step to using any tool well.
 
 - **It can make mistakes.** Claude can produce information that is false but convincingly written: these are called **hallucinations**. It happens especially with very specific data (dates, quotes, numbers, legal references). Always check important information.
-- **It has a knowledge cut-off.** Current models know facts up to **June 2026**. For later events Claude has to search the web (chapter 11).
+- **It has a knowledge cut-off.** Current models know facts up to **June 2026** (Fable and Haiku) or **October 2026** (Opus and Sonnet). For later events Claude has to search the web (chapter 11).
 - **It does not remember everything forever.** It remembers what is in the current conversation and, if you turn on memory, some information between conversations (chapter 10).
 - **It does not generate realistic videos or photographs.** It can create graphics, code-based animations and visual designs, but it is not a photorealistic image or film generator (chapter 31).
 - **It does not act without permission.** When it works on your computer, in the browser or with your apps, Claude asks for confirmation before important actions, unless you give it more autonomy.
@@ -84,7 +84,7 @@ how I can spot a mistake and how to check it.
 **Remember**
 
 - Claude is an Anthropic assistant based on language models that process text as tokens.
-- It can make mistakes (hallucinations) and knows facts up to June 2026: check important information.
+- It can make mistakes (hallucinations) and knows facts up to June or October 2026, depending on the model: check important information.
 - Delegate to Claude, but always check the result.
 
 **Test yourself**
@@ -107,8 +107,8 @@ Claude is not a single program but a family of models with different sizes and c
 | Model | Characteristics | When to use it |
 |---|---|---|
 | **Claude Fable 5.2** | The most powerful, for very complex reasoning and long, autonomous work | Hard problems, in-depth research, complex software projects |
-| **Claude Opus 5.5** | Highly intelligent, designed for long-running work and coding | The recommended starting point for most demanding work |
-| **Claude Sonnet 5.5** | The best balance of speed and intelligence | Everyday use: writing, analysis, programming |
+| **Claude Opus 5.6** | Highly intelligent, designed for long-running work and coding | The recommended starting point for most demanding work |
+| **Claude Sonnet 5.6** | The best balance of speed and intelligence | Everyday use: writing, analysis, programming |
 | **Claude Haiku 5.5** | The fastest and cheapest | Quick answers, simple and repetitive tasks |
 
 All four:
@@ -117,9 +117,11 @@ All four:
 - speak many languages;
 - have a **context window** of 1 million tokens;
 - can write answers of up to 128,000 tokens;
-- have reliable knowledge up to June 2026.
+- have reliable knowledge up to June 2026 (Fable 5.2 and Haiku 5.5) or October 2026 (Opus 5.6 and Sonnet 5.6).
 
-Older models (such as Opus 5, Sonnet 5 or the 4.x series) are still available for people using them in their own applications, and there is also **Claude Mythos**, reserved for verified organisations for specific uses such as cybersecurity.
+**Opus 5.6 and Sonnet 5.6** came out on 21 December 2026, replacing the 5.5 models. Opus 5.6 is stronger at long, complex work and reads charts, diagrams and 3D designs better; Sonnet 5.6 is more dependable at everyday work, for example fixing bugs, checking spreadsheets and writing reports. Sonnet 5.6 is the default model on the Free plan; both are available on paid plans (on Enterprise the administrator turns them on, see 38.5).
+
+Older models (such as Opus 5.5, Sonnet 5.5 or the 4.x series) are still available for people using them in their own applications, and there is also **Claude Mythos**, reserved for verified organisations for specific uses such as cybersecurity.
 
 ### 2.2 Which model to choose
 
@@ -131,6 +133,8 @@ In the Claude app you choose the model from the selector next to the box where y
 
 > **Note.** The most powerful models use up your plan's usage limits faster. If you often hit the limit, use lighter models for simple tasks.
 
+> **If Claude switches model by itself.** When a message touches on sensitive topics, such as offensive cybersecurity or certain biology research, an automatic check may have an earlier model answer or may block the request. It can also happen with harmless questions: use the selector to go back to the model you were using, or rewrite the message with clearer context.
+
 ### 2.3 Reasoning and effort levels
 
 Current models can "think" before answering: they analyse the problem, weigh alternatives, check their steps. This is called **adaptive reasoning** because the model itself decides how much to think based on difficulty.
@@ -140,7 +144,10 @@ You can influence how much Claude reasons with the **effort level**:
 - **low:** quick answers, little reasoning;
 - **medium:** a balance of speed and accuracy;
 - **high:** in-depth reasoning;
-- **extra high (xhigh):** the maximum, recommended for the hardest tasks, for example in programming.
+- **extra high (xhigh):** for long, difficult work, for example in programming;
+- **max:** the highest level, for the very hardest problems; it uses much more and often improves the result only slightly.
+
+In the app, open the model menu next to the send button and choose **Effort**: the recommended level for each model is marked as the default. With Opus 5.6 and Sonnet 5.6 it is best to start from **medium** and go up only if the result is not good enough.
 
 More effort means more accurate answers on hard tasks, but also more time and more usage.
 
@@ -156,7 +163,7 @@ Even though the window is large, remember that:
 - when you change topic, it is better to open a **new conversation**;
 - for long work spread over several conversations, use **Projects** (chapter 8).
 
-> **For experts.** Through the API each model has a precise identifier: `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`. The "manual" extended thinking of older models (with a fixed token budget) has been replaced by adaptive reasoning, controlled by the `effort` parameter. With the batch API you can request up to 300,000 output tokens. See chapter 25.
+> **For experts.** Through the API each model has a precise identifier: `claude-fable-5-2`, `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`. The "manual" extended thinking of older models (with a fixed token budget) has been replaced by adaptive reasoning, controlled by the `effort` parameter. With the Batch API the 5.5 models can go up to 300,000 output tokens; Opus 5.6 and Sonnet 5.6 stop at 128,000. See chapter 25.
 
 ### 2.5 Ready-made prompts
 
@@ -196,7 +203,7 @@ Which Claude model and which effort level do you recommend, and why?
 
 **What the Free plan includes:** chat on web, desktop and phone; web search; file creation; code execution; memory; connectors; Artifacts; Skills; Claude Sheets and Whiteboards (boards cannot be shared); incognito chats; up to 5 projects. It does not include Claude Code or Research.
 
-**What Pro adds:** more usage, Claude Code, Research, unlimited projects, the most powerful models such as Opus, Claude in Chrome, Microsoft 365 and Google Workspace integration, scheduled tasks, Claude Duet (not yet available in the EU, see 3.5), Claude Science, Claude Data and sharing of Whiteboards boards.
+**What Pro adds:** more usage, Claude Code, Research, unlimited projects, the most powerful models such as Opus, Claude in Chrome, Microsoft 365 and Google Workspace integration, scheduled tasks, Claude Duet (not yet available in the EU, see 3.5), Claude Science, Claude Data, Claude 3D Builds (beta, see 35.6) and sharing of Whiteboards boards.
 
 **What Max adds:** five times the usage of Pro, the Fable model included up to half of the weekly limit, $100 per month of API credits and early access to new features.
 

@@ -13,12 +13,12 @@
   {
    "q": "How far does the current models' knowledge go?",
    "o": [
-    "June 2026",
+    "June or October 2026, depending on the model",
     "December 2024",
     "It updates every day"
    ],
    "c": 0,
-   "e": "For facts after June 2026 Claude needs to use web search."
+   "e": "June 2026 for Fable and Haiku, October 2026 for Opus and Sonnet: for later facts Claude needs to use web search."
   },
   {
    "q": "What are tokens?",

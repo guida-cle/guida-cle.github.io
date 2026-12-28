@@ -92,7 +92,8 @@ When you ask Claude to create something "concrete", the result can appear as an 
 - a chart or a dashboard;
 - a diagram;
 - a code component (for example in React);
-- a document or an animation.
+- a document or an animation;
+- a 3D object to print or build (Claude 3D Builds, see 35.6).
 
 You can find the Artifacts you create in their own section of the sidebar.
 
@@ -264,7 +265,7 @@ Sara did not have to repeat anything: classes, context and the adapted version a
 
 ### 11.1 Web search
 
-Claude's knowledge goes up to June 2026. For news, prices, timetables, recent laws or any information that changes, Claude can **search the web**. Search is available on all plans, including Free. Claude decides on its own when to search, but you can also ask explicitly: *"Search online for the latest news on..."*.
+Claude's knowledge goes up to June or October 2026, depending on the model. For news, prices, timetables, recent laws or any information that changes, Claude can **search the web**. Search is available on all plans, including Free. Claude decides on its own when to search, but you can also ask explicitly: *"Search online for the latest news on..."*.
 
 Web-based answers show their **sources**, which you can open to check the information.
 
@@ -299,7 +300,7 @@ for each figure.
 
 - **Availability:** paid plans (Pro, Max, Ultra, Team, Enterprise), on the web, in the desktop app and on your phone. On Team and Enterprise plans the administrator must have enabled the model used by Research.
 - **How to turn it on:** click **+** at the bottom left of the chat and choose **Research** (on the phone it may be under **More**). A blue indicator shows it is on; web search must be switched on.
-- **The model:** Research uses an Opus model (currently Opus 5.5) whatever model is selected in the chat.
+- **The model:** Research uses an Opus model (at the end of December 2026 still Opus 5.5) whatever model is selected in the chat.
 - **Sources:** the web and connected services, such as Gmail, Google Calendar, Google Docs and other active connectors. On the phone it only uses the web: to include your documents, start it from your computer.
 - **Limits:** it uses the same limits as the chat but consumes them faster, because it reads many sources.
 

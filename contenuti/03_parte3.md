@@ -92,7 +92,8 @@ Quando chiedi a Claude di creare qualcosa di "concreto", il risultato può compa
 - un grafico o una dashboard;
 - un diagramma;
 - un componente di codice (per esempio in React);
-- un documento o un'animazione.
+- un documento o un'animazione;
+- un oggetto 3D da stampare o costruire (Claude 3D Builds, vedi 35.6).
 
 Gli Artifacts che crei li ritrovi nella sezione dedicata della barra laterale.
 
@@ -264,7 +265,7 @@ Sara non ha dovuto ripetere nulla: classe, contesto e versione adattata sono arr
 
 ### 11.1 La ricerca web
 
-Le conoscenze di Claude arrivano a giugno 2026. Per notizie, prezzi, orari, leggi recenti o qualunque informazione che cambia, Claude può **cercare sul web**. La ricerca è disponibile in tutti i piani, compreso il Free. Claude decide da solo quando cercare, ma puoi anche chiederlo esplicitamente: *"Cerca online le ultime novità su..."*.
+Le conoscenze di Claude arrivano a giugno o ottobre 2026, secondo il modello. Per notizie, prezzi, orari, leggi recenti o qualunque informazione che cambia, Claude può **cercare sul web**. La ricerca è disponibile in tutti i piani, compreso il Free. Claude decide da solo quando cercare, ma puoi anche chiederlo esplicitamente: *"Cerca online le ultime novità su..."*.
 
 Le risposte basate sul web riportano le **fonti**, che puoi aprire per verificare le informazioni.
 
@@ -298,7 +299,7 @@ principali attori, dati più recenti con fonte, tendenze dei prossimi
 
 - **Disponibilità:** piani a pagamento (Pro, Max, Ultra, Team, Enterprise), sul web, nell'app desktop e sul telefono. Nei piani Team ed Enterprise l'amministratore deve aver abilitato il modello usato dalla ricerca.
 - **Come si attiva:** clicca **+** in basso a sinistra nella chat e scegli **Ricerca** (sul telefono può essere sotto **Altro**). Un indicatore blu mostra che è attiva; la ricerca web deve essere accesa.
-- **Il modello:** la Ricerca approfondita usa un modello Opus (oggi Opus 5.5) qualunque sia il modello scelto nella chat.
+- **Il modello:** la Ricerca approfondita usa un modello Opus (a fine dicembre 2026 ancora Opus 5.5) qualunque sia il modello scelto nella chat.
 - **Le fonti:** il web e i servizi collegati, come Gmail, Google Calendar, Google Docs e altri connettori attivi. Sul telefono usa solo il web: per includere i tuoi documenti avviala dal computer.
 - **I limiti:** usa gli stessi limiti della chat ma li consuma più in fretta, perché legge molte fonti.
 

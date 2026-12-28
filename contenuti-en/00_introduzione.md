@@ -29,6 +29,6 @@ Indented grey paragraphs are notes, warnings or deeper dives. Text in a fixed-wi
 
 ## An important premise: Claude changes fast
 
-Anthropic ships new features almost every week. The information in this manual was checked against official sources on **15 December 2026**. Prices, menu names and feature availability may change: when you spot a difference, check the official sources listed in Appendix C. Appendix E collects the 2026 release timeline.
+Anthropic ships new features almost every week. The information in this manual was checked against official sources on **28 December 2026**. Prices, menu names and feature availability may change: when you spot a difference, check the official sources listed in Appendix C. Appendix E collects the 2026 release timeline.
 
 > **Note on prices.** Anthropic publishes prices in US dollars, excluding taxes. The final amount you pay may differ because of VAT and exchange rates.

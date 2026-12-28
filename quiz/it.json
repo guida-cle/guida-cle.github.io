@@ -13,12 +13,12 @@
   {
    "q": "Fino a quando arrivano le conoscenze dei modelli attuali?",
    "o": [
-    "Giugno 2026",
+    "Giugno o ottobre 2026, secondo il modello",
     "Dicembre 2024",
     "Si aggiornano ogni giorno"
    ],
    "c": 0,
-   "e": "Per i fatti successivi a giugno 2026 Claude deve usare la ricerca web."
+   "e": "Giugno 2026 per Fable e Haiku, ottobre 2026 per Opus e Sonnet: per i fatti successivi Claude deve usare la ricerca web."
   },
   {
    "q": "Che cosa sono i token?",

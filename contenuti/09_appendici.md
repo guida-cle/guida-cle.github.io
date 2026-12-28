@@ -14,6 +14,7 @@
 | **Auto mode** | Modalità di Claude Code in cui un sistema di controllo approva le azioni sicure e blocca quelle rischiose |
 | **Cache dei prompt** | Memorizzazione temporanea di parti ripetute del prompt, per ridurre costi e tempi |
 | **Checkpoint** | In Claude Code, punto di ripristino salvato a ogni messaggio: con `/rewind` si riportano indietro codice e conversazione |
+| **Claude 3D Builds** | Funzione che progetta oggetti 3D da stampare o costruire (beta, piani Pro, Max e Ultra) |
 | **Claude Code** | Agente di programmazione che lavora sui file del progetto |
 | **Claude Design / Docs / Slides / Data / Sheets / Whiteboards / Motion** | I prodotti della suite di Claude per grafica, documenti, presentazioni, dashboard, fogli di calcolo, lavagne e animazioni |
 | **Claude Duet** | Agente proattivo che segue email, calendario e altri servizi collegati |
@@ -36,7 +37,7 @@
 | **Modalità piano (plan mode)** | Modalità di Claude Code che analizza e propone senza modificare nulla |
 | **Modello linguistico** | Programma addestrato su grandi quantità di testo per comprendere e generare linguaggio |
 | **Multimodale** | Capace di elaborare più tipi di dati, per esempio testo e immagini |
-| **Output strutturati** | Risposte vincolate a uno schema JSON definito da chi sviluppa, sempre valide nel formato |
+| **Output strutturati** | Risposte vincolate a uno schema JSON definito da chi sviluppa, così un programma può leggerle |
 | **Plugin** | Pacchetto che raccoglie Skills, connettori e comandi |
 | **Progetto** | Spazio di lavoro con conversazioni, conoscenza e istruzioni comuni |
 | **Prompt** | La richiesta scritta a Claude |
@@ -150,10 +151,10 @@
 | Settembre | Cowork e chat diventano "un solo Claude"; nascono Claude Docs e Claude Slides; Claude Fable 5.1 |
 | Ottobre | Claude Motion e Claude Dashboards (beta); annuncio di Claude Duet |
 | Novembre | Claude Whiteboards e Sheets (beta); Claude Data (ex Dashboards) disponibile per tutti |
-| Dicembre | Claude Duet esce dall'anteprima in oltre 150 paesi (non ancora in UE, Regno Unito e Svizzera); Claude Design integrato in Claude; ritirato Dispatch di Cowork; widget per telefono; tool asincroni nelle API; Sheets, Whiteboards e Motion escono dalla beta (Sheets e Whiteboards anche nel piano Free); file inviati e salvati con i connettori; Skills dai server MCP fuori dalla beta |
-| Fine 2026 | Famiglia attuale: Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 |
+| Dicembre | Claude Duet esce dall'anteprima in oltre 150 paesi (non ancora in UE, Regno Unito e Svizzera); Claude Design integrato in Claude; ritirato Dispatch di Cowork; widget per telefono; tool asincroni nelle API; Sheets, Whiteboards e Motion escono dalla beta (Sheets e Whiteboards anche nel piano Free); file inviati e salvati con i connettori; Skills dai server MCP fuori dalla beta; Claude Opus 5.6 e Sonnet 5.6; Claude 3D Builds (beta) |
+| Fine 2026 | Famiglia attuale: Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 |
 
-> Questa cronologia riporta le novità principali ricostruite dalle fonti ufficiali al 21 dicembre 2026 e va aggiornata a ogni revisione del manuale.
+> Questa cronologia riporta le novità principali ricostruite dalle fonti ufficiali al 28 dicembre 2026 e va aggiornata a ogni revisione del manuale.
 
 ## F. Scheda rapida da stampare
 
@@ -179,6 +180,7 @@
 | Una presentazione | **Claude Slides** |
 | Grafica, interfacce, volantini | **Claude Design** |
 | Dashboard dai dati | **Claude Data** |
+| Un oggetto da stampare in 3D | **Claude 3D Builds** (beta, Pro, Max e Ultra) |
 | Un'animazione o un video esplicativo | **Claude Motion** (Team/Enterprise) o Remotion |
 | Informazioni aggiornate | **Ricerca web** o **Ricerca approfondita** |
 | Usare email, calendario, documenti | **Connettori** |
@@ -209,3 +211,4 @@
 | 1.0 | 15 dicembre 2026 | Prima edizione: 39 capitoli in 8 parti, 22 schemi, casi completi con il risultato, approfondimenti tecnici su Claude Code, API e Agent SDK, ricettario FFmpeg e tutorial Remotion, capitoli su immagini, professioni e amministrazione, ripasso ed esercizi per ogni capitolo, appendici A–G. Seconda revisione: capitoli della suite ampliati con procedure e casi completi, server MCP in Python, anatomia delle Skills, connettori Google, Claude in Chrome e uso del computer, app mobile e modalità voce, output strutturati e valutazioni (eval), Memoria e Ricerca approfondita con casi completi, nuovi casi per app, scrittura e produttività |
 | 1.1 | 17 dicembre 2026 | Claude Code ampliato: scorciatoie da tastiera e prefissi, confronto con gli altri strumenti di programmazione con l'IA (cap. 23); gestione del contesto, checkpoint e /rewind, prompt efficaci, sicurezza e prompt injection, flussi di lavoro pronti, scelta tra CLAUDE.md, Skills, subagent, hook e MCP (cap. 24, sezioni 24.10–24.15). Nuove voci di glossario, comandi in Appendice B, quiz aggiornati |
 | 1.2 | 21 dicembre 2026 | Aggiornamento settimanale: Claude Sheets e Whiteboards fuori dalla beta e disponibili anche nel piano Free, Claude Motion fuori dalla beta, query certificate e condivisione dal vivo di Claude Data (Parte IV, cap. 3 e 16–17, figura 11); file inviati e salvati con i connettori (cap. 18); Skills dai server MCP fuori dalla beta (cap. 20); requisiti dell'auto mode dal 16 febbraio 2027 (cap. 24); quiz e presentazione aggiornati |
+| 1.3 | 28 dicembre 2026 | Aggiornamento settimanale: nuovi modelli Claude Opus 5.6 e Sonnet 5.6 (cap. 1–2, 11, 24–25, 38–39, figura 2), livello di impegno massimo e scelta dell'impegno nell'app (cap. 2), Claude 3D Builds in beta (cap. 35, sezione 35.6), scelta del modello in Claude Duet (cap. 21), tabella dei prezzi API, esempi di codice adattati ai modelli 5.6 e guida al passaggio (cap. 25); quiz e presentazione aggiornati |
