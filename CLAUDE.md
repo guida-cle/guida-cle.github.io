@@ -16,6 +16,8 @@ Questo repository contiene il sito del "Manuale completo di Claude" di Manuel De
   presentazione PowerPoint e PDF da `presentazione/build.js` e `notes.js`): `bash strumenti/documenti/build.sh`.
 - `strumenti/static/`: stile, script e `config.js` (chiavi pubbliche di Supabase per le recensioni).
 - `sito.json`: titolo, versione, date "verificato al" e "ultimo controllo".
+- `seo.json`: titolo e descrizione di ogni pagina per i motori di ricerca, in italiano e inglese.
+- `date-pagine.json`: data dell'ultima modifica di ogni pagina; lo aggiorna `build.py`, non modificarlo a mano.
 - `aggiornamenti.json`: elenco delle modifiche mostrate nella pagina Novità (la più recente per prima).
 - Ogni push su `main` ripubblica il sito con GitHub Actions (`.github/workflows/pubblica.yml`).
 

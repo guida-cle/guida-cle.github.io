@@ -8,8 +8,8 @@ const { applyTheme } = require('./tema.js');
 const IMG = path.resolve(process.argv[2]) + '/';
 const D = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const OUT = process.argv[4];
-// Sostituisce i segnaposto {{VERSIONE}}, {{VERIFICATO}}, {{MESE}}, {{PAGINE}}, {{CAPITOLI}}, {{SCHEMI}}, {{APPENDICI}}.
-const V = (t) => t.replace(/\{\{VERSIONE\}\}/g, D.versione).replace(/\{\{VERIFICATO\}\}/g, D.verificato_al)
+// Sostituisce i segnaposto {{VERSIONE}}, {{VERIFICATO}}, {{MESE}}, {{PAGINE}}, {{CAPITOLI}}, {{SCHEMI}}, {{APPENDICI}}, {{SITO}}.
+const V = (t) => t.replace(/\{\{SITO\}\}/g, D.sito).replace(/\{\{VERSIONE\}\}/g, D.versione).replace(/\{\{VERIFICATO\}\}/g, D.verificato_al)
   .replace(/\{\{MESE\}\}/g, D.mese).replace(/\{\{PAGINE\}\}/g, D.pagine).replace(/\{\{CAPITOLI\}\}/g, D.capitoli)
   .replace(/\{\{SCHEMI\}\}/g, D.schemi).replace(/\{\{APPENDICI\}\}/g, D.appendici);
 
@@ -48,7 +48,7 @@ pres.defineSlideMaster({
   title: 'CONTENUTO',
   background: { color: C.background1 },
   objects: [
-    { text: { text: 'Manuale completo di Claude  ·  Guida non ufficiale, non affiliata ad Anthropic',
+    { text: { text: V('Manuale completo di Claude  ·  Guida non ufficiale, non affiliata ad Anthropic  ·  {{SITO}}'),
       options: { x: M, y: 7.0, w: 8, h: 0.3, fontSize: 10, color: C.text2, margin: 0 } } },
     { placeholder: { options: { name: 'title', type: 'title', x: M, y: 0.4, w: CW, h: 0.9,
       fontSize: 32, bold: true, color: C.text1, fontFace: THEME.headFontFace, valign: 'middle', align: 'left', margin: 0 },
@@ -179,6 +179,8 @@ pres.addSection({ title: 'Apertura' });
   ], { isTextBox: true, x: M + 0.1, y: 3.65, w: 12, h: 1.1, fontSize: 54, bold: true, fontFace: THEME.headFontFace, margin: 0, valign: 'middle' });
   text(s, "Come usare l'intelligenza artificiale di Anthropic per lavorare, studiare, creare e programmare", { x: M + 0.1, y: 4.85, w: 11, h: 0.5, fontSize: 20, color: C.text2 });
   text(s, 'Presentazione tratta dal manuale  ·  di Manuel De Chiara', { x: M + 0.1, y: 5.55, w: 11, h: 0.4, fontSize: 16, bold: true, color: C.text1 });
+  s.addText([{ text: 'Versione online, sempre aggiornata:  ' }, { text: '{{SITO}}', options: { bold: true, color: C.accent1, hyperlink: { url: 'https://' + D.sito + '/' } } }],
+    { isTextBox: true, x: M + 0.1, y: 6.0, w: 11, h: 0.4, fontSize: 16, color: C.text1, valign: 'top', margin: 0 });
   text(s, 'Guida non ufficiale, non affiliata ad Anthropic.', { x: M + 0.1, y: 6.8, w: 6, h: 0.3, fontSize: 11, color: C.text2 });
   text(s, 'Claude è un marchio di Anthropic, PBC.  ·  CC BY-NC-SA 4.0', { x: W - M - 6.1, y: 6.8, w: 6, h: 0.3, fontSize: 11, color: C.text2, align: 'right' });
   s.addNotes('Presentazione tratta dal "Manuale completo di Claude", versione {{VERSIONE}}, {{MESE}}. Copre tutto il manuale: 8 parti, {{CAPITOLI}} capitoli e le appendici. Per ogni argomento trovi i dettagli, gli esempi e i prompt pronti nel capitolo indicato.');
@@ -717,6 +719,7 @@ pres.addSection({ title: 'Chiusura' });
   c.addText([
     { text: 'Manuale completo di Claude, versione {{VERSIONE}} · {{MESE}}', options: { breakLine: true } },
     { text: '{{PAGINE}} pagine · {{CAPITOLI}} capitoli · prompt pronti per ogni campo', options: { breakLine: true } },
+    { text: 'Leggilo online: {{SITO}}', options: { breakLine: true, bold: true } },
     { text: 'Autore: Manuel De Chiara', options: { breakLine: true, bold: true } },
     { text: 'Licenza CC BY-NC-SA 4.0 · creativecommons.org/licenses/by-nc-sa/4.0/deed.it', options: { breakLine: true } },
     { text: 'Guida non ufficiale, non affiliata ad Anthropic. Claude è un marchio di Anthropic, PBC.' },

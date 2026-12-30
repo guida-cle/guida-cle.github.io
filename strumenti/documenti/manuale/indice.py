@@ -1,6 +1,6 @@
 # Ricostruisce l'indice (campo TOC) con 3 livelli stilizzati e numeri di pagina; aggiunge piè di pagina numerato.
 # Uso: indice.py file.docx [pagine.json]
-import sys, json, copy, docx
+import sys, os, json, copy, docx
 from docx.oxml import parse_xml
 from docx.oxml.ns import qn, nsdecls
 p=sys.argv[1]; pages=json.load(open(sys.argv[2])) if len(sys.argv)>2 else {}
@@ -51,9 +51,15 @@ prevb=target.getprevious()
 if prevb is not None and prevb.tag==qn('w:bookmarkStart'): target=prevb
 idx=list(body).index(target)
 for k,c in enumerate(list(sdt)): body.insert(idx+k,c)
-# piè di pagina numerato, nessun numero in copertina
+# piè di pagina con indirizzo del sito e numero, niente in copertina (l'indirizzo è già nell'immagine)
 sec=d.sections[0]; sec.different_first_page_header_footer=True
 fp=sec.footer.paragraphs[0]; fp.clear(); fp.alignment=1
+radice=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')
+sito=json.load(open(os.path.join(radice,'sito.json'),encoding='utf-8'))['indirizzo'].rstrip('/')
+rid=sec.footer.part.relate_to(sito+'/','http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',is_external=True)
+GRIGIO='<w:rPr><w:color w:val="808080"/><w:sz w:val="18"/></w:rPr>'
+fp._p.append(parse_xml(f'<w:hyperlink {nsdecls("w","r")} r:id="{rid}"><w:r>{GRIGIO}<w:t>{esc(sito.split("//")[-1])}</w:t></w:r></w:hyperlink>'))
+fp._p.append(parse_xml(f'<w:r {nsdecls("w")}>{GRIGIO}<w:t xml:space="preserve">  ·  </w:t></w:r>'))
 for x in ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>','<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>','<w:r><w:fldChar w:fldCharType="separate"/></w:r>','<w:r><w:t>1</w:t></w:r>','<w:r><w:fldChar w:fldCharType="end"/></w:r>'):
     r=parse_xml(x.replace('<w:r>',f'<w:r {nsdecls("w")}><w:rPr><w:color w:val="808080"/><w:sz w:val="18"/></w:rPr>',1)); fp._p.append(r)
 d.save(p)

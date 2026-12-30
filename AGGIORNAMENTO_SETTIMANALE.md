@@ -42,7 +42,11 @@ Classifica le novità rimaste:
   correggi anche lì, in italiano, con lo stesso stile. Non aggiungere né togliere slide: le note sono una per slide,
   nello stesso ordine, e il build si ferma se il numero non torna. Versione, data, pagine e capitoli
   si aggiornano da soli (segnaposto come `{{VERSIONE}}` e `{{PAGINE}}`).
-- Controlla che `python3 strumenti/build.py` finisca senza errori.
+- **Titoli e descrizioni per Google**: stanno in `seo.json`, per lingua e pagina (stessi `id` di `aggiornamenti.json`).
+  Se una modifica rende superato un titolo o una descrizione, correggili in italiano e in inglese
+  (titolo fino a circa 60 caratteri, descrizione fino a circa 160). `{prompt}` e `{capitoli}` si aggiornano da soli.
+- Controlla che `python3 strumenti/build.py` finisca senza errori né righe «ATTENZIONE». Il comando aggiorna anche
+  `date-pagine.json` (data dell'ultima modifica di ogni pagina, usata nella mappa del sito): includilo nella PR.
 
 ## 3b. Rigenera manuale Word/PDF e presentazione
 Dopo aver aggiornato testi e `sito.json`, dalla radice del repository esegui:
