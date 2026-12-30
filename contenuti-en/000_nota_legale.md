@@ -8,6 +8,8 @@ Author: Manuel De Chiara
 
 Online version, always up to date: [guida-cle.github.io](https://guida-cle.github.io/en/)
 
+Tips, quizzes and prompts on Instagram (in Italian): [@ilprompterista](https://www.instagram.com/ilprompterista/)
+
 English translation of the original Italian edition.
 
 ### Licence
