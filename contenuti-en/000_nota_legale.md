@@ -6,6 +6,8 @@ Version 1.3 · December 2026 edition · Information checked on 28 December 2026
 
 Author: Manuel De Chiara
 
+Online version, always up to date: [guida-cle.github.io](https://guida-cle.github.io/en/)
+
 English translation of the original Italian edition.
 
 ### Licence

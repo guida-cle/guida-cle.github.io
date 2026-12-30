@@ -46,6 +46,7 @@ testo = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(f"{R}
 v = s["verificato_al"]                      # es. "22 dicembre 2026"
 dati = {
     "versione": s["versione"],
+    "sito": s["indirizzo"].rstrip("/").split("//")[-1],
     "verificato_al": v,
     "mese": " ".join(v.split()[-2:]),       # es. "dicembre 2026"
     "pagine": pagine,

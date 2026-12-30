@@ -6,6 +6,8 @@ Versione 1.3 · Edizione dicembre 2026 · Informazioni verificate al 28 dicembre
 
 Autore: Manuel De Chiara
 
+Versione online, sempre aggiornata: [guida-cle.github.io](https://guida-cle.github.io/)
+
 ### Licenza
 
 Quest'opera è distribuita con licenza **Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale (CC BY-NC-SA 4.0)**. Puoi copiarla, distribuirla e modificarla gratuitamente, a condizione di citare l'autore, di non usarla a fini commerciali e di distribuire eventuali versioni modificate con la stessa licenza. Testo completo della licenza: creativecommons.org/licenses/by-nc-sa/4.0/deed.it

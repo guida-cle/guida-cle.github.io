@@ -6,9 +6,9 @@ Richiede: pandoc (3.x) e beautifulsoup4.
 
 Lingue: italiano da contenuti/ (radice del sito) e, se esiste, inglese da contenuti-en/ (sottocartella en/).
 """
-import glob, html, json, os, random, re, shutil, subprocess, sys, unicodedata
+import glob, hashlib, html, json, os, random, re, shutil, subprocess, sys, unicodedata
 from email.utils import format_datetime
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from bs4 import BeautifulSoup, NavigableString
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,6 +16,11 @@ STATIC = os.path.join(ROOT, "strumenti", "static")
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
 META = json.load(open(os.path.join(ROOT, "sito.json"), encoding="utf-8"))
 BASE = META.get("indirizzo", "").rstrip("/")
+# Titoli e descrizioni per i motori di ricerca, per lingua e identificatore di pagina
+SEO = json.load(open(os.path.join(ROOT, "seo.json"), encoding="utf-8"))
+# Data dell'ultima modifica di ogni pagina, con l'impronta del testo a cui si riferisce
+DATE_FILE = os.path.join(ROOT, "date-pagine.json")
+DATE = json.load(open(DATE_FILE, encoding="utf-8")) if os.path.exists(DATE_FILE) else {}
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8}
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
         "settembre", "ottobre", "novembre", "dicembre"]
@@ -123,6 +128,19 @@ def page_id(p):
     if p["kind"] == "part":
         return f"parte-{p['part']['num']}"
     return p.get("special", p["slug"])
+
+
+def testo_hash(testo):
+    """Impronta di un testo, senza badare a spazi e a capo."""
+    return hashlib.sha256(" ".join(testo.split()).encode("utf-8")).hexdigest()[:12]
+
+
+def data_modifica(chiave, testo):
+    """Data (AAAA-MM-GG) dell'ultima modifica: cambia solo se cambia il testo della pagina."""
+    h = testo_hash(testo)
+    if DATE.get(chiave, {}).get("h") != h:
+        DATE[chiave] = {"h": h, "d": date.today().isoformat()}
+    return DATE[chiave]["d"]
 
 
 # ---------------------------------------------------------------- lettura
@@ -234,8 +252,37 @@ def add_glossary(soup, terms, skip_title):
             cur = after
 
 
+# ------------------------------------------------- rimandi tra capitoli
+RIMANDO = re.compile(r"\b(?:capitol[oi]|chapters?|appendic[ei]|appendix|appendices)\s+"
+                     r"((?:\d{1,2}|[A-G])\b(?:(?:\s*[,–-]\s*|\s+(?:e|and|o|or)\s+)(?:\d{1,2}|[A-G])\b)*)", re.I)
+
+
+def add_links(soup, page, slugs):
+    """Trasforma «capitolo 6» o «Appendice C» in un link alla pagina. Salta esempi, prompt e codice."""
+    for node in list(soup.find_all(string=RIMANDO)):
+        if node.find_parent(["pre", "code", "a", "em", "h1", "h2", "h3", "h4", "figcaption"]):
+            continue
+        text, pos, out = str(node), 0, []
+        for m in RIMANDO.finditer(text):
+            if text[:m.start()].rstrip(" ")[-1:] in ('"', "“", "«"):
+                continue  # titolo di esempio tra virgolette
+            singolo = re.fullmatch(r"\d{1,2}|[A-G]", m.group(1))
+            for n in re.finditer(r"\d{1,2}|\b[A-G]\b", m.group(1)):
+                pid = f"cap-{int(n.group()):02d}" if n.group().isdigit() else f"app-{n.group().lower()}"
+                if pid not in slugs or pid == page_id(page):
+                    continue
+                a = m.start() if singolo else m.start(1) + n.start()
+                b = m.start(1) + n.end()
+                link = soup.new_tag("a", attrs={"href": slugs[pid] + ".html"})
+                link.string = text[a:b]
+                out += [NavigableString(text[pos:a]), link]
+                pos = b
+        if out:
+            node.replace_with(*out, NavigableString(text[pos:]))
+
+
 # --------------------------------------------------------------- arricchire
-def enrich(fragment, page, L, terms, t):
+def enrich(fragment, page, L, terms, t, slugs):
     soup = BeautifulSoup(fragment, "html.parser")
     for img in soup.find_all("img"):
         img["src"] = L["R"] + "img/" + os.path.basename(img.get("src", ""))
@@ -292,6 +339,7 @@ def enrich(fragment, page, L, terms, t):
         if is_prompt:
             prompts.append({"testo": pre.get_text().strip("\n"), "sezione": h.get_text() if h else "",
                             "ancora": h.get("id", "") if h else ""})
+    add_links(soup, page, slugs)
     if page["kind"] in ("chapter", "page", "part"):
         add_glossary(soup, terms, page.get("title", ""))
     return soup, prompts
@@ -392,12 +440,59 @@ class Site:
             f'<a href="{F[k]}.html"{" class=attivo" if current == F[k] else ""}>{esc(v)}</a>' for k, v in extra) + "</div></nav>")
         return "\n".join(out)
 
+    def url(self, slug):
+        # La home ha un solo indirizzo ufficiale, quello con la barra finale.
+        return f"{BASE}/{self.L['dir'] + '/' if self.L['dir'] else ''}" + ("" if slug == "index" else f"{slug}.html")
+
+    def seo(self, pid):
+        """Titolo e descrizione per i motori di ricerca, da seo.json (None se mancano)."""
+        chiave = next((k for k, v in self.F.items() if v == pid), pid)
+        voce = SEO.get(self.code, {}).get(chiave)
+        if not voce:
+            return None
+        n = {"{prompt}": str(len(self.prompts)),
+             "{capitoli}": str(sum(1 for p in self.pages if p["kind"] == "chapter"))}
+        return tuple(re.sub(r"\{prompt\}|\{capitoli\}", lambda m: n[m.group()], voce[k]) for k in ("titolo", "descrizione"))
+
+    def json_ld(self, pid, slug, titolo, descrizione):
+        """Dati strutturati schema.org: sito (home), articolo (capitoli e appendici), percorso di navigazione."""
+        if not BASE or pid in ("404", "offline", "note"):
+            return ""
+        autore = {"@type": "Person", "name": META["autore"], "url": self.url(self.F["legale"])}
+        lingua, home = self.L["html_lang"], self.url("index")
+        if pid == "index":
+            dati = [{"@type": "WebSite", "name": self.m("titolo_breve"), "alternateName": self.m("titolo"), "url": home,
+                     "description": descrizione, "inLanguage": lingua, "author": autore,
+                     "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}]
+        else:
+            p = next((x for x in self.pages if x["slug"] == slug), None)
+            passi = [(self.t["home"], home)]
+            if p and p["kind"] in ("chapter", "appendix") and p.get("part"):
+                ps = next(x for x in self.pages if x["kind"] == "part" and x["part"] is p["part"])
+                passi.append((ps["part"]["name"], self.url(ps["slug"])))
+            passi.append((p["part"]["name"] if p and p["kind"] == "part" else p["title"] if p else titolo, self.url(slug)))
+            dati = [{"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(passi, 1)]}]
+            if p and p["kind"] in ("chapter", "appendix"):
+                dati.insert(0, {"@type": "Article", "headline": p["title"], "description": descrizione,
+                                "image": f"{BASE}/og.png", "author": autore, "inLanguage": lingua,
+                                "datePublished": META["prima_pubblicazione"], "dateModified": p["data"],
+                                "mainEntityOfPage": self.url(slug), "isAccessibleForFree": True,
+                                "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"})
+        testo = json.dumps({"@context": "https://schema.org", "@graph": dati}, ensure_ascii=False, separators=(",", ":"))
+        return '<script type="application/ld+json">' + testo.replace("<", "\\u003c") + "</script>\n"
+
     def shell(self, title, body, current, desc="", pid=None):
         t, R = self.t, self.L["R"]
         pid = pid or current
         name = self.m("titolo_breve")
         full = f"{title} · {name}" if current != "index" else self.m("titolo")
-        d = esc(desc or self.m("descrizione"))
+        desc = desc or self.m("descrizione")
+        if self.seo(pid):
+            full, desc = self.seo(pid)
+        d = esc(desc)
+        json_ld = self.json_ld(pid, current, title, desc)
+        robots = '<meta name="robots" content="noindex">\n' if pid in (self.F["note"], "note") else ""
         head_extra, switch = "", ""
         if self.other:
             other = self.counterpart(pid)
@@ -405,8 +500,7 @@ class Site:
             switch = (f'<a class="lingua" href="{other_href}" hreflang="{self.other.code}" lang="{self.other.code}" '
                       f'aria-label="{t["switch_label"]}">{"EN" if self.code == "it" else "IT"}</a>')
             if BASE:
-                me = f"{BASE}/{self.L['dir'] + '/' if self.L['dir'] else ''}{current}.html"
-                ot = f"{BASE}/{self.other.L['dir'] + '/' if self.other.L['dir'] else ''}{other}.html"
+                me, ot = self.url(current), self.other.url(other)
                 head_extra = (f'<link rel="canonical" href="{me}">\n<link rel="alternate" hreflang="{self.code}" href="{me}">\n'
                               f'<link rel="alternate" hreflang="{self.other.code}" href="{ot}">')
         og_img = (BASE + "/og.png") if BASE else R + "og.png"
@@ -432,8 +526,8 @@ class Site:
 <meta property="og:locale" content="{'it_IT' if self.code == 'it' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#C15F3C">
-{google_tag}{google_meta}{head_extra}
-<link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
+{robots}{google_tag}{google_meta}{head_extra}
+{json_ld}<link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{R}icona-192.png">
 <link rel="manifest" href="{R}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="{esc(name)}" href="{feed}">
@@ -523,10 +617,12 @@ class Site:
                 giusta = d["o"][d["c"]]
                 random.Random(f"{cap}-{i}").shuffle(d["o"])
                 d["c"] = d["o"].index(giusta)
+        slugs = {page_id(p): p["slug"] for p in self.pages}
         for p in self.pages:
             md = "\n".join(p["md"]).strip("\n")
+            p["data"] = data_modifica(f"{self.code}/{page_id(p)}", p["title"] + "\n" + md)
             frag = pandoc(md, -1 if p["level"] == 2 else 0) if md else ""
-            soup, prompts = enrich(frag, p, self.L, self.terms, self.t)
+            soup, prompts = enrich(frag, p, self.L, self.terms, self.t, slugs)
             p["html"] = str(soup)
             p["toc"] = [(h.get("id"), h.get_text(" ", strip=True)) for h in soup.find_all("h2") if h.get("id")]
             p["n_prompt"] = len(prompts)
@@ -988,12 +1084,16 @@ def build_sitemap(sites):
         return
     urls = []
     for s in sites.values():
-        pre = (s.L["dir"] + "/") if s.L["dir"] else ""
-        names = [s.F[k] for k in ("index", "prompt", "novita", "recensioni", "scarica", "privacy")] + [p["slug"] for p in s.pages]
-        urls += [f"{BASE}/{pre}{n}.html" for n in names]
+        date_p = {p["slug"]: p["data"] for p in s.pages}
+        recente = max(date_p.values())
+        # Home, prompt, novità e download cambiano con i testi; recensioni e privacy solo con la struttura.
+        speciali = {s.F["index"]: recente, s.F["prompt"]: recente, s.F["novita"]: recente,
+                    s.F["recensioni"]: "", s.F["scarica"]: recente, s.F["privacy"]: ""}
+        # "struttura_aggiornata": ultima volta che link, titoli o dati strutturati sono cambiati in tutte le pagine.
+        urls += [(s.url(n), max(d, META["struttura_aggiornata"])) for n, d in {**speciali, **date_p}.items()]
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-                "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
+                "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls) + "</urlset>")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 
@@ -1035,6 +1135,12 @@ def main():
     build_feed(sites)
     build_sitemap(sites)
     build_sw(sites)
+    with open(DATE_FILE, "w", encoding="utf-8") as f:
+        f.write("{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(DATE.items())) + "\n}\n")
+    for s in sites.values():
+        mancanti = [page_id(p) for p in s.pages if not s.seo(page_id(p))]
+        if mancanti:
+            print(f"ATTENZIONE: in seo.json ({s.code}) mancano titolo e descrizione di: {', '.join(mancanti)}")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     for s in sites.values():
         print(f"[{s.code}] {len(s.pages)} pagine, {len(s.prompts)} prompt, {len(s.search)} sezioni, "
